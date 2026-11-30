@@ -18,7 +18,7 @@ relatedQueries: ["SEO 流量异常排查", "CUPED", "搜索算法更新 误判"]
 
 上线前固定实验单位、分流键、处理变量、主指标、保护性指标、前置协变量、最小观察窗口、污染排除、停止规则和回滚动作。页面版本、canonical、robots、Sitemap 更新时间、缓存和模板必须可追踪。先做 A/A 或样本比例检查，再看结果。
 
-CUPED 可以利用实验前数据降低方差，但不能修复错误分流、机器人污染、重复用户、漏埋点或搜索系统尚未处理的版本。协变量必须来自实验前，估计方式也要写进协议。[Microsoft Research: CUPED](https://www.microsoft.com/en-us/research/publication/improving-the-sensitivity-of-online-controlled-experiments-by-utilizing-pre-experiment-data/)
+CUPED 可以利用实验前数据降低方差，但不能修复错误分流、机器人污染、重复用户、漏埋点或搜索系统尚未处理的版本。协变量必须来自实验前，估计方式也要写进协议。[Microsoft Research: CUPED](https://doi.org/10.1145/2433396.2433413)
 
 ## 用同一条方法排查流量异常
 

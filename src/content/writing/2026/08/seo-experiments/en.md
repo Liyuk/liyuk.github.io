@@ -22,7 +22,7 @@ In one recommendation experiment, Web clicks rose the same day while search expo
 
 Define unit, assignment key, treatment, primary metric, guardrails, pre-period covariates, minimum window, contamination exclusions, stopping rule, and rollback before launch. Track page version, canonical, robots, sitemap timing, cache, and template. Run an A/A or sample-ratio check first.
 
-CUPED can reduce variance using pre-period data. It cannot repair bad assignment, bots, duplicate users, missing events, or a version the search system has not processed. Covariates and estimation must be fixed before reading results. [Microsoft Research: CUPED](https://www.microsoft.com/en-us/research/publication/improving-the-sensitivity-of-online-controlled-experiments-by-utilizing-pre-experiment-data/)
+CUPED can reduce variance using pre-period data. It cannot repair bad assignment, bots, duplicate users, missing events, or a version the search system has not processed. Covariates and estimation must be fixed before reading results. [Microsoft Research: CUPED](https://doi.org/10.1145/2433396.2433413)
 
 ## Investigate traffic changes with the same method
 
@@ -81,4 +81,4 @@ With CUPED, document that the covariate came from before the experiment, how it 
 - [Google Website testing and search](https://developers.google.com/search/docs/crawling-indexing/website-testing)
 - [Google Search Status Dashboard](https://status.search.google.com/)
 - [Google Core updates](https://developers.google.com/search/updates/core-updates)
-- [Microsoft Research CUPED](https://www.microsoft.com/en-us/research/publication/improving-the-sensitivity-of-online-controlled-experiments-by-utilizing-pre-experiment-data/)
+- [Microsoft Research CUPED](https://doi.org/10.1145/2433396.2433413)
