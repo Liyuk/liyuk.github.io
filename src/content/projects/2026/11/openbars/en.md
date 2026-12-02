@@ -1,0 +1,87 @@
+---
+title: "openbars: A Local Market Data Layer for Quant Research"
+seoTitle: "openbars: Free Market Data Tool"
+description: "openbars collects daily US, crypto, China A-share, and Hong Kong bars locally, retaining raw provider data and canonical bars with freshness and quality metadata for Python, API, DuckDB, and Parquet workflows."
+primaryQuery: free historical stock market data
+searchIntent: project
+relatedQueries:
+  - local stock price history database
+  - reused stock ticker historical data
+  - free market data for backtesting
+createdAt: 2026-11-14
+locale: en
+translationStatus: draft
+status: active
+repositoryUrl: https://github.com/Liyuk/openbars
+draft: true
+tags: [open-source, python, data, time-series]
+translationKey: 2026/11/openbars
+---
+
+When I started building a quantitative backtesting and stock-screening system, I thought I would keep data collection, strategies, and factors in one project. Later, I realized I did not need as much data as I had expected. Daily bars from public sources were enough for many backtests. The time went into what happened after downloading them: why two sources disagreed on the same session, whether a stock had changed tickers, how to align prices after a split, and which sessions were missing from each daily update.
+
+Those issues were not specific to one strategy, but they affected all of them. Over roughly two months, I extracted market-data collection, reconciliation, and cleaning from the quant system and made [openbars](https://github.com/Liyuk/openbars). It runs locally and gathers data from providers with free tiers, keeping both their raw bars and the organized results in a data directory you control. Backtests and screeners can reuse the same data instead of starting with another API integration.
+
+## From providers to local bars
+
+The current release is v0.1.0 and the project is still pre-alpha. Daily collection runs for US equities, crypto, China A-shares, and Hong Kong. The US providers are Massive, Alpaca, and yfinance; crypto uses Binance and Coinbase; A-shares can use BaoStock, AKShare, or Tushare, with one primary source enabled at a time; yfinance is the Hong Kong primary source. An AKShare Hong Kong adapter can corroborate bars from Python but is not wired into the CLI. US hourly bars can also be collected into the raw layer, and Twelve Data supports hourly bars only. Choose markets and providers in the config, then add the required account credentials or API keys. `plan` lays out jobs against source coverage and quotas; `run` executes them.
+
+After fetching, openbars keeps each provider's raw bars and request records. It resolves securities with stable instrument_id values and symbol mappings bounded by dates. A trading calendar separates market holidays from missing data. It then reconciles bars from multiple sources using source priority, field capabilities, and tolerances, selecting a canonical daily bar with its source, selection reason, and quality status.
+
+```mermaid
+flowchart LR
+  A["Free market-data providers"] --> B["Quota-aware collection"]
+  B --> C["Raw bars and fetch records"]
+  C --> D["Identity and calendar normalization"]
+  D --> E["Source reconciliation"]
+  E --> F["Canonical bars"]
+  F --> G["Parquet and DuckDB"]
+  G --> H["Python reader or local API"]
+  G --> I["DuckDB, pandas, polars, or Parquet"]
+```
+
+Raw bars from each provider are stored separately in Parquet; cleaned and aligned data goes into a canonical layer. DuckDB provides query views, while SQLite keeps job, checkpoint, and quota state. You can read JSON from the local `/api/v1` served by `openbars serve`, use the Python BarReader, query with DuckDB, or read Parquet with tools such as pandas and Polars. `/api/v1/bars` lets you choose canonical bars or one provider's raw bars; `/api/v1/flags` and `/api/v1/quota` return quality flags and quota snapshots. Use the canonical series as a common research input and inspect raw bars when you need to compare source responses.
+
+The new interface has Dashboard, Chart, Flags, and Data sources pages: check coverage and quota, view bars, filter quality flags, and compare provider notes. These screenshots are from the static GitHub Pages demo, which uses synthetic TEST* data checked into the repository. Running `openbars serve` locally opens the same read-only pages over the data you have collected.
+
+![OpenBars Dashboard preview showing each market's latest session, data freshness, bar coverage, and quality flags; all values are synthetic](/images/projects/openbars/dashboard-preview.webp)
+*The Dashboard preview uses synthetic TEST* symbols from the repository.*
+
+![OpenBars Data sources preview showing final availability by market and provider access requirements and limits](/images/projects/openbars/data-sources-preview.webp)
+*The times on the Data sources page are the rules the program uses to label provisional and final data; the selected provider supplies the bars.*
+
+The page labels bars provisional or final by market: US bars become final at 00:00 ET the next day, crypto at 00:30 UTC, and China A-shares and Hong Kong 30 minutes after their respective closes. The code verifies that Massive grouped daily bars are ready at 00:00 ET the next day, and that Alpaca SIP requests for the current day stop 16 minutes before the present time; other providers are collected on a best-effort basis. `freshness` describes timeliness, and `available_at` records when a bar first became available for research. Quality flags separately mark source disagreements, spikes, missing volume, suspensions, or limit-up/limit-down sessions. After a run, use Dashboard to check progress and Flags to review bars that need attention.
+
+## The market-data problems it handles
+
+A ticker can be reused. After one company delists, the same symbol may point to another company, and providers may record different symbols for the same security. openbars gives each security a stable ID and records the date range for each symbol mapping. Historical queries resolve the ticker against each date, keeping the two companies' bars in separate series.
+
+Missing data needs a trading calendar. Weekends and holidays are not gaps; a missing bar on an expected session is. openbars uses each market's calendar to generate expected bars and schedule backfills. For an A-share suspension, it keeps the raw record but does not invent a canonical bar; it marks suspensions and limit-up or limit-down status.
+
+Splits and dividends change historical prices. openbars stores corporate actions and fetch times to find ranges that need a refresh after a split. Reads can derive split- or dividend-adjusted prices, and A-share reads can derive qfq or hfq adjustments. Each market's policy selects a whole bar from a source; it does not combine one provider's price with another provider's volume. Disagreements leave an audit record and flags, so a backtest can trace the source, fallback use, suspected spikes, or missing volume.
+
+The latest code adds deterministic repair rules: R1 assigns a security type to unknown instruments from the latest ticker-type observations; R2 closes placeholder symbol mappings superseded by a newer security; R3 plans merges for duplicate instruments; and R4 checks isolated one-day spikes. Each rule produces a plan first and defaults to preview. Applying changes requires an explicit apply mode, and per-rule change limits guard the run. This gives stale or duplicated identity records a traceable repair path instead of an unrecorded edit to the underlying tables.
+
+## Existing tools and paid data plans
+
+A client such as yfinance is a quick way to download data from one source; for a one-off fetch, that is enough. I needed historical data from several sources that I could compare repeatedly and reuse across backtest projects. OpenBB offers a broader set of financial-data provider interfaces and a unified Python/API surface, with each provider supplying its own data, credentials, and limits ([provider documentation](https://docs.openbb.co/odp/python/extensions/providers)). openbars focuses on ongoing local collection, raw-data retention, and multi-source reconciliation into a canonical series with an audit trail. The two approaches can work together. [yfinance](https://github.com/ranaroussi/yfinance) is also one of the providers openbars currently supports.
+
+Free plans work well for backtests and daily research; the main differences are request limits, coverage, and availability. Massive Basic is free and includes US end-of-day data, five requests per minute, and two years of history. Its individual paid plans start at $29 per month and add history and delayed data; the real-time tier is $199 per month. Alpaca's free plan offers real-time IEX data, with a 15-minute delay through its API. Algo Trader Plus costs $99 per month and covers all US exchanges. Plans change over time; see the current [Massive plans](https://massive.com/pricing?product=stocks) and [Alpaca plans](https://alpaca.markets/data).
+
+For A-shares, OpenBars supports BaoStock, AKShare, and Tushare. BaoStock and AKShare do not require a token; Tushare's roughly 120-point tier provides unadjusted daily bars, usually updated between 3 and 5 p.m. on trading days. Financials, adjusted bars, and minute data have separate access requirements ([Tushare update guide](https://tushare.pro/document/1?doc_id=108)). Hong Kong daily bars use yfinance, with AKShare available as corroboration; crypto bars come from Binance or Coinbase and remain separate by exchange. The [OpenBars data-source guide](https://github.com/Liyuk/openbars/blob/main/DATA_SOURCES.zh-CN.md) lists supported intervals, history, quotas, and terms.
+
+Paid plans mainly buy higher quotas, deeper history, broader coverage, and real-time access. openbars can reuse the same collection and storage workflow, while the provider's contract determines whether data can be displayed or used commercially. Massive currently lists Stocks Business at $2,499 per month and identifies it for business use; its individual plans carry different rights ([Massive Business](https://massive.com/business)). openbars is Apache-2.0 software for collecting and organizing data. Users fetch the market data through their own accounts, under each provider's terms.
+
+## How I would use it
+
+Use `openbars init` to create a config, then `openbars plan` to preview jobs and request budgets. `run` collects data, `backfill` fills history, `status` shows jobs and checkpoints, and `verify` reports market coverage and source agreement. Put `run` in cron, a systemd timer, or a macOS LaunchAgent to update after each market's final window. For reads, use the local UI and `/api/v1` from `openbars serve`, the Python BarReader, DuckDB, pandas, Polars, or Parquet files.
+
+Every `run` or `backfill` writes a completion record under `_status/` in the data directory: one file per invocation, a copy of the latest run, and the latest result for each market session. The record includes job outcomes, raw and canonical rows written, and contributing providers. `openbars status --json` prints the latest document. To connect updates to your own notifications or automation, configure a webhook to send the same status JSON with an HMAC-SHA256 signature; delivery results are written back to the status document.
+
+I would use it for daily backtests across markets, strategy screening, and stock-selection rules. Factor research can add financial statements, filings, or macro data to the same workflow. OpenBars gives those projects one local place for provider selection, instrument identity, trading calendars, adjustments, and quality flags; the market data itself stays on my machine.
+
+Separating the data layer lets strategies reuse the same checked, traceable bars.
+
+## Contribute
+
+I maintain openbars and welcome real data cases, provider adapters, tests, and documentation. Open an issue or PR in the [GitHub repository](https://github.com/Liyuk/openbars).
