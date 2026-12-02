@@ -54,6 +54,16 @@ flowchart LR
 
 Massive 返回 `DELAYED` 时，OpenBars 会将其标为 `data_not_ready`，不消耗普通失败的重试次数。默认从美东次日 00:15 起每 45 分钟重试，最多 4 次、等待不超过 3.5 小时；`run --until-idle` 等待重试，`--no-wait` 立即退出，由下次定时任务接续。重启后仍按任务记录计算窗口。回补规划会跳过已有未结束任务；相同 K 线重复写入不增加 canonical 版本，运行统计也会按 session 和证券去重。
 
+## 几个设计取舍
+
+**本地优先，不做托管。** 数据目录归使用者，各数据源的 key 自备，openbars 不运营服务器、账号或 API，也不分发行情数据；数据受各 provider 条款约束。代价是每个人都要自己申请 key、自己排定时任务，好处是数据和密钥不用交给任何第三方。
+
+**原始层和规范层都留着。** 只保留一份清洗后的结果，出问题时就没法回头看某个来源原始交付了什么。所以各 provider 的原始 K 线按 Parquet 分片原样追加、不可变，规范层是在此之上选出来的结果；写入用临时文件加原子替换，同键后写者胜，DuckDB 里只有视图，随时可以删掉重建。价格和成交量用定点小数存，不经过二进制浮点。
+
+**整根选 K 线，不拼字段，也不插值。** 每个交易日每个品种，按市场自己的策略从某个来源选一根完整的 K 线，不把一家的价格和另一家的成交量拼在一起；加密按交易所分开保存，绝不合并。缺失的交易日就是缺失，不补；看起来可疑的 K 线只做标记，不删除。这样回测用到的每一根都能追到来源。
+
+**时效、质量、完整性分开说。** `freshness` 只说这根是临时的还是正式的，质量问题由 `flags` 和 `quality_status` 表达，看板上的覆盖只是观察到的覆盖，三者互不替代。
+
 ## 三类数据问题怎么处理
 
 **股票代码会被复用。** 公司退市后，同一个 ticker 可能落到另一家公司头上，不同 provider 对代码的记录也不完全一致。openbars 给每只证券分配稳定 ID，并记录每条代码映射的有效日期。查历史行情时按日期解析代码，所以同一个代码前后两家公司的 K 线不会混在一起。
@@ -68,17 +78,23 @@ Massive 返回 `DELAYED` 时，OpenBars 会将其标为 `data_not_ready`，不�
 
 yfinance 适合单次下载；我需要的是把多个来源的历史数据放在一起反复核对，并让回测项目共用。OpenBB 提供更广的 provider 接口和 Python/API 调用方式，数据与额度仍由各 provider 提供，见 [OpenBB 文档](https://docs.openbb.co/odp/python/extensions/providers)。openbars 则负责本地持续采集、留存原始数据并对账，生成可追溯的 canonical 序列；它也接入了 [yfinance](https://github.com/ranaroussi/yfinance)。
 
-Massive Basic 免费，包含美股 EOD、每分钟 5 次请求和约两年历史；个人付费档从每月 29 美元起，实时档为 199 美元。Alpaca 免费档提供 IEX 实时行情，API 数据延迟 15 分钟；Algo Trader Plus 每月 99 美元，覆盖所有美国交易所。两者适合先从美股日线开始，按历史长度和时效升级，见 [Massive](https://massive.com/pricing?product=stocks) 与 [Alpaca](https://alpaca.markets/data) 定价页。
+免费档足够做回测和日常的日线研究，差别主要在请求频率、历史长度和时效。Massive Basic 免费，包含美股 EOD、每分钟 5 次请求和约两年历史，付费档在此基础上增加历史和延迟数据、实时数据；Alpaca 免费档提供 IEX 实时行情，通过 API 取到的数据延迟 15 分钟，付费档覆盖所有美国交易所。两者适合先从美股日线开始，按历史长度和时效再升级。套餐和价格会变，以 [Massive](https://massive.com/pricing?product=stocks) 与 [Alpaca](https://alpaca.markets/data) 的定价页为准。
 
 A 股目前可选 BaoStock、AKShare 和 Tushare：前两者无需 token，Tushare 的约 120 积分档提供未复权日线，通常在交易日 15 到 17 点更新；财务、复权、分钟数据需要另外的积分或权限。港股日线使用 yfinance，AKShare 可提供佐证；加密日线来自 Binance 或 Coinbase，各交易所序列分开保存。各 provider 的粒度、历史范围、额度和使用条款整理在 [OpenBars 数据源说明](https://github.com/Liyuk/openbars/blob/main/DATA_SOURCES.zh-CN.md)。
 
-付费计划提供更高额度、更长历史或实时覆盖。Massive Stocks Business 标价每月 2,499 美元，并注明商业用途；个人计划与商业计划授权不同，见 [Massive Business](https://massive.com/business)。openbars 以 Apache-2.0 开源，行情需用自己的 provider 账号获取。
+付费计划提供更高额度、更长历史或实时覆盖。商业使用要看 provider 自己的授权条款，个人计划和商业计划授权不同，见 [Massive Business](https://massive.com/business)。openbars 以 Apache-2.0 开源，只负责采集和整理，行情需用自己的 provider 账号获取。
+
+## 现在做到哪一步，不做什么
+
+目前是 v0.1.0，pre-alpha，API 随时可能变化。日线可以跑通美股、加密、A 股和港股；美股小时线可以采集到 raw 层；港股的 AKShare 佐证适配器还没接进 CLI；其他非日线粒度仍在路线图里。没有验证过的数据源只能尽力而为，不做承诺。
+
+它不是交易终端、下单系统，不处理逐笔和实时行情，也不是回测框架，回测由读取这份数据的其他项目来做。`openbars serve` 是本机只读界面，默认只绑回环地址，不抓取也不写库；绑到非回环地址需要显式确认，而且没有内置鉴权和 TLS，要对外暴露得自己做网络隔离或反向代理。
 
 ## 我怎么用它
 
 用 `openbars init` 生成配置，再用 `openbars plan` 预览任务和请求预算；`run` 采集，`backfill` 补历史，`status` 看任务和 checkpoint，`verify` 输出各市场的覆盖与数据一致性报告。将 `run` 放进 cron、systemd timer 或 macOS LaunchAgent，就能按市场的 final 时间安排每日更新。读取可选 `openbars serve` 的本机只读界面与 `/api/v1` JSON API，也可以用 Python BarReader、DuckDB、pandas、polars 或直接读取 Parquet。
 
-每次 `run` 或 `backfill` 结束，OpenBars 都会在 `_status/` 留下本次、最近一次运行和各市场 session 的结果，包含任务状态、按证券去重的 raw / canonical 统计及数据来源。`openbars status --json` 可输出最近一轮；配置 webhook 后，状态 JSON 会以 HMAC-SHA256 签名发送，投递结果也会写回状态文档。
+每次 `run` 或 `backfill` 结束，OpenBars 都会在 `_status/` 留下本次、最近一次运行和各市场 session 的结果，`openbars status --json` 可输出最近一轮；要接自己的通知或自动化，可以配置 webhook，状态 JSON 会带 HMAC-SHA256 签名发送，投递结果也会写回状态文档。
 
 我会用它做多市场日线回测、策略筛选和选股条件验证。做因子时，再把财务、公告或宏观数据接到同一套研究流程里。项目用统一代码处理来源选择、证券身份、交易日历、复权和质量标记，行情则留在自己的机器上。
 
