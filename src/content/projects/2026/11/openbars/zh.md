@@ -52,6 +52,8 @@ flowchart LR
 
 页面按市场显示 provisional/final 阶段：美股到次日 00:00 ET、加密到次日 00:30 UTC、A 股和港股到各自收市后 30 分钟转为 final。代码里已核实 Massive 全市场日线次日 00:00 ET 可取，Alpaca SIP 当日请求截止到当前时间前 16 分钟；其他 provider 按各自接口尽力采集。`freshness` 描述数据时效，`available_at` 标记最早研究时间；`quality flags` 则记录来源分歧、尖峰、缺量、停牌或涨跌停等情况。每天采集后，Dashboard 可以用来检查进度，Flags 页集中查看需要复核的 K 线。
 
+Massive 返回 `DELAYED` 时，OpenBars 会将其标为 `data_not_ready`，不消耗普通失败的重试次数。默认从美东次日 00:15 起每 45 分钟重试，最多 4 次、等待不超过 3.5 小时；`run --until-idle` 等待重试，`--no-wait` 立即退出，由下次定时任务接续。重启后仍按任务记录计算窗口。回补规划会跳过已有未结束任务；相同 K 线重复写入不增加 canonical 版本，运行统计也会按 session 和证券去重。
+
 ## 三类数据问题怎么处理
 
 **股票代码会被复用。** 公司退市后，同一个 ticker 可能落到另一家公司头上，不同 provider 对代码的记录也不完全一致。openbars 给每只证券分配稳定 ID，并记录每条代码映射的有效日期。查历史行情时按日期解析代码，所以同一个代码前后两家公司的 K 线不会混在一起。
@@ -76,7 +78,7 @@ A 股目前可选 BaoStock、AKShare 和 Tushare：前两者无需 token，Tusha
 
 用 `openbars init` 生成配置，再用 `openbars plan` 预览任务和请求预算；`run` 采集，`backfill` 补历史，`status` 看任务和 checkpoint，`verify` 输出各市场的覆盖与数据一致性报告。将 `run` 放进 cron、systemd timer 或 macOS LaunchAgent，就能按市场的 final 时间安排每日更新。读取可选 `openbars serve` 的本机只读界面与 `/api/v1` JSON API，也可以用 Python BarReader、DuckDB、pandas、polars 或直接读取 Parquet。
 
-每次 `run` 或 `backfill` 结束，OpenBars 都会在数据目录的 `_status/` 留下完成记录：每次运行一份、最近一次一份，以及各市场 session 的最新结果。文档里有任务结果、写入的 raw / canonical 行数和来源；`openbars status --json` 可以直接输出最近一轮。需要把数据更新接到自己的通知或自动化流程时，再配置 webhook 将同一份状态 JSON 以 HMAC-SHA256 签名发送出去，投递结果也会回写到状态文档。
+每次 `run` 或 `backfill` 结束，OpenBars 都会在 `_status/` 留下本次、最近一次运行和各市场 session 的结果，包含任务状态、按证券去重的 raw / canonical 统计及数据来源。`openbars status --json` 可输出最近一轮；配置 webhook 后，状态 JSON 会以 HMAC-SHA256 签名发送，投递结果也会写回状态文档。
 
 我会用它做多市场日线回测、策略筛选和选股条件验证。做因子时，再把财务、公告或宏观数据接到同一套研究流程里。项目用统一代码处理来源选择、证券身份、交易日历、复权和质量标记，行情则留在自己的机器上。
 
