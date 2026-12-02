@@ -42,7 +42,7 @@ Editorial and writing-quality standards — voice, per-collection structure, the
 | Clean English AI patterns after 信达雅 translation             | `.claude/skills/humanizer/SKILL.md`            |
 | Final judgment gate before `draft: false`                      | `.claude/skills/content-review/SKILL.md`       |
 
-The frontend design skills (`impeccable`, `design-taste-frontend`, `redesign-existing-projects`) are vendored third-party material for UI work and carry no content-publishing authority.
+The frontend design skills (`design-taste-frontend`, `redesign-existing-projects`) are vendored third-party material for UI work and carry no content-publishing authority.
 
 A skill operationalizes a rule `agent/` already states. Where a skill and `agent/` disagree, `agent/` wins and the skill is the file to fix.
 
