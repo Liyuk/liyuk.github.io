@@ -5,7 +5,7 @@ description: AI 时代的核心竞争力在哪？AI 能把普通人带到"伪专
 locale: zh-CN
 translationStatus: original
 createdAt: 2026-12-02
-draft: true
+draft: false
 type: essay
 tags: [technology, learning, self-reflection, career-development]
 citationUrls:
