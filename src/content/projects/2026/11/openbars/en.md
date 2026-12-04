@@ -10,15 +10,15 @@ relatedQueries:
   - free market data for backtesting
 createdAt: 2026-11-14
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/openbars
-draft: true
+draft: false
 tags: [open-source, python, data, time-series]
 translationKey: 2026/11/openbars
 ---
 
-When I started building a quantitative backtesting and stock-screening system, I thought I would keep data collection, strategies, and factors in one project. Later, I realized I did not need as much data as I had expected. Daily bars from public sources were enough for many backtests. The time went into what happened after downloading them: why two sources disagreed on the same session, whether a stock had changed tickers, how to align prices after a split, and which sessions were missing from each daily update.
+When I started building a quantitative backtesting and stock-screening system, I thought I would keep data collection, strategies, and factors in one project. Later, I realized I did not need as much data as I had expected. Daily bars from public sources were enough for many backtests. Most of the work came after downloading them: why two sources disagreed on the same session, whether a stock had changed tickers, how to align prices after a split, and which sessions were missing from each daily update.
 
 Those issues were not specific to one strategy, but they affected all of them. Over roughly two months, I extracted market-data collection, reconciliation, and cleaning from the quant system and made [openbars](https://github.com/Liyuk/openbars). It runs locally and gathers data from providers with free tiers, keeping both their raw bars and the organized results in a data directory you control. Backtests and screeners can reuse the same data instead of starting with another API integration.
 
@@ -60,7 +60,7 @@ When Massive returns `DELAYED` for a daily bar, OpenBars treats it as data that 
 
 **Keep both the raw layer and the canonical layer.** If only the cleaned result were kept, there would be no way to go back and see what a source originally delivered. So each provider's raw bars are appended as immutable Parquet parts, and the canonical layer is a selection made on top of them. Writes use a temporary file and an atomic replace, the last writer wins on the same key, and DuckDB holds only views that can be deleted and rebuilt at any time. Prices and volumes are stored as fixed-point decimals, never binary floats.
 
-**Select whole bars; do not stitch fields or interpolate.** For each instrument and trading day, a market's own policy selects one complete bar from one source. It does not combine one provider's price with another's volume, and crypto stays separate by exchange and is never merged. A missing trading day stays missing rather than being filled, and a suspicious bar is flagged rather than deleted. That way every bar a backtest uses can be traced to its source.
+**Select whole bars; do not stitch fields or interpolate.** For each instrument and trading day, the market's policy selects one complete bar from a single source. It does not combine one provider's price with another's volume, and crypto stays separate by exchange and is never merged. A missing trading day stays missing rather than being filled, and a suspicious bar is flagged rather than deleted. That way every bar a backtest uses can be traced to its source.
 
 **Timeliness, quality, and completeness are stated separately.** `freshness` only says whether a bar is provisional or final. Quality problems are expressed by `flags` and `quality_status`, and the coverage on the dashboard is only observed coverage. None of the three substitutes for another.
 
@@ -82,7 +82,7 @@ Free plans work well for backtests and daily research; the main differences are 
 
 For A-shares, OpenBars supports BaoStock, AKShare, and Tushare. BaoStock and AKShare do not require a token; Tushare's roughly 120-point tier provides unadjusted daily bars, usually updated between 3 and 5 p.m. on trading days. Financials, adjusted bars, and minute data have separate access requirements ([Tushare update guide](https://tushare.pro/document/1?doc_id=108)). Hong Kong daily bars use yfinance, with AKShare available as corroboration; crypto bars come from Binance or Coinbase and remain separate by exchange. The [OpenBars data-source guide](https://github.com/Liyuk/openbars/blob/main/DATA_SOURCES.zh-CN.md) lists supported intervals, history, quotas, and terms.
 
-Paid plans mainly buy higher quotas, deeper history, broader coverage, and real-time access. Whether data can be displayed or used commercially depends on the provider's own license, and individual and business plans carry different rights ([Massive Business](https://massive.com/business)). openbars is Apache-2.0 software for collecting and organizing data. Users fetch the market data through their own accounts, under each provider's terms.
+Paid plans generally offer higher quotas, deeper history, broader coverage, and real-time access. Whether data can be displayed or used commercially depends on the provider's own license, and individual and business plans carry different rights ([Massive Business](https://massive.com/business)). openbars is Apache-2.0 software for collecting and organizing data. Users fetch the market data through their own accounts, under each provider's terms.
 
 ## Where it stands, and what it does not do
 
@@ -98,7 +98,7 @@ Every `run` or `backfill` writes a completion record under `_status/` in the dat
 
 I would use it for daily backtests across markets, strategy screening, and stock-selection rules. Factor research can add financial statements, filings, or macro data to the same workflow. OpenBars gives those projects one local place for provider selection, instrument identity, trading calendars, adjustments, and quality flags; the market data itself stays on my machine.
 
-Separating the data layer lets strategies reuse the same checked, traceable bars.
+Separating the data layer lets strategies reuse the same validated, traceable bars.
 
 ## Contribute
 

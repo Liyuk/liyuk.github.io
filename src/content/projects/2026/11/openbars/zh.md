@@ -13,7 +13,7 @@ locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/openbars
-draft: true
+draft: false
 tags: [open-source, python, data, time-series]
 translationKey: 2026/11/openbars
 ---
