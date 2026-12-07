@@ -21,7 +21,7 @@ export const dict = {
     navigation: { writing: '写作', columns: '专栏', projects: '项目', research: '研究', photos: '影像', about: '关于', consulting: '咨询', links: '友链', start: '开始', tags: '标签', search: '搜索', main: '主导航', menu: '菜单', menuOpen: '打开菜单', menuClose: '关闭菜单' },
     language: { current: '中文', alternate: 'EN' },
     theme: { toDark: '切换为深色模式', toLight: '切换为浅色模式' },
-    accessibility: { home: 'Liyuk 首页', siteSettings: '站点设置', skipToContent: '跳到正文' },
+    accessibility: { home: '沉默土豆 首页', siteSettings: '站点设置', skipToContent: '跳到正文' },
     footer: { publishedOpenly: '缓慢构建，公开发布。', rss: '订阅 RSS', nameMark: '。', license: 'CC BY-NC-SA 4.0', elsewhere: '在别处', email: '邮箱', github: 'GitHub', x: 'X', linkedin: 'LinkedIn' },
     entry: {
       updatedAt: '更新于',
@@ -107,7 +107,7 @@ export const dict = {
     navigation: { writing: 'Writing', columns: 'Columns', projects: 'Projects', research: 'Research', photos: 'Photos', about: 'About', consulting: 'Work with me', links: 'Links', start: 'Start', tags: 'Tags', search: 'Search', main: 'Main navigation', menu: 'Menu', menuOpen: 'Open menu', menuClose: 'Close menu' },
     language: { current: 'EN', alternate: '中文' },
     theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
-    accessibility: { home: 'Liyuk home', siteSettings: 'Site settings', skipToContent: 'Skip to content' },
+    accessibility: { home: 'Silent Potato home', siteSettings: 'Site settings', skipToContent: 'Skip to content' },
     footer: { publishedOpenly: 'Built slowly, published openly.', rss: 'RSS', nameMark: '. ', license: 'CC BY-NC-SA 4.0', elsewhere: 'Elsewhere', email: 'Email', github: 'GitHub', x: 'X', linkedin: 'LinkedIn' },
     entry: { updatedAt: 'Updated', publishedAt: 'Published', readingMinutes: (n) => `${n} min read`, readFull: 'Read full post', columnIn: (label, order) => `Part of the column “${label}” · Chapter ${order}`, tagsAria: 'Tags', columnChaptersAria: 'Column chapters', types: { essay: 'Short', note: 'Method', 'case-study': 'Case', research: 'Deep research', project: 'Project', consulting: 'Consulting', gallery: 'Photos' } },
     column: { eyebrow: 'Column', count: (n) => `${n} posts`, current: 'This chapter', position: (order, total) => `Chapter ${order} of ${total}`, read: ' (read)' },
