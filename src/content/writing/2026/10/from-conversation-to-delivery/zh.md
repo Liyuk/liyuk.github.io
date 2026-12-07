@@ -26,7 +26,7 @@ citationUrls:
   - https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse
   - https://manus.im/en/blog/introducing-manus-2-0
   - https://instinct.com/
-  - https://today.ai/articles/blog/what-is-today
+  - https://web.archive.org/web/20260810120000/https://today.ai/articles/blog/what-is-today
   - https://www.perplexity.ai/personal-computer
   - https://www.genspark.ai/helpcenter/super-agent
   - https://www.anthropic.com/research/demystifying-evals-for-ai-agents
@@ -101,7 +101,7 @@ flowchart LR
 
 Manus 与 Grok Bot 的对照也类似。Manus 2.0 的[官方介绍](https://manus.im/en/blog/introducing-manus-2-0)把重点放在一套连续的任务执行环境：Cascade harness 按任务调入专门能力，Cloud Computer 给需要长期运行的项目一台常驻机器，Automations 可以由时间或连接服务中的事件触发。新产品 Cue 则把 Agent 团队单独做成入口：每个 Agent 有自己的邮箱、电话号码、钱包和电脑，可以围绕共享目标分工。Grok Bot 更突出长期 Bot 身份、共享环境和相互交接。这里比较的是产品公开描述的组织方式，不是我对这些功能的实测评价。
 
-Personal Agent 也不是一种固定形态。[Instinct](https://instinct.com/)把入口放在短信和电话上，Agent 通过手机和电脑替用户订餐、订票或安排日常事务；[Today AI](https://today.ai/articles/blog/what-is-today)强调跨设备的个人记忆、主动发现变化，并在用户确认后操作日历、邮件等服务。[Perplexity Personal Computer](https://www.perplexity.ai/personal-computer)则把本地电脑接进常驻 Agent：它能操作本地文件和应用、从手机发起任务，并在 Mac mini 上保持 24 小时运行；官方现已提供 Mac 版，也推出 Windows 版。[Genspark Super Agent](https://www.genspark.ai/helpcenter/super-agent)更像任务到产物的通用执行器，主打多步骤工作、专用沙箱、项目文件和把流程存成 Skill。它们都可以放进 Personal Agent 的讨论，但彼此不在同一层：有的强调长期了解一个人，有的强调代办现实事务，有的强调把一项复杂工作做完。
+Personal Agent 也不是一种固定形态。[Instinct](https://instinct.com/)把入口放在短信和电话上，Agent 通过手机和电脑替用户订餐、订票或安排日常事务；[Today AI](https://web.archive.org/web/20260810120000/https://today.ai/articles/blog/what-is-today)强调跨设备的个人记忆、主动发现变化，并在用户确认后操作日历、邮件等服务。[Perplexity Personal Computer](https://www.perplexity.ai/personal-computer)则把本地电脑接进常驻 Agent：它能操作本地文件和应用、从手机发起任务，并在 Mac mini 上保持 24 小时运行；官方现已提供 Mac 版，也推出 Windows 版。[Genspark Super Agent](https://www.genspark.ai/helpcenter/super-agent)更像任务到产物的通用执行器，主打多步骤工作、专用沙箱、项目文件和把流程存成 Skill。它们都可以放进 Personal Agent 的讨论，但彼此不在同一层：有的强调长期了解一个人，有的强调代办现实事务，有的强调把一项复杂工作做完。
 
 ChatGPT Work 也把多步任务、工具、定时执行和可审阅产物放在一起，和 Manus、Genspark 的任务执行路径有交集。这样看，产品边界会重叠；我更想比较的是它们把哪些工作交给 Agent 自己推进、需要人审批什么、任务结束时留下什么结果。公开介绍能说明设定，不能替代同一任务下的体验比较。
 
