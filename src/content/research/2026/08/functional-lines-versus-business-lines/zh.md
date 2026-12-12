@@ -12,6 +12,15 @@ column: { slug: engineering-ai-judgment, order: 4 }
 primaryQuery: "AI 时代 组织架构"
 searchIntent: essay
 relatedQueries: ["职能型 业务型 组织", "AI 对组织分工的影响", "全栈业务团队", "组织架构调整"]
+citationUrls:
+  - "https://teamtopologies.com/"
+  - "https://itrevolution.com/articles/team-topologies-2nd-edition-real-world-lessons-from-the-global-business-community/"
+  - "https://github.com/gmkzwwg/cs-learning-atlas/blob/master/collections/_engineering/7.3.software-process-delivery-iteration-and-coordination.md"
+  - "https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249"
+  - "http://www.nbd.com.cn/rss/sohu/articles/4294437.html"
+  - "https://www.hrloo.com/dk/76794?blog_id=14786826"
+  - "https://news.bjd.com.cn/2026/06/22/11820068.shtml"
+  - "https://society.yunnan.cn/system/2026/06/23/034053679.shtml"
 ---
 
 **版本：** 0.1（工作稿）

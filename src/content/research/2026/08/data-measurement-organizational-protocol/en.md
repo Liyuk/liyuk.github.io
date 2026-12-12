@@ -16,6 +16,11 @@ translationKey: 2026/08/data-measurement-organizational-protocol
 primaryQuery: "how to build a metrics framework"
 searchIntent: howto
 relatedQueries: ["metric definitions", "metric tiering", "metrics dictionary", "data-driven retrospectives"]
+citationUrls:
+  - "https://research.google/pubs/taming-google-scale-continuous-testing/"
+  - "https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/"
+  - "https://dora.dev/guides/dora-metrics/"
+  - "https://web.dev/articles/vitals"
 ---
 
 **Version:** 0.1 (working paper)

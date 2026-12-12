@@ -16,6 +16,15 @@ translationKey: 2026/08/functional-lines-versus-business-lines
 primaryQuery: "organizational structure in the AI era"
 searchIntent: essay
 relatedQueries: ["functional vs business unit structure", "AI impact on team structure", "cross-functional product teams"]
+citationUrls:
+  - "https://teamtopologies.com/"
+  - "https://itrevolution.com/articles/team-topologies-2nd-edition-real-world-lessons-from-the-global-business-community/"
+  - "https://github.com/gmkzwwg/cs-learning-atlas/blob/master/collections/_engineering/7.3.software-process-delivery-iteration-and-coordination.md"
+  - "https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249"
+  - "http://www.nbd.com.cn/rss/sohu/articles/4294437.html"
+  - "https://www.hrloo.com/dk/76794?blog_id=14786826"
+  - "https://news.bjd.com.cn/2026/06/22/11820068.shtml"
+  - "https://society.yunnan.cn/system/2026/06/23/034053679.shtml"
 ---
 
 **Version:** 0.1 (working paper)

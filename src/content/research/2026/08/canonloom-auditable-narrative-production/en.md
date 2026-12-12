@@ -15,6 +15,30 @@ translationKey: 2026/08/canonloom-auditable-narrative-production
 primaryQuery: "AI long-form fiction writing"
 searchIntent: project
 relatedQueries: ["AI novel writing tool", "human-AI collaborative fiction", "story consistency with LLMs", "CanonLoom"]
+citationUrls:
+  - "https://aclanthology.org/2023.acl-long.190/"
+  - "https://aclanthology.org/2024.eacl-long.147/"
+  - "https://aclanthology.org/2025.naacl-long.63/"
+  - "https://arxiv.org/abs/2506.16445"
+  - "https://arxiv.org/abs/2508.03137"
+  - "https://aclanthology.org/2025.findings-acl.1071/"
+  - "https://aclanthology.org/2024.emnlp-main.1046/"
+  - "https://arxiv.org/abs/2506.10161"
+  - "https://aclanthology.org/2026.eacl-srw.39/"
+  - "https://arxiv.org/abs/2607.05577"
+  - "https://arxiv.org/abs/2607.00918"
+  - "https://aclanthology.org/2026.findings-acl.428/"
+  - "https://aclanthology.org/2026.findings-acl.410/"
+  - "https://github.com/NousResearch/autonovel"
+  - "https://github.com/haowjy/creative-writing-skills"
+  - "https://github.com/danjdewhurst/story-skills"
+  - "https://github.com/leenbj/novel-creator-skill"
+  - "https://github.com/forsonny/book-os"
+  - "https://github.com/Ckokoski/authorclaw"
+  - "https://github.com/Narcooo/inkos"
+  - "https://github.com/EdwardAThomson/NovelWriter"
+  - "https://github.com/dylanhogg/gptauthor"
+  - "https://github.com/jwynia/agent-skills"
 ---
 
 **Version:** CanonLoom 0.2.0 final

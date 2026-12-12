@@ -1,7 +1,7 @@
 ---
 title: "Keeping Differences at the Configuration Layer: Architecture for a Multi-Domain Platform"
 seoTitle: "Multi-Domain Platform Architecture: Config Over Code"
-description: "Content, search, commerce, and growth systems repeatedly face the same challenge across multiple countries, industries, and scenarios: how to reuse stable capabilities while keeping business expressions distinct. How should boundaries be drawn between configuration, protocols, components, and orchestration?"
+description: "How multi-country platforms reuse stable capabilities while keeping business rules distinct—drawing boundaries across config, protocols, components, and orchestration."
 locale: en
 translationStatus: reviewed
 createdAt: 2026-08-29

@@ -1,7 +1,7 @@
 ---
 title: "Where Exactly Is the Cache? Locality in a Multi-Layer Execution Service"
 seoTitle: "Cache Locality in a Multi-Layer Execution Service"
-description: "Using a multi-layer execution service as an example, this article breaks down the multiple levels of locality across request identity, edge routing, execution resources, and backend caches, then presents reusable approaches to routing, invalidation, failover, and observability."
+description: "Levels of cache locality across request identity, edge routing, workers, and backends—with reusable patterns for routing, invalidation, failover, and observability."
 locale: en
 createdAt: 2026-08-28
 publishedAt: 2026-08-28

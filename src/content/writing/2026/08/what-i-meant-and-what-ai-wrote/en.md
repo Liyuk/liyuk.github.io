@@ -1,6 +1,6 @@
 ---
 title: "AI Writes Well, But Is This Really What I Mean?"
-description: "A personal reflection on using AI: it can make facts, feelings, and reasoning I already have much clearer, but it cannot replace the accumulation of knowledge or the formation of judgment. It can also leave me feeling pushed along by content and an intensified work state."
+description: "AI clarifies facts and reasoning I already have, but cannot replace real knowledge or judgment—and easily pulls me into a busy illusion of progress."
 locale: en
 translationStatus: reviewed
 createdAt: 2026-08-28

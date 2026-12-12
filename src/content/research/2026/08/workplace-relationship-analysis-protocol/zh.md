@@ -11,6 +11,17 @@ tags: [workplace, power, professional-relationships, risk-analysis, human-ai-col
 primaryQuery: "职场关系分析"
 searchIntent: howto
 relatedQueries: ["职场权力结构", "职场冲突怎么处理", "权责错位", "职场 风险信号"]
+citationUrls:
+  - "https://doi.org/10.1037/rev0000111"
+  - "https://doi.org/10.1371/journal.pone.0135225"
+  - "https://doi.org/10.1111/j.1464-0597.2007.00312.x"
+  - "https://psycnet.apa.org/record/2002-11678-004"
+  - "https://doi.org/10.1146/annurev-orgpsych-041015-062539"
+  - "https://doi.org/10.1111/j.1468-2370.2012.00339.x"
+  - "https://doi.org/10.1177/0950017010389239"
+  - "https://doi.org/10.2307/2666999"
+  - "https://doi.org/10.1016/j.jvb.2018.11.005"
+  - "https://doi.org/10.1037/ocp0000056"
 ---
 
 **版本：** 0.1（工作稿）

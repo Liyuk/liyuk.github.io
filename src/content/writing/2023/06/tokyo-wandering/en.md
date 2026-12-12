@@ -12,11 +12,11 @@ primaryQuery: "tokyo six day trip real expenses experience"
 searchIntent: essay
 relatedQueries:
   - "tokyo cost of living accommodation prices"
-  - "shibuya shibuya kamakura day trip"
+  - "ginza shibuya kamakura day trip"
   - "tokyo transit crowding metro"
 ---
 
-> All prices and exchange rates below are personal records from June 2023 and do not represent current prices or travel advice.
+> Prices and exchange rates below are just personal notes from June 2023—treat them as a snapshot, not a current guide.
 
 ## A 19-Square-Meter Hotel
 

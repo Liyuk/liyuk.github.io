@@ -16,6 +16,8 @@ translationKey: 2026/08/connection-oriented-problem-location
 primaryQuery: "how to find the root problem"
 searchIntent: howto
 relatedQueries: ["problem framing method", "structured problem solving framework", "root cause thinking lenses"]
+citationUrls:
+  - "https://www.semanticscholar.org/paper/Culture,-dialectics,-and-reasoning-about-Peng-Nisbett/073c71e1972025e05eb69f0e992b28aa68bfc7b1"
 ---
 
 **Version:** 0.1 (working paper)

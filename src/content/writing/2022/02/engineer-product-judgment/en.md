@@ -68,9 +68,9 @@ At this stage, you should expand from "looking at one requirement" to "looking a
 
 ### Stage 5: Understand the Market, Competition, and Trends from a Wider Perspective
 
-More mature judgment places the project in a larger environment: whether user needs are changing, how supply and cost are changing, what problems similar approaches have solved, and what new boundaries technology has brought. This is not asking engineers to produce strategy reports on demand, but to avoid discussing only local optima from an internal perspective.
+More mature judgment places the project in a larger environment: whether user needs are changing, how supply and cost are changing, what problems similar approaches have solved, and what new boundaries technology has brought. Engineers do not need to write strategy reports on demand; the point is to avoid debating only local optima from inside the team.
 
-This layer is hard, and you don't need to pretend to have certain answers. What matters is forming hypotheses, seeking outside evidence, admitting the information is incomplete, and revising your judgment as the facts change. Real planning is not about predicting with absolute accuracy but about keeping a sense of direction and the ability to adjust amid change.
+This layer is hard, and you don't need to pretend to have certain answers. What matters is forming hypotheses, seeking outside evidence, admitting the information is incomplete, and revising your judgment as the facts change. Real planning relies on keeping a sense of direction and adjusting as things change; nobody predicts the future accurately.
 
 ## 2. From Requirements to User Problems: Three Layers of Questioning
 
@@ -112,7 +112,7 @@ This forces the team to answer several key questions: which link does the plan a
 
 ### How Technical Metrics Connect to User Value
 
-Technical metrics are not business value in themselves, but they often sit at important positions in the causal chain. When expressing this, avoid the leap from "better performance, therefore better experience"; instead, explain the concrete mechanism: waiting or failure on key steps decreases, users reach an actionable state faster, tasks are interrupted less, and only then do subsequent behaviors have a chance to happen.
+Technical metrics often sit at key links in the causal chain, even though they are not business value on their own. When expressing this, avoid the leap from "better performance, therefore better experience"; instead, explain the concrete mechanism: waiting or failure on key steps decreases, users reach an actionable state faster, tasks are interrupted less, and only then do subsequent behaviors have a chance to happen.
 
 The same optimization has different priority in different scenarios. If the problem sits before a critical task, has a wide impact, and is backed by evidence, it is worth prioritizing; if it sits on a low-frequency, non-critical path, you should compare its opportunity cost against other work. Foundational work that cannot directly form a business chain is still worth doing, but you should be clear that it solves reliability, efficiency, or long-term maintenance problems — and avoid packaging every technical investment as short-term growth.
 
@@ -124,7 +124,7 @@ Writing out both the positive and negative chains shifts the discussion from "sh
 
 ## 4. How to Map the Business and Make Plans
 
-When you begin to own a direction that evolves continuously, you should switch from a requirement list to a business map. The point of the map is not to show coverage but to find the problems genuinely worth investing in.
+When you begin to own a direction that evolves continuously, you should switch from a requirement list to a business map. The map exists to surface the problems genuinely worth investing in, rather than to show how much ground you cover.
 
 ### First, Locate Your Own Scope
 
@@ -154,19 +154,19 @@ Product understanding is not knowledge you "finish learning" once. Waiting to le
 
 ### Why Review Matters
 
-A review is not for grading the past but for calibrating judgment. One review can check along the causal chain: Was the problem defined correctly? Were the target users actually reached? Was the mechanism understood and adopted? Was the implementation stable? Were the results influenced by other factors? What should be kept, stopped, or adjusted next time?
+A review calibrates judgment instead of grading the past. One review can check along the causal chain: Was the problem defined correctly? Were the target users actually reached? Was the mechanism understood and adopted? Was the implementation stable? Were the results influenced by other factors? What should be kept, stopped, or adjusted next time?
 
 Falling short of expectations does not mean the work had no value. If you can locate where the chain broke, you gain knowledge more reusable than "success or failure." In the long run, judgment is formed precisely through this repeated calibration.
 
 ### Asking, Answering, and Explaining
 
-A high-quality question is not the vague "how do we do it" but rather states the known facts, your own understanding, the reasoning step that is genuinely stuck, and what kind of help you hope to get. Answering a question is not throwing out a conclusion either, but explaining the premises, the path of reasoning, and the boundaries.
+A strong question goes beyond a vague "how do we do it" and lays out the known facts, your current view, the exact step where reasoning stalls, and what help you need. Likewise, a useful answer shares the premises, reasoning path, and boundaries rather than just dropping a conclusion.
 
 Explaining a problem to someone unfamiliar with the background is a good way to test your understanding. If you can only restate terms, you are still at the input stage; if you can explain the goal, the chain, the trade-offs, and the risks, you have formed your own judgment. Writing short reviews, organizing sharing sessions, and discussing with collaborators are all effective practice.
 
 ### Stay Open and Keep Producing Output
 
-Experience brings efficiency but also inertia. When facing a new problem, respect your existing experience while also acknowledging that it may not apply to new users, constraints, and environments. Staying open is not changing your position lightly, but being willing to let evidence revise your conclusions.
+Experience brings efficiency but also inertia. When facing a new problem, respect your existing experience while also acknowledging that it may not apply to new users, constraints, and environments. Staying open means letting evidence revise your conclusions without changing your position lightly.
 
 Producing output makes thinking testable. You can start from the smallest form: record a requirement's user task, key assumptions, the plan's trade-offs, and the feedback after release. With continuous accumulation, these records become a shared judgment asset for both you and the team.
 
@@ -244,9 +244,9 @@ In the early stage of a new domain, you can first learn the basic concepts, typi
 
 ### How Do You Train Critical Thinking?
 
-Critical thinking is not about rebuttal, but about making conclusions withstand scrutiny. You can build a few fixed habits: distinguish facts, explanations, and suggestions; write out the premises for key conclusions; actively look for counterexamples and failure conditions; compare alternatives side by side; and check your earlier reasoning against the results afterward.
+Critical thinking makes conclusions withstand scrutiny; it is not just rebuttal. You can build a few fixed habits: distinguish facts, explanations, and suggestions; write out the premises for key conclusions; actively look for counterexamples and failure conditions; compare alternatives side by side; and check your earlier reasoning against the results afterward.
 
-A good review, therefore, is not about finding fault but about helping the team complete the reasoning chain. What it asks is not "is this plan good or bad" but "is the goal clear, is the evidence sufficient, have constraints been missed, how do we roll back on failure, and how do we verify the result." Over the long term, giving and receiving such feedback makes your judgment increasingly stable.
+A good review therefore helps the team complete the reasoning chain instead of hunting for faults. Rather than asking "is this plan good or bad," it asks: "Is the goal clear? Is the evidence enough? Are constraints missing? How do we roll back on failure, and how do we verify the result?" Over the long term, giving and receiving such feedback makes your judgment increasingly stable.
 
 ### How Do You Explain a Problem Clearly?
 
@@ -258,10 +258,10 @@ If you cannot explain a decision in plain language to someone unfamiliar with th
 
 You don't need to write long essays every day, nor form an opinion on everything. Just keep a short record for the work you own: What do I currently think the problem is? Which facts does this judgment depend on? How do I plan to verify it? Once the results come back, has my judgment been updated?
 
-The hard part of sustained thinking is not method but the willingness to admit "I don't know" and "I was wrong before." Only by treating correction as a normal part of learning, rather than proof of incompetence, can feedback truly enter the next decision.
+Sustained thinking depends less on method than on the willingness to admit "I don't know" and "I was wrong before." Only by treating correction as a normal part of learning, rather than proof of incompetence, can feedback truly enter the next decision.
 
 ## Conclusion
 
-In the end, an engineer's product judgment is not about making technical work look more "business-savvy," but about solving problems more accurately, making trade-offs, and taking responsibility for the results.
+In the end, product judgment helps engineers solve problems accurately, make clearer trade-offs, and own the outcome—not merely sound "business-savvy."
 
 Starting with your next requirement, ask one less "how do we implement this feature" and one more "whose behavior is it meant to change, and why can this plan work." When an engineering plan can be clearly placed between the user's problem and the business outcome, technical ability finally gains a true sense of direction.

@@ -27,7 +27,7 @@ relatedQueries:
 
 [View the project and installation guide on GitHub ↗](https://github.com/Liyuk/dsh-skin-chatlab)
 
-This release moves dsh-skin-chatlab beyond a single Feishu adaptation. DSH Web can now switch between six independently published visual skins: Feishu, Slack, WeCom, DingTalk, Telegram, and WhatsApp.
+This release moves dsh-skin-chatlab beyond the [initial Feishu DSH skin adaptation](/en/projects/2026/08/dsh-skin-chatlab/). DSH Web can now switch between six independently published visual skins: Feishu, Slack, WeCom, DingTalk, Telegram, and WhatsApp.
 
 ## What the upgrade delivers
 

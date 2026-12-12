@@ -16,6 +16,14 @@ column: { slug: engineering-ai-judgment, order: 2 }
 primaryQuery: "developer productivity metrics"
 searchIntent: essay
 relatedQueries: ["engineering feedback loops", "developer experience", "AI and developer productivity", "DORA metrics"]
+citationUrls:
+  - "https://dora.dev/ai/gen-ai-report/report/"
+  - "https://research.google/pubs/taming-google-scale-continuous-testing/"
+  - "https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/"
+  - "https://research.google/pubs/lessons-from-building-static-analysis-tools-at-google/"
+  - "https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/"
+  - "https://cloud.google.com/resources/content/dora-roi-of-ai-assisted-software-development"
+  - "https://getdx.com/blog/2026-dx-benchmarks-are-now-available/"
 ---
 
 **Version:** 0.1 (working paper)

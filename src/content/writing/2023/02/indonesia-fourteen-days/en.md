@@ -17,7 +17,7 @@ relatedQueries:
   - "jakarta city structure wealth gap"
 ---
 
-> All prices and conversions in this piece are personal records from Jakarta in February 2023 and do not represent current prices or statistics.
+> These prices and conversions are just notes I jotted down in Jakarta in February 2023; they have almost certainly changed by now.
 
 ## A City Folded and Cut Apart
 

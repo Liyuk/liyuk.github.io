@@ -16,6 +16,13 @@ translationKey: 2026/08/ai-engineering-capability-boundaries
 primaryQuery: "adopting AI in engineering teams"
 searchIntent: howto
 relatedQueries: ["AI pilot program engineering", "AI coding governance", "measuring AI impact on engineering", "AI agent authorization boundaries"]
+citationUrls:
+  - "https://arxiv.org/abs/2405.15793"
+  - "https://arxiv.org/abs/2310.06770"
+  - "https://modelcontextprotocol.io/specification/2026-07-28/"
+  - "https://dora.dev/ai/gen-ai-report/report/"
+  - "https://arxiv.org/abs/2606.21804"
+  - "https://research.google/blog/deeper-insights-into-retrieval-augmented-generation-the-role-of-sufficient-context/"
 ---
 
 **Version:** 0.3 (working paper)

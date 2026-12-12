@@ -25,7 +25,7 @@ relatedQueries:
 
 [在 GitHub 查看项目与安装说明 ↗](https://github.com/Liyuk/dsh-skin-chatlab)
 
-这次升级解决的不是“换一套颜色”，而是把 dsh-skin-chatlab 从一套飞书适配，推进成一个真正可扩展的聊天皮肤系统：同一个 DSH Web 工作台，现在可以切换飞书、Slack、企业微信、钉钉、Telegram 和 WhatsApp 六套视觉语言。
+这次升级解决的不是“换一套颜色”，而是把 dsh-skin-chatlab 从最初的[飞书 DSH 皮肤适配](/projects/2026/08/dsh-skin-chatlab/)，推进成一个真正可扩展的聊天皮肤系统：同一个 DSH Web 工作台，现在可以切换飞书、Slack、企业微信、钉钉、Telegram 和 WhatsApp 六套视觉语言。
 
 ## 现在具备什么能力
 

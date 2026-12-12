@@ -15,6 +15,29 @@ column: { slug: agent-collaboration-research, order: 1 }
 primaryQuery: "多模型路由"
 searchIntent: essay
 relatedQueries: ["Agent 任务拆解", "大模型 子任务调度", "LLM fallback", "模型能力切换"]
+citationUrls:
+  - "https://arxiv.org/abs/2305.04091"
+  - "https://arxiv.org/abs/2305.10601"
+  - "https://arxiv.org/abs/2210.03629"
+  - "https://www.anthropic.com/research/building-effective-agents"
+  - "https://openai.github.io/openai-agents-python/handoffs/"
+  - "https://openai.github.io/openai-agents-python/tracing/"
+  - "https://docs.langchain.com/oss/python/langchain/multi-agent/subagents"
+  - "https://docs.langchain.com/oss/python/langchain/multi-agent/router"
+  - "https://arxiv.org/abs/2308.03688"
+  - "https://arxiv.org/abs/2406.18665"
+  - "https://docs.aws.amazon.com/bedrock/latest/userguide/intelligent-prompt-routing.html"
+  - "https://docs.litellm.ai/docs/routing"
+  - "https://openrouter.ai/docs/guides/routing/provider-routing"
+  - "https://portkey.ai/docs/product/ai-gateway/load-balancing"
+  - "https://arxiv.org/abs/2310.05736"
+  - "https://arxiv.org/abs/2310.06839"
+  - "https://arxiv.org/abs/2307.03172"
+  - "https://aclanthology.org/2026.findings-acl.1881/"
+  - "https://arxiv.org/abs/2605.18859"
+  - "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp02.html"
+  - "https://arxiv.org/abs/2608.05263"
+  - "https://openreview.net/pdf?id=nu3GPfkyJV"
 ---
 
 > **版本：工作稿 v0.6。** 这是一篇面向工程设计的研究综述，不报告新的受控用户实验。本文讨论完整的 Agent 调度问题，但明确区分“理论上的完整调度系统”和 `dsh-quota-router` 的工程边界：Planner 负责拆解，quota-router 负责为已拆分的 subtask 选择模型并执行有界 fallback，上层负责上下文回归、验收和 replan。上下文压缩只作为相关边界，完整方法另行展开。

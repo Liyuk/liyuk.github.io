@@ -23,7 +23,7 @@ When you first start leading a team, it is easiest to understand management as "
 
 These actions often work in the short term. A manager has more experience, more complete information, and faster judgment, and stepping in personally can indeed move a specific problem forward. But if the team can only run in the long term by relying on the manager's judgment, prodding, and gap-filling, the team's capability has not grown — the bottleneck has merely been replaced by one person.
 
-The difficulty of frontline engineering management lies precisely in completing this shift: from "I do things well" to "this team can keep doing the important things well." It is not about doing less, but about redirecting effort from substitute labor toward systematic output.
+The difficulty of frontline engineering management lies precisely in completing this shift: from "I do things well" to "this team can keep doing the important things well." It redirects effort from substitute labor toward systematic output rather than doing less.
 
 I prefer to judge whether frontline management is effective by three results: **whether the team produces better judgment, whether delivery becomes more predictable, and whether problems can be handled openly and with quality.** They are connected: without shared judgment, a plan is just a task list; without stable delivery, even the best judgment cannot produce results; without the ability to discuss problems, the first two eventually degenerate into a few people bearing everything alone.
 
@@ -33,7 +33,7 @@ An engineering team makes choices every day: what to do and what not to do; whet
 
 ### Judgment Is Not "Who Speaks Loudest"
 
-Many arguments are ineffective not because the participants are not smart enough, but because people are answering different questions.
+Many arguments stall simply because people are answering different questions, not because anyone lacks intelligence.
 
 One person says "this feature is important," meaning the user's task would be blocked; another says "don't do it yet," meaning the current cost is too high; still another worries about future maintenance cost. All three views may be valid, but if the goal, constraints, and measures are never stated, the discussion often ends up as nothing but a clash of positions.
 
@@ -61,7 +61,7 @@ What a manager must do is continually pull the team back from conclusions to the
 
 - When what circumstances appear should we admit that this path is no longer worth pursuing?
 
-These questions are not meant to turn every discussion into a defense, but to help the team build a shared order of thinking: first define the problem, then compare options, and finally accept the trade-offs.
+These questions help the team build a shared order of thinking without turning discussions into defenses: first define the problem, then compare options, and finally accept the trade-offs.
 
 ### Keep the "Why" Inside the Team
 
@@ -85,7 +85,7 @@ This also explains why a manager cannot reward only the results that look smooth
 
 "Delivering on time" is often misunderstood as a matter of willpower: try a little harder, push a little more often, break the plan into finer pieces. In fact, truly predictable delivery is not the sum of optimistic promises, but the team's ability to see uncertainty early and promptly adjust scope, path, and how it collaborates.
 
-### Progress Is Not a Percentage, but Remaining Uncertainty
+### Progress Measures Remaining Uncertainty
 
 "We're already 80% done" sounds reassuring, but it provides almost none of the information a decision needs. The remaining 20% might be just finishing touches, or it might contain an unverified dependency, a path that has never run end to end, or a change that requires cross-team coordination.
 
@@ -115,7 +115,7 @@ What the manager bears here is calibration, not taking over scheduling: confirm 
 
 ### Reliable Collaboration Needs Clear Interfaces
 
-Many delays in engineering projects are not because someone did not try hard, but because the collaboration interfaces are vague: who decides, who executes, who provides input, who receives the result, and what counts as done — none of it has been made clear.
+Many delays come from vague collaboration interfaces rather than lack of effort: who decides, who executes, who provides input, who receives the result, and what counts as done — none of it has been made clear.
 
 At the start of a collaboration, at least five things should be aligned:
 
@@ -196,7 +196,7 @@ One sign of a mature team is not that problems become fewer, but that after a pr
 | Requirements keep changing | Goals and completion criteria are still being changed after development begins, and the scope of impact is not evaluated in sync. |
 | Communication is broken | Key decisions remain only in verbal exchange, and the responsible people receive inconsistent information. |
 
-This translation is not about weakening feelings, but about giving feelings something actionable to grab onto. The clearer the facts, context, and impact, the less likely the discussion is to slide into blame.
+Translating complaints gives feelings something actionable to grab onto without dismissing them. The clearer the facts, context, and impact, the less likely the discussion is to slide into blame.
 
 ### Lower the Barrier to Discussion with a Shared Problem Card
 
@@ -209,7 +209,7 @@ Constraints: what time, system, or resource limits exist?
 Options: what are the feasible paths, and what does each cost?
 Next step: who verifies or advances what, by when?
 Review: what result would show that the problem has improved?
-The purpose of this card is not to leave behind a document, but to avoid skipping steps in discussion. It lets the team calibrate facts before proposing solutions, clarify goals before assigning tasks, and agree on a way to verify before declaring something solved.
+The card keeps discussions from skipping steps; leaving behind a document is secondary. It lets the team calibrate facts before proposing solutions, clarify goals before assigning tasks, and agree on a way to verify before declaring something solved.
 
 Some problems turn out in the end to be one-off incidents, while others expose patterns that keep repeating. Only the latter deserve a further question: why does it keep appearing at this particular point? Is the boundary of responsibility unclear, is information transfer broken, is feedback missing, or do the goals themselves conflict? When the team begins to fix the conditions that produce problems rather than only the immediate result, management truly becomes systematic work.
 
@@ -227,11 +227,11 @@ It can begin with four questions:
 
 - What exactly do we change next time, and what signal will verify it?
 
-In this way, a retrospective is not about finding out "who did something wrong," but about letting the team gain a little more understanding of how it works. A good retrospective leaves fewer but clearer actions: perhaps a new verification checkpoint, an earlier design discussion, a clearer handoff standard; if nothing changes in the end, it should also honestly explain why.
+A retrospective helps the team understand how it actually works instead of hunting for "who messed up." A good retrospective leaves fewer but clearer actions: perhaps a new verification checkpoint, an earlier design discussion, a clearer handoff standard; if nothing changes in the end, it should also honestly explain why.
 
 ## 6. Weaving the Three Outputs into the Daily Rhythm
 
-A management system is not built through one big change, but through stable, low-cost repetition. It can start from a very simple rhythm:
+A management system grows through stable, low-cost repetition rather than a single overhaul. It can start from a very simple rhythm:
 
 - before starting a piece of work, align on the goal, boundaries, key assumptions, and stop conditions;
 

@@ -11,6 +11,18 @@ tags: [relationships, interpersonal-analysis, anti-scam, psychology, human-ai-co
 primaryQuery: "人际关系风险分析"
 searchIntent: howto
 relatedQueries: ["亲密关系 风险评估", "如何判断一段关系", "AI 分析人际关系", "关系 事实与假设"]
+citationUrls:
+  - "https://item.xhsd.com/items/110000104393758"
+  - "https://academic.oup.com/bjc/article-abstract/53/4/665/396759"
+  - "https://wrap.warwick.ac.uk/id/eprint/81285/"
+  - "https://www.tandfonline.com/doi/abs/10.1080/1068316X.2013.772180"
+  - "https://arxiv.org/abs/1905.12593"
+  - "https://doi.org/10.1109/TIFS.2019.2930479"
+  - "https://zenodo.org/records/15212527"
+  - "https://github.com/BYU-PCCL/scam-call-identification"
+  - "https://psycnet.apa.org/record/2002-11678-004"
+  - "https://doi.org/10.1111/phpe.12046"
+  - "https://doi.org/10.1037/rev0000111"
 ---
 
 **版本：** 0.1（工作稿）

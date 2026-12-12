@@ -1,7 +1,7 @@
 ---
 title: "Technical Planning Is Fundamentally Business Analysis and Competitive Analysis"
 seoTitle: "Technical Planning Is Business and Competitive Analysis"
-description: "Technical planning is not a project list. At its core it is two things: understanding the business you serve (business analysis) and understanding the gap and level against competitors (competitive analysis), then linking them into a causal chain of goals, trade-offs, and execution."
+description: "Technical planning connects business analysis and competitive analysis into a causal chain of goals, trade-offs, and execution—not just a project list."
 createdAt: 2025-11-10
 publishedAt: 2025-11-10
 updatedAt: 2026-08-15
@@ -72,7 +72,7 @@ For example, don't just write "release efficiency is low"; keep asking: which ty
 
 The value of "constraint–consequence–evidence" is turning the current state from "a string of complaints" into "input that can participate in comparison." A constraint without a consequence is just a statement of the status quo; a consequence without evidence is just an opinion. Only when all three are present can a "current state" truly enter the trade-off table that follows.
 
-For example (a constructed scenario, not a real event), a planning review may label "low release efficiency" the top constraint because "the engineers complain about it every day." Further questions reveal that only one business line is slow, because its changes require manual compliance approval; the CI/CD pipeline itself is not the bottleneck. Without separating which changes are slow and at which step, the plan might fund an unnecessary release-system rewrite, when the real work is digitizing the approval step. The more vague the constraint, the easier it is for the loudest complaint to steer the plan instead of the evidence.
+For example, a planning review may label "low release efficiency" the top constraint because "the engineers complain about it every day." Further questions reveal that only one business line is slow, because its changes require manual compliance approval; the CI/CD pipeline itself is not the bottleneck. Without separating which changes are slow and at which step, the plan might fund an unnecessary release-system rewrite, when the real work is digitizing the approval step. The more vague the constraint, the easier it is for the loudest complaint to steer the plan instead of the evidence.
 
 ## 2. Competitive Analysis: Understanding Whom We Compare Against, the Gap, and the Level
 
@@ -116,7 +116,7 @@ flowchart LR
     F --> G
 ```
 
-Here is a constructed example. A plan sets a goal to "match the industry leader," but review reveals that the user's actual alternative is not that famous competitor; it is simply continuing with a manual spreadsheet. The goal changes from matching a feature at a named company to moving users out of the spreadsheet workflow. The reference point changed, and so did the capability to build. **Comparison is often narrowed down to looking at competitors**, but the true reference points are users' alternatives, mature technical paths, industry benchmarks, and market supply and demand. Competitors are only one thread; without the other three, comparison degrades into imitation.
+For example, a plan sets a goal to "match the industry leader," but review reveals that the user's actual alternative is not that famous competitor; it is simply continuing with a manual spreadsheet. The goal changes from matching a feature at a named company to moving users out of the spreadsheet workflow. The reference point changed, and so did the capability to build. **Comparison is often narrowed down to looking at competitors**, but the true reference points are users' alternatives, mature technical paths, industry benchmarks, and market supply and demand. Competitors are only one thread; without the other three, comparison degrades into imitation.
 
 ### 2.3 Competitive Comparison Appears Twice: The Input Sets the Ceiling, the Output Sets When to Stop
 
@@ -258,7 +258,7 @@ Ranking alone leads to "do all the urgent ones." First put candidate items into 
 
 Three questions are especially useful when making trade-offs: if this item is delayed one cycle, what is the loss? What premises does it depend on, and can it be stopped or shrunk if the premise fails? Which future choices does it make easier, or harder?
 
-For example (a constructed scenario), three project owners may each mark their proposal "P0" because it is "important." Asking reviewers to place the proposals into the four categories above before ranking them may reveal that one proposal is not direct enablement at all, but exploration of an unproven scenario. It should use a small budget and a stop condition, rather than request the full delivery budget of an enablement project. Once the category is clear, much of the ranking argument disappears: many disputes about importance are really disputes about what kind of decision is being made.
+For example, three project owners may each mark their proposal "P0" because it is "important." Asking reviewers to place the proposals into the four categories above before ranking them may reveal that one proposal is not direct enablement at all, but exploration of an unproven scenario. It should use a small budget and a stop condition, rather than request the full delivery budget of an enablement project. Once the category is clear, much of the ranking argument disappears: many disputes about importance are really disputes about what kind of decision is being made.
 
 ### 6.2 Priority: First Distinguish Four Kinds of Decisions, Then Compare Along Six Dimensions
 
@@ -331,13 +331,13 @@ What the collaboration section most often misses is **power**. The audience axis
 - Whose KPI or incentives will be **passively touched** by this thing (even if they themselves don't realize it)?
 - Which key decision-maker, if absent, makes the review a sham?
 
-Most planning failures are not from writing the wrong content, but from key veto-holders not being aligned, or someone whose interests are shaken only jumping out to object at execution time. This is one layer below "the value of upward management": reporting is not just simplification and alignment, but **getting decisions and authorization**.
+Most planning failures stem from unaligned veto-holders rather than wrong content, or someone whose interests are shaken only jumping out to object at execution time. This is one layer below "the value of upward management": reporting is not just simplification and alignment, but **getting decisions and authorization**.
 
 ### 8.4 Remember That Competition Is a Dynamic Game
 
 The industry comparison on the roadmap is a static snapshot, but competitors move, react, and place bets at the same time as us. The plan must answer at least once: "**If I bet and the competitor also bets, is my plan worth more or less?**" and "If someone comes around us, what is our fallback path?"
 
-This upgrades the failure condition from "the environment changed" to "**the competitor moved and we were bypassed**." What the plan needs is not a more accurate benchmark table, but a prediction of the competitor's next move and a fallback path — at least make it an explicitly discussed assumption, rather than assuming by default that competitors stand still.
+This upgrades the failure condition from "the environment changed" to "**the competitor moved and we were bypassed**." What the plan needs is a forecast of the competitor's next move—more than a tighter benchmark table— and a fallback path — at least make it an explicitly discussed assumption, rather than assuming by default that competitors stand still.
 
 ## 9. Operating Mechanisms: Meetings, Performance, and Retrospectives
 
@@ -402,6 +402,6 @@ If you need to draft from scratch, you can use the following order. Each part sh
 
 Check document quality with a few reverse questions: if you delete the project names, can the reader still understand why to invest? If resources are cut by a third, does the team know what to give up first? If a key assumption is overturned, does the roadmap know where to adjust? If the funding clock suddenly shortens, does the plan know what to cut first? If the owner changes a year later, can the successor understand the trade-offs made at the time?
 
-If these questions can't be answered, the problem is usually not that the plan isn't detailed enough, but that it is missing one link among business analysis, competitive analysis, constraint evidence, capability logic, or verification mechanisms.
+If those questions go unanswered, the plan is usually missing a link among business analysis, competitive analysis, constraint evidence, capability logic, or verification mechanisms.
 
-The most important product of technical planning is not a pretty roadmap, but a shared judgment: amid limited resources and uncertain competition, why the team spends its time here, how it knows it is truly worth it, and when it should honestly change its mind.
+The main output of technical planning is a shared judgment rather than a polished roadmap: amid limited resources and uncertain competition, why the team spends its time here, how it knows it is truly worth it, and when it should honestly change its mind.
