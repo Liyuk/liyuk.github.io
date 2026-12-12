@@ -29,11 +29,11 @@ relatedQueries:
 | `dsh-agent-suite` | 用本地账本记录成本，再由 monitor 和 archive 消费 | 事件归一化、持久化、依赖可见性、设置入口 |
 | `dsh-quota-router` | 按任务选择模型，并沿候选链做有界 fallback | DSH 事件语义、同轮身份、原生模型校验、失败分类 |
 
-它们最后都指向同一个结论：**DSH 插件不是一段挂在页面上的 JavaScript，而是跨越宿主进程、浏览器、事件流、配置和持久化数据的小型分布式系统。**稳定性来自边界清楚，而不是来自“这次启动成功了”。
+它们最后都指向同一个结论：**DSH 插件其实是跨越宿主进程、浏览器、事件流、配置和持久化数据的小型分布式系统，远远不止挂在页面上的一段 JavaScript。**稳定性来自边界清楚，而不是来自“这次启动成功了”。
 
 ## 第一部分：DSH 插件的注册、加载与生效原理
 
-先把机制讲清楚，再看实际开发中的故障。一个 DSH 插件从“安装”到“用户看到效果”，并不是一次 import，而是一条由 profile、bundle、host、client 和生命周期共同组成的链路：
+先把机制讲清楚，再看实际开发中的故障。一个 DSH 插件从“安装”到“用户看到效果”，走的是由 profile、bundle、host、client 和生命周期共同组成的链路，远非一次 import：
 
 ```text
 npm 包安装
@@ -93,7 +93,7 @@ ChatLab 的会话行没有逐行 slot，因此它不能安全地把 React 节点
 危险：清空 React 容器、移动 React child、insertBefore React 节点
 ```
 
-后者往往不是立即报错，而是在下一次 React reconcile 时才出现 `removeChild`、节点不存在或页面白屏。因此“刷新后看起来正常”不能作为安全证明。
+后者往往不会立即报错，要等到下一次 React reconcile 时才冒出 `removeChild`、节点不存在或页面白屏。因此“刷新后看起来正常”不能作为安全证明。
 
 ### 4. “注册成功”不等于“已经生效”
 
@@ -134,7 +134,7 @@ DSH preview 的 root、web、agent、session、settings、client runtime 等包�
 
 Quota Router 最初的使用量归因就踩过这个坑。assistant message 属于 `session/event` 的会话事件流，不是一个可以随意假设的独立 app event；`agent/inbox/inserted`、`agent/request` 和 `agent/request-error` 则属于 agent runtime 事件。它们的时间、上下文和 payload 结构都不同。
 
-失败对象也不是一段可以从错误字符串里猜的文本，而是类似 `{ message, code, status? }` 的结构。后来按真实 payload 重写集成测试，才把 `QUOTA`、401/403、429、5xx、超时等情况分出不同恢复策略。
+失败对象是类似 `{ message, code, status? }` 的结构，别指望从错误字符串里去猜。后来按真实 payload 重写集成测试，才把 `QUOTA`、401/403、429、5xx、超时等情况分出不同恢复策略。
 
 调试 preview 事件时，顺序应该是：
 
@@ -151,14 +151,14 @@ Quota Router 最初的使用量归因就踩过这个坑。assistant message 属�
 
 我实际修过并留下代码、测试和提交记录的两个例子是：
 
-- **DSH Discussion [#3455](https://github.com/deepseek-ai/deepseek-harness/discussions/3455)：Node 24 + `tsx` 下入口判断失效。** DSH 的多个 TypeScript 脚本依赖 `import.meta.main` 判断“当前文件是不是直接执行的入口”。在 Node 24 的 loader 场景里，这个值可能是 `undefined`，于是 `pnpm run build` 看起来成功，实际上没有生成运行时产物，其他 gate 也可能静默跳过。修复不是给某一个 build 脚本打补丁，而是抽出 `isEntryModule()`：优先使用原生结果，没有结果时比较 `process.argv[1]` 和当前模块文件路径，并给入口行为补回归测试。这个问题直接解释了为什么插件包“安装成功”后，web profile 里却缺 client 或 host 产物。
+- **DSH Discussion [#3455](https://github.com/deepseek-ai/deepseek-harness/discussions/3455)：Node 24 + `tsx` 下入口判断失效。** DSH 的多个 TypeScript 脚本依赖 `import.meta.main` 判断“当前文件是不是直接执行的入口”。在 Node 24 的 loader 场景里，这个值可能是 `undefined`，于是 `pnpm run build` 看起来成功，实际上没有生成运行时产物，其他 gate 也可能静默跳过。修法是抽出 `isEntryModule()`，别只给单个 build 脚本打补丁：优先使用原生结果，没有结果时比较 `process.argv[1]` 和当前模块文件路径，并给入口行为补回归测试。这个问题直接解释了为什么插件包“安装成功”后，web profile 里却缺 client 或 host 产物。
 - **`dsh-mnemon` metadata maintenance 修复。** 子 agent 生成一条超长或过短的 title/description 时，旧逻辑会让整个 metadata maintenance 失败，甚至阻止其他合法 Memory Space 的更新。修复后，非法条目被跳过，合法条目继续提交；如果没有合法更新，也不会调用写入接口。对应测试覆盖“一个合法、一个越界”和“全部越界不写入”。这是一条很实用的插件原则：模型输出属于不可信边界，单条坏结果不应该把整个批次变成不可恢复的失败。
 
 这两次修复让我更明确地看到，插件稳定性不只是插件仓库里的事情。宿主的构建入口、工具 schema、事件回放和 provider adapter 都可能决定插件能不能启动。调查 DSH 官方 Discussions 时还记录了几个值得继续关注的候选问题：Bailian 流式工具调用的空字符串增量覆盖已有工具名（[#3464](https://github.com/deepseek-ai/deepseek-harness/discussions/3464)）、MCP 描述里的字面 `{{...}}` 被 prompt 插值器误认为变量（[#3454](https://github.com/deepseek-ai/deepseek-harness/discussions/3454)），以及会话回放中 update 早于 start 导致历史会话无法加载（[#3450](https://github.com/deepseek-ai/deepseek-harness/discussions/3450)）。这些是诊断过的上游问题，不把它们写成已经合并的修复；官方仓库当时也明确说明暂不接受外部 Pull Request，因此更适合先通过 Discussion 和可复现 patch 参与。
 
 ### 4. 实际案例：ChatLab 的热更新为什么不生效
 
-ChatLab 开发早期经常遇到“代码明明改了，页面却没变”。原因不是一个缓存，而是两层缓存：
+ChatLab 开发早期经常遇到“代码明明改了，页面却没变”。背后其实叠了两层缓存：
 
 - client 的 `lib/client.js` 需要重新打包，之后由 DSH client HMR 重新加载；
 - host 的 `lib/index.js` 被 node_modules 边界保护，不能期待普通 client HMR 让它失效。
@@ -169,7 +169,7 @@ ChatLab 开发早期经常遇到“代码明明改了，页面却没变”。原
 
 ### 5. preview 的 UI 内部结构不是稳定 API
 
-ChatLab 的很多视觉问题都不是设计稿的问题，而是依赖内部 class name 和未承诺的 DOM 结构：聊天列表头像、标题和路径发生垂直挤压，顶部头像与名称/模式标签间距失控，三个点换行，深色模式切换后样式没有真正交给 DSH 管理。
+ChatLab 的很多视觉问题都出在依赖内部 class name 和未承诺的 DOM 结构上，设计稿本身倒没什么问题：聊天列表头像、标题和路径发生垂直挤压，顶部头像与名称/模式标签间距失控，三个点换行，深色模式切换后样式没有真正交给 DSH 管理。
 
 后来保留的策略是：
 
@@ -185,7 +185,7 @@ ChatLab 先后出现过几类看起来互不相关的问题，最后都可以归
 
 ### 1. 皮肤切换会覆盖无皮肤状态
 
-最初的皮肤切换涉及 CSS、装饰节点和 settings 状态。切回无皮肤后，旧的样式或节点仍然影响页面；未实现的 Slack、微信、iMessage、WhatsApp 也容易被误认为可点击。解决方式不是继续堆 CSS，而是让每套皮肤有稳定 id、`ready` 状态和可清理的装饰生命周期；未完成皮肤明确置灰，`none` 也作为一个正式的可恢复状态。
+最初的皮肤切换涉及 CSS、装饰节点和 settings 状态。切回无皮肤后，旧的样式或节点仍然影响页面；未实现的 Slack、微信、iMessage、WhatsApp 也容易被误认为可点击。与其继续堆 CSS，不如让每套皮肤有稳定 id、`ready` 状态和可清理的装饰生命周期；未完成皮肤明确置灰，`none` 也作为一个正式的可恢复状态。
 
 ### 2. “有时有、有时无”的蓝点和红点
 
@@ -215,7 +215,7 @@ ChatLab 先后出现过几类看起来互不相关的问题，最后都可以归
 
 ## 第四部分：实际开发问题——Agent Suite 数据与可见性
 
-Agent Suite 的三个包不是三个各自计算成本的功能，而是一条单向数据流：
+Agent Suite 的三个包其实是一条单向数据流，并不是各自算成本的独立功能：
 
 ```text
 DSH 生命周期事件
@@ -245,7 +245,7 @@ archive 的抽卡和积分是本地、不可交易的游戏化投影。它只能
 
 ## 第五部分：实际开发问题——Quota Router 路由与 fallback
 
-Quota Router 最初看起来只是“关键词 → 模型 → fallback”。真正实现后，最重要的不是切换模型，而是保存**这一轮为什么选到这里，以及失败后应该沿哪条链继续**。
+Quota Router 最初看起来只是“关键词 → 模型 → fallback”。真正实现后，最重要的是保存**这一轮为什么选到这里，以及失败后应该沿哪条链继续**——切换模型反而是最简单的一步。
 
 ### 1. 全局来源顺序和任务模型映射必须拆开
 
@@ -336,7 +336,7 @@ Cordis 管理的 `ctx.effect`、`ctx.on` 等资源可以随 fiber 释放；裸�
 
 ## 最后：插件的成熟度在失败以后
 
-ChatLab 让我看到，视觉改造也会触及 React 所有权和实时状态源；Agent Suite 让我看到，成本监控必须先建立唯一事实源，UI 只能是投影；Quota Router 让我看到，模型 fallback 的核心不是“换一个模型”，而是保存决策身份、区分失败类型，并把支出边界交还给用户和 DSH 原生层。
+ChatLab 让我看到，视觉改造也会触及 React 所有权和实时状态源；Agent Suite 让我看到，成本监控必须先建立唯一事实源，UI 只能是投影；Quota Router 让我看到，模型 fallback 的核心在于保存决策身份、区分失败类型，并把支出边界交还给用户和 DSH 原生层，绝不止“换一个模型”。
 
 所以我现在判断一个 DSH 插件是否成熟，不再只看它能不能显示出来，而看它能不能做到：
 
@@ -347,7 +347,7 @@ ChatLab 让我看到，视觉改造也会触及 React 所有权和实时状态�
 - 卸载后不留下 listener、节点、端口和临时文件；
 - 页面展示的是可追溯的事实投影，而不是一组看起来合理的数字。
 
-DSH 提供的是一套可组合的积木。自己开发插件真正困难的地方，不是再搭一块 UI，而是让每一块都知道自己从哪里读事实、什么时候可以相信事件、失败时退到哪里，以及离开时如何不留下痕迹。
+DSH 提供的是一套可组合的积木。自己开发插件真正难的地方，是让每一块都知道从哪里读事实、什么时候能信事件、失败时退到哪、离开时怎么不留痕迹——搭 UI 本身反倒容易。
 
 ## 公开资料与关联项目
 
