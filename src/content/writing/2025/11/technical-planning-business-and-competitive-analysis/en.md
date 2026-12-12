@@ -331,13 +331,13 @@ What the collaboration section most often misses is **power**. The audience axis
 - Whose KPI or incentives will be **passively touched** by this thing (even if they themselves don't realize it)?
 - Which key decision-maker, if absent, makes the review a sham?
 
-Most planning failures are not from writing the wrong content, but from key veto-holders not being aligned, or someone whose interests are shaken only jumping out to object at execution time. This is one layer below "the value of upward management": reporting is not just simplification and alignment, but **getting decisions and authorization**.
+Most planning failures stem from unaligned veto-holders rather than wrong content, or someone whose interests are shaken only jumping out to object at execution time. This is one layer below "the value of upward management": reporting is not just simplification and alignment, but **getting decisions and authorization**.
 
 ### 8.4 Remember That Competition Is a Dynamic Game
 
 The industry comparison on the roadmap is a static snapshot, but competitors move, react, and place bets at the same time as us. The plan must answer at least once: "**If I bet and the competitor also bets, is my plan worth more or less?**" and "If someone comes around us, what is our fallback path?"
 
-This upgrades the failure condition from "the environment changed" to "**the competitor moved and we were bypassed**." What the plan needs is not a more accurate benchmark table, but a prediction of the competitor's next move and a fallback path — at least make it an explicitly discussed assumption, rather than assuming by default that competitors stand still.
+This upgrades the failure condition from "the environment changed" to "**the competitor moved and we were bypassed**." What the plan needs is a forecast of the competitor's next move—more than a tighter benchmark table— and a fallback path — at least make it an explicitly discussed assumption, rather than assuming by default that competitors stand still.
 
 ## 9. Operating Mechanisms: Meetings, Performance, and Retrospectives
 
@@ -402,6 +402,6 @@ If you need to draft from scratch, you can use the following order. Each part sh
 
 Check document quality with a few reverse questions: if you delete the project names, can the reader still understand why to invest? If resources are cut by a third, does the team know what to give up first? If a key assumption is overturned, does the roadmap know where to adjust? If the funding clock suddenly shortens, does the plan know what to cut first? If the owner changes a year later, can the successor understand the trade-offs made at the time?
 
-If these questions can't be answered, the problem is usually not that the plan isn't detailed enough, but that it is missing one link among business analysis, competitive analysis, constraint evidence, capability logic, or verification mechanisms.
+If those questions go unanswered, the plan is usually missing a link among business analysis, competitive analysis, constraint evidence, capability logic, or verification mechanisms.
 
-The most important product of technical planning is not a pretty roadmap, but a shared judgment: amid limited resources and uncertain competition, why the team spends its time here, how it knows it is truly worth it, and when it should honestly change its mind.
+The main output of technical planning is a shared judgment rather than a polished roadmap: amid limited resources and uncertain competition, why the team spends its time here, how it knows it is truly worth it, and when it should honestly change its mind.

@@ -48,7 +48,7 @@ At this point the system may still "run", but it starts to become unexplainable:
 
 These are not five isolated issues. Together they illustrate one thing: the system adds more nodes without simultaneously establishing boundaries for facts, status, responsibilities, and fault handling.
 
-This article is not a list of distributed system components, but an architectural review. The more practical questions for a running system are:
+This article is an architectural review rather than a catalog of distributed system components. The more practical questions for a running system are:
 
 > How can a system that was originally functional gradually evolve into a distributed system that is explainable, observable, recoverable, and manageable after continuously adding nodes and functions?
 
@@ -82,7 +82,7 @@ After adding multiple regions, the global entrance, regional services and local 
 
 This article omits business names, node names, domains, accounts, capacity figures, and time windows, retaining only fault structures that can transfer to other systems. It does not discuss the technology stack of a particular project, but the architectural problems exposed while a multi-node system was running and how the next version of the design should respond.
 
-The point of review is not to prove that the original implementation was useless, but to find out which capabilities have become critical infrastructure and where they are still just maintained by convention, scripts and luck.
+The review identifies which capabilities have become critical infrastructure and where they are still just maintained by convention, scripts and luck.
 
 ## 2. How online problems reveal architectural gaps
 
@@ -146,7 +146,7 @@ Observation data should also have its own schema version, collection success rat
 
 The same status code returned by the upstream may mean both "the long-term resource window has been exhausted" and "the request is too fast in a short period of time". If the downstream converts both to permanently unavailable, a brief cooldown of a single resource will remove the entire node from the route; if each node has only one resource of this type, the local problem will further become a regional problem.
 
-What is really missing here is not a more complex load balancing algorithm, but the granularity and life cycle of states: the system needs to distinguish between temporary cooling, permanent disabling, capacity exhaustion and unknown states, and let the router use these different actions of "downgrade, wait, quarantine or remove".
+What is missing is finer state granularity and lifecycle tracking—not a cleverer load-balancing algorithm: the system needs to distinguish between temporary cooling, permanent disabling, capacity exhaustion and unknown states, and let the router use these different actions of "downgrade, wait, quarantine or remove".
 
 ### Background task failure is treated as a normal situation
 
@@ -204,7 +204,7 @@ For example, a set of cross-regional execution systems can be written as:
 | Failure target | Single node or single region failure does not propagate into global overload |
 | Post-problems | Multi-active control plane, cross-region strongly consistent transactions, automatic expansion and contraction |
 
-The non-goal is not to admit that the system is incomplete, but to prevent one architectural discussion from sucking in all the issues and ending up with neither a deliverable first version nor clear boundaries.
+Listing non-goals keeps a single architecture review from absorbing every problem and ending up with neither a deliverable first version nor clear boundaries.
 
 ### Write principles as invariants
 
@@ -377,7 +377,7 @@ So instead of swapping DNS for another name, service discovery combines identity
 
 ### State ownership: who can write, who can only observe
 
-The core of the multi-region design is not to copy all data to the center, but to assign an authority to each type of status:
+Multi-region design assigns a clear authority to each type of state rather than copying everything to the center:
 
 | Status | Authoritative | What is saved elsewhere |
 | --- | --- | --- |
@@ -418,9 +418,9 @@ Region A → Region B Replication
 Region B → Global Configuration
 ```
 
-This is not done to make the topology look good, but to control fault propagation, permission boundaries, and the number of connections. Kubernetes uses a centralized API path for node and control plane communication, which also reflects the value of hub-and-spoke for governance. [Kubernetes control-plane communication](https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/)
+This controls fault propagation, permission boundaries, and connection counts—it has nothing to do with making the diagram pretty. Kubernetes uses a centralized API path for node and control plane communication, which also reflects the value of hub-and-spoke for governance. [Kubernetes control-plane communication](https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/)
 
-## 6. The costliest part is not machines, but boundaries
+## 6. Boundaries Cost More Than Machines
 
 ### Communication contracts define failure semantics
 
@@ -679,7 +679,7 @@ If the previous principles cannot be translated into optimization sequences, the
 
 ### Make sure the request is correct first
 
-The first goal of the request hot path is not throughput, but correct semantics: requests cannot be replayed with errors, responses cannot disguise failures as successes, and unknown repeated side effects cannot occur after timeout.
+The request hot path prioritizes correct semantics ahead of throughput: requests cannot be replayed with errors, responses cannot disguise failures as successes, and unknown repeated side effects cannot occur after timeout.
 
 This layer should be completed first:
 
@@ -841,7 +841,7 @@ Each iteration can be compressed into a small loop: first write the target and n
 
 This is closer to the basic architectural skills of engineers: when requirements change, they can re-identify boundaries, states, costs and faults, and judge whether the complexity is worth it this time, rather than reflexively adding a component.
 
-What really needs to be taken away is not a list of components, but a judgment sequence: first look at user guarantees, then status and responsibilities; find out read, write, call and failure boundaries along the request chain; and finally decide whether to add complex components based on indicators and failure evidence. If you switch to file processing, search, task scheduling or internal platforms, the business will change, but this set of judgments still holds.
+The takeaway is a sequence of judgments rather than a list of components: first look at user guarantees, then status and responsibilities; find out read, write, call and failure boundaries along the request chain; and finally decide whether to add complex components based on indicators and failure evidence. If you switch to file processing, search, task scheduling or internal platforms, the business will change, but this set of judgments still holds.
 
 ## Closing thoughts
 
@@ -853,7 +853,7 @@ There is no mysterious gap between small and large systems. Small systems may no
 
 There is another reality that is difficult to get around: the first version of the design of many systems is already completed by AI. Of course, AI's design capabilities are "ok" - it can quickly expand vague ideas into components, interfaces, processes and codes, and it can also provide several sets of seemingly complete solutions in a few minutes; but it "can't do enough". It usually doesn't know that a certain solution will add one more network call to the hot path, will make fault recovery unverifiable, and will make database writing a new bottleneck. It also doesn't know whether the team has the ability to maintain this complexity for a long time.
 
-This is not to say that AI has no architectural capabilities, but that it is more like a high-speed solution generator and local optimizer. The recurring judgments in community discussions are roughly the same: AI will amplify the organization's original engineering capabilities; developers recognize the speed and learning benefits it brings, but remain cautious about complex tasks, code base context, and output reliability. After code generation becomes faster, what is really scarce is understanding, verification and choice. In addition to technical debt, there will also be cognitive debt and intention debt: there are more and more codes, but it is getting harder and harder for people to understand why the system is designed this way and what boundaries should be followed for the next change.
+AI does have architectural ability, though it behaves mostly like a high-speed option generator and local optimizer. The recurring judgments in community discussions are roughly the same: AI will amplify the organization's original engineering capabilities; developers recognize the speed and learning benefits it brings, but remain cautious about complex tasks, code base context, and output reliability. After code generation becomes faster, what is really scarce is understanding, verification and choice. In addition to technical debt, there will also be cognitive debt and intention debt: there are more and more codes, but it is getting harder and harder for people to understand why the system is designed this way and what boundaries should be followed for the next change.
 
 Therefore, AI can help us move through the solution space faster, but it cannot bear the cost of architecture selection for others. People still need to decide what user guarantees are, which facts must be consistent, which failures are acceptable, who will maintain the complexity, and what evidence will be used to prove that the system is really better after it goes online. For every important design generated by AI, ask at least three things: What state and boundaries does it add? What new failure modes does it introduce? Are the cost savings greater than the future operational and evolution costs?
 
