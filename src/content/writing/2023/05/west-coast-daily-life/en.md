@@ -16,7 +16,7 @@ relatedQueries:
   - "los angeles bay area self-driving costs"
 ---
 
-> Prices in this piece come from my personal spending records in May 2023; the RMB-to-USD exchange rate at the time was about 6.8, and they do not reflect current prices.
+> These prices are from my May 2023 notes (when RMB-to-USD was around 6.8); treat them as a rough snapshot from that trip.
 
 This trip started from Los Angeles, went to the Bay Area, the inland cities, and San Francisco, then returned to Los Angeles at the end. Across fifteen days, what stood out most was not the sights, but the car, the refueling, the parking, and sleeping only four hours a night.
 

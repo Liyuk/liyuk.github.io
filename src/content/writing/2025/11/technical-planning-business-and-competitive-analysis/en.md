@@ -72,7 +72,7 @@ For example, don't just write "release efficiency is low"; keep asking: which ty
 
 The value of "constraint–consequence–evidence" is turning the current state from "a string of complaints" into "input that can participate in comparison." A constraint without a consequence is just a statement of the status quo; a consequence without evidence is just an opinion. Only when all three are present can a "current state" truly enter the trade-off table that follows.
 
-For example (a constructed scenario, not a real event), a planning review may label "low release efficiency" the top constraint because "the engineers complain about it every day." Further questions reveal that only one business line is slow, because its changes require manual compliance approval; the CI/CD pipeline itself is not the bottleneck. Without separating which changes are slow and at which step, the plan might fund an unnecessary release-system rewrite, when the real work is digitizing the approval step. The more vague the constraint, the easier it is for the loudest complaint to steer the plan instead of the evidence.
+For example, a planning review may label "low release efficiency" the top constraint because "the engineers complain about it every day." Further questions reveal that only one business line is slow, because its changes require manual compliance approval; the CI/CD pipeline itself is not the bottleneck. Without separating which changes are slow and at which step, the plan might fund an unnecessary release-system rewrite, when the real work is digitizing the approval step. The more vague the constraint, the easier it is for the loudest complaint to steer the plan instead of the evidence.
 
 ## 2. Competitive Analysis: Understanding Whom We Compare Against, the Gap, and the Level
 
@@ -116,7 +116,7 @@ flowchart LR
     F --> G
 ```
 
-Here is a constructed example. A plan sets a goal to "match the industry leader," but review reveals that the user's actual alternative is not that famous competitor; it is simply continuing with a manual spreadsheet. The goal changes from matching a feature at a named company to moving users out of the spreadsheet workflow. The reference point changed, and so did the capability to build. **Comparison is often narrowed down to looking at competitors**, but the true reference points are users' alternatives, mature technical paths, industry benchmarks, and market supply and demand. Competitors are only one thread; without the other three, comparison degrades into imitation.
+For example, a plan sets a goal to "match the industry leader," but review reveals that the user's actual alternative is not that famous competitor; it is simply continuing with a manual spreadsheet. The goal changes from matching a feature at a named company to moving users out of the spreadsheet workflow. The reference point changed, and so did the capability to build. **Comparison is often narrowed down to looking at competitors**, but the true reference points are users' alternatives, mature technical paths, industry benchmarks, and market supply and demand. Competitors are only one thread; without the other three, comparison degrades into imitation.
 
 ### 2.3 Competitive Comparison Appears Twice: The Input Sets the Ceiling, the Output Sets When to Stop
 
@@ -258,7 +258,7 @@ Ranking alone leads to "do all the urgent ones." First put candidate items into 
 
 Three questions are especially useful when making trade-offs: if this item is delayed one cycle, what is the loss? What premises does it depend on, and can it be stopped or shrunk if the premise fails? Which future choices does it make easier, or harder?
 
-For example (a constructed scenario), three project owners may each mark their proposal "P0" because it is "important." Asking reviewers to place the proposals into the four categories above before ranking them may reveal that one proposal is not direct enablement at all, but exploration of an unproven scenario. It should use a small budget and a stop condition, rather than request the full delivery budget of an enablement project. Once the category is clear, much of the ranking argument disappears: many disputes about importance are really disputes about what kind of decision is being made.
+For example, three project owners may each mark their proposal "P0" because it is "important." Asking reviewers to place the proposals into the four categories above before ranking them may reveal that one proposal is not direct enablement at all, but exploration of an unproven scenario. It should use a small budget and a stop condition, rather than request the full delivery budget of an enablement project. Once the category is clear, much of the ranking argument disappears: many disputes about importance are really disputes about what kind of decision is being made.
 
 ### 6.2 Priority: First Distinguish Four Kinds of Decisions, Then Compare Along Six Dimensions
 
