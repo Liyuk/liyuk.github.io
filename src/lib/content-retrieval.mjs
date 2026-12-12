@@ -69,6 +69,10 @@ async function findVectorSources(index, question, locale, env) {
         ignoredStalePassage = true;
         continue;
       }
+      if (match.score < VECTOR_MIN_SCORE) {
+        bestScore = Math.max(bestScore, match.score);
+        continue;
+      }
       const passageText = `title: ${document.title} | text: ${excerpt}`;
       const passageHash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(passageText));
       const expectedHash = [...new Uint8Array(passageHash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');

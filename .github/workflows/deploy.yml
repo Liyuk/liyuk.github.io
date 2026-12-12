@@ -31,6 +31,18 @@ jobs:
           node-version-file: '.node-version'
           cache: npm
       - run: npm ci
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Cache OG card renders
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/og-cards
+          key: og-cards-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            og-cards-${{ runner.os }}-
       # Mermaid diagrams render through Playwright at build time; browser smoke
       # checks run against the generated dist/ directory in a deterministic server.
       - run: npx playwright install --with-deps chromium

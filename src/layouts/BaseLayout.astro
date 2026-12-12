@@ -1,6 +1,5 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -120,7 +119,8 @@ const ogLocaleAlternate = isEnglish ? 'zh_CN' : 'en_US';
     <meta name="description" content={description} />
     {publishedAt && <meta data-pagefind-meta="publishedAt[content]" content={publishedAt} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#f8f9f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)" />
     <meta name="google-site-verification" content="FXPD4M6ETfaWY-qsVu1YiYLmKJFrFO28w6ya3odrNok" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {canonical && <link rel="canonical" href={isEnglish ? enUrl : zhUrl} />}
@@ -135,6 +135,8 @@ const ogLocaleAlternate = isEnglish ? 'zh_CN' : 'en_US';
         const storedTheme = localStorage.getItem('liyuk-theme');
         if (storedTheme === 'light' || storedTheme === 'dark') {
           document.documentElement.dataset.theme = storedTheme;
+          const color = storedTheme === 'dark' ? '#121614' : '#f8f9f8';
+          document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute('content', color));
         }
       } catch {
         // The system color scheme remains active when storage is unavailable.

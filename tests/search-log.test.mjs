@@ -36,3 +36,19 @@ test('handleSearchLog is a no-op without a binding and rejects other methods', a
   assert.equal((await handleSearchLog(post, {})).status, 204);
   assert.equal((await handleSearchLog(new Request('https://liyuk.com/api/search-log'), {})).status, 405);
 });
+
+test('handleSearchLog rejects cross-origin requests and allows same-origin requests', async () => {
+  const crossOrigin = new Request('https://liyuk.com/api/search-log', {
+    method: 'POST',
+    headers: { origin: 'https://evil.example' },
+    body: JSON.stringify({ q: 'abc' }),
+  });
+  assert.equal((await handleSearchLog(crossOrigin, {})).status, 403);
+
+  const sameOrigin = new Request('https://liyuk.com/api/search-log', {
+    method: 'POST',
+    headers: { origin: 'https://liyuk.com' },
+    body: JSON.stringify({ q: 'abc' }),
+  });
+  assert.equal((await handleSearchLog(sameOrigin, {})).status, 204);
+});

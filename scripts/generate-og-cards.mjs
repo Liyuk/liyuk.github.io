@@ -174,22 +174,34 @@ export async function generateOgCards({
     const { chromium } = await import('playwright');
     const browser = await chromium.launch();
     try {
-      const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
-      for (const { spec, cacheFile, target } of pending) {
-        // Render to a temp file and rename on success so an interrupted run
-        // never leaves a truncated card in the cache.
-        const tempFile = `${cacheFile}.${process.pid}.tmp`;
+      const concurrency = Math.min(4, pending.length);
+      let nextIndex = 0;
+      const renderWorker = async () => {
+        const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
         try {
-          await page.setContent(cardHtml(spec), { waitUntil: 'load' });
-          await page.evaluate(() => document.fonts.ready);
-          await page.screenshot({ path: tempFile, type: 'png' });
-          await rename(tempFile, cacheFile);
-          await copyFile(cacheFile, target);
-        } catch (error) {
-          await rm(tempFile, { force: true });
-          throw new Error(`OG 分享卡渲染失败：${spec.output}（${error.message}）`, { cause: error });
+          while (nextIndex < pending.length) {
+            const { spec, cacheFile, target } = pending[nextIndex++];
+            // Render to a temp file and rename on success so an interrupted run
+            // never leaves a truncated card in the cache.
+            const tempFile = `${cacheFile}.${process.pid}.${nextIndex}.tmp`;
+            try {
+              await page.setContent(cardHtml(spec), { waitUntil: 'load' });
+              await page.evaluate(() => document.fonts.ready);
+              await page.screenshot({ path: tempFile, type: 'png' });
+              await rename(tempFile, cacheFile);
+              await copyFile(cacheFile, target);
+            } catch (error) {
+              await rm(tempFile, { force: true });
+              throw new Error(`OG 分享卡渲染失败：${spec.output}（${error.message}）`, {
+                cause: error,
+              });
+            }
+          }
+        } finally {
+          await page.close();
         }
-      }
+      };
+      await Promise.all(Array.from({ length: concurrency }, () => renderWorker()));
     } finally {
       await browser.close();
     }

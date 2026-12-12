@@ -27,6 +27,10 @@ export function parseSearchLog(body) {
 
 export async function handleSearchLog(request, env) {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) {
+    return new Response(null, { status: 403 });
+  }
   const text = await request.text();
   if (text.length > 1024) return new Response(null, { status: 413 });
   let body;
