@@ -12,6 +12,14 @@ column: { slug: engineering-ai-judgment, order: 2 }
 primaryQuery: "研发效能 度量"
 searchIntent: essay
 relatedQueries: ["开发者生产力", "工程效能 反馈回路", "AI 编程 研发效率", "DORA 指标"]
+citationUrls:
+  - "https://dora.dev/ai/gen-ai-report/report/"
+  - "https://research.google/pubs/taming-google-scale-continuous-testing/"
+  - "https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/"
+  - "https://research.google/pubs/lessons-from-building-static-analysis-tools-at-google/"
+  - "https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/"
+  - "https://cloud.google.com/resources/content/dora-roi-of-ai-assisted-software-development"
+  - "https://getdx.com/blog/2026-dx-benchmarks-are-now-available/"
 ---
 
 **版本：** 0.1（工作稿）

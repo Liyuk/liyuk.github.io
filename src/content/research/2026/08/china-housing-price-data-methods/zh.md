@@ -12,6 +12,16 @@ tags: [data, machine-learning, housing, reproducibility, provenance]
 primaryQuery: "中国房价数据"
 searchIntent: data
 relatedQueries: ["70 城房价指数", "北京房价 区级数据", "房价数据 口径", "LPR 房价"]
+citationUrls:
+  - "https://www.sciencedirect.com/science/article/abs/pii/S1051137720300516"
+  - "https://www.imf.org/en/publications/wp/issues/2016/12/31/understanding-residential-real-estate-in-china-42873"
+  - "https://tjyj.stats.gov.cn/CN/Y2012/V29/I12/14"
+  - "https://wap.cnki.net/touch/web/Journal/Article/JXSH201006016.html"
+  - "https://www.stats.gov.cn/sj/zxfb/index.html"
+  - "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html"
+  - "https://zjw.beijing.gov.cn/bjjs/fdcjy/wqht/fcsjtj/index.shtml"
+  - "https://www.cirea.org.cn/content/4773"
+  - "https://www.creprice.cn/report/bj.html"
 ---
 
 **版本：** 0.4（工作稿）

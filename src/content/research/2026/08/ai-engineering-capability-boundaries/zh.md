@@ -12,6 +12,13 @@ column: { slug: engineering-ai-judgment, order: 1 }
 primaryQuery: "AI 落地工程团队"
 searchIntent: howto
 relatedQueries: ["AI 试点怎么做", "AI 编程 责任边界", "AI 度量 研发效能", "企业 AI 治理 授权"]
+citationUrls:
+  - "https://arxiv.org/abs/2405.15793"
+  - "https://arxiv.org/abs/2310.06770"
+  - "https://modelcontextprotocol.io/specification/2026-07-28/"
+  - "https://dora.dev/ai/gen-ai-report/report/"
+  - "https://arxiv.org/abs/2606.21804"
+  - "https://research.google/blog/deeper-insights-into-retrieval-augmented-generation-the-role-of-sufficient-context/"
 ---
 
 **版本：** 0.3（工作稿）

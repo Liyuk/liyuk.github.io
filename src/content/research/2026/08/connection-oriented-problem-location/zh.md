@@ -13,6 +13,8 @@ column: { slug: thinking-training, order: 5 }
 primaryQuery: "如何找到问题的根本原因"
 searchIntent: howto
 relatedQueries: ["结构化思维 问题分析", "问题定位方法", "五镜法", "底层问题 分析框架"]
+citationUrls:
+  - "https://www.semanticscholar.org/paper/Culture,-dialectics,-and-reasoning-about-Peng-Nisbett/073c71e1972025e05eb69f0e992b28aa68bfc7b1"
 ---
 
 **版本：** 0.1（工作稿）

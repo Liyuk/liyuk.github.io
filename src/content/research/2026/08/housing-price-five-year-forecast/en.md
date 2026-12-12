@@ -15,6 +15,16 @@ translationKey: 2026/08/housing-price-five-year-forecast
 primaryQuery: "China home price forecast"
 searchIntent: data
 relatedQueries: ["China housing market outlook 2030", "will China home prices bottom", "Beijing home price forecast"]
+citationUrls:
+  - "https://www.nber.org/papers/w9262"
+  - "https://www.nber.org/papers/w2506"
+  - "https://www.diw.de/de/diw_01.c.457346.de/publikationen/externe_referierte_aufsaetze/2013_0001/is_there_a_bubble_in_the_chinese_housing_market.html"
+  - "https://www.nber.org/papers/w21112"
+  - "https://www.imf.org/~/media/Files/Publications/WP/2018/wp18164.ashx"
+  - "https://www.nber.org/papers/w21037"
+  - "https://benny.aeaweb.org/articles?id=10.1257/aer.99.2.406"
+  - "https://www.sciencedirect.com/science/article/abs/pii/S0169207009000119"
+  - "https://ideas.repec.org/r/eee/regeco/v42y2012i3p531-543.html"
 ---
 
 **Version:** 0.2 (working paper)

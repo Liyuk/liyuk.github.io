@@ -12,6 +12,11 @@ column: { slug: data-metrics-guide, order: 6 }
 primaryQuery: "指标体系怎么建"
 searchIntent: howto
 relatedQueries: ["数据口径定义", "指标分级", "指标字典", "数据复盘"]
+citationUrls:
+  - "https://research.google/pubs/taming-google-scale-continuous-testing/"
+  - "https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/"
+  - "https://dora.dev/guides/dora-metrics/"
+  - "https://web.dev/articles/vitals"
 ---
 
 **版本：** 0.1（工作稿）

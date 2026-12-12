@@ -16,6 +16,29 @@ translationKey: 2026/08/human-motivation-situational-model
 primaryQuery: "employee motivation theory"
 searchIntent: essay
 relatedQueries: ["how to motivate employees", "self-determination theory at work", "situational motivation model"]
+citationUrls:
+  - "https://doi.org/10.1037/0003-066X.55.1.68"
+  - "https://doi.org/10.1037/0003-066X.57.9.705"
+  - "https://doi.org/10.1037/0033-295X.84.2.191"
+  - "https://doi.org/10.5465/amr.2006.22527462"
+  - "https://doi.org/10.1037/0033-2909.125.6.627"
+  - "https://doi.org/10.1037/a0035661"
+  - "https://doi.org/10.1007/BF00990238"
+  - "https://doi.org/10.1037/0003-066X.54.7.493"
+  - "https://doi.org/10.1037/0003-066X.52.12.1280"
+  - "https://doi.org/10.1037/0022-3514.76.3.482"
+  - "https://doi.org/10.1002/job.322"
+  - "https://doi.org/10.1038/s41586-019-1466-y"
+  - "https://doi.org/10.1016/0001-8791(80)90056-1"
+  - "https://doi.org/10.1016/0030-5073(76)90016-7"
+  - "https://doi.org/10.1037/h0040968"
+  - "https://doi.org/10.5465/256287"
+  - "https://doi.org/10.1037/0021-9010.86.3.499"
+  - "https://doi.org/10.1037/ocp0000056"
+  - "https://doi.org/10.2307/2666999"
+  - "https://doi.org/10.1111/j.1744-6570.2005.00672.x"
+  - "https://doi.org/10.1016/j.jvb.2018.11.005"
+  - "https://doi.org/10.1111/j.1464-0597.2007.00312.x"
 ---
 
 **Version:** 0.1 (working paper)

@@ -16,6 +16,29 @@ column: { slug: agent-collaboration-research, order: 1 }
 primaryQuery: "multi-model routing"
 searchIntent: essay
 relatedQueries: ["LLM task decomposition", "agent subtask routing", "LLM fallback strategy", "model selection for agents"]
+citationUrls:
+  - "https://arxiv.org/abs/2305.04091"
+  - "https://arxiv.org/abs/2305.10601"
+  - "https://arxiv.org/abs/2210.03629"
+  - "https://www.anthropic.com/research/building-effective-agents"
+  - "https://openai.github.io/openai-agents-python/handoffs/"
+  - "https://openai.github.io/openai-agents-python/tracing/"
+  - "https://docs.langchain.com/oss/python/langchain/multi-agent/subagents"
+  - "https://docs.langchain.com/oss/python/langchain/multi-agent/router"
+  - "https://arxiv.org/abs/2308.03688"
+  - "https://arxiv.org/abs/2406.18665"
+  - "https://docs.aws.amazon.com/bedrock/latest/userguide/intelligent-prompt-routing.html"
+  - "https://docs.litellm.ai/docs/routing"
+  - "https://openrouter.ai/docs/guides/routing/provider-routing"
+  - "https://portkey.ai/docs/product/ai-gateway/load-balancing"
+  - "https://arxiv.org/abs/2310.05736"
+  - "https://arxiv.org/abs/2310.06839"
+  - "https://arxiv.org/abs/2307.03172"
+  - "https://aclanthology.org/2026.findings-acl.1881/"
+  - "https://arxiv.org/abs/2605.18859"
+  - "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp02.html"
+  - "https://arxiv.org/abs/2608.05263"
+  - "https://openreview.net/pdf?id=nu3GPfkyJV"
 ---
 
 > **Version: 0.6 (working paper).** This is an engineering theory and design review, not a report of a controlled user experiment. It distinguishes a complete theoretical Agent scheduler from the engineering boundary of `dsh-quota-router`: the Planner decomposes work, quota-router selects a model for an already-defined subtask and performs bounded fallback, and the upper layer handles context regression, acceptance, and replanning. Context compression is treated as a related boundary and will be developed separately.
