@@ -1,7 +1,7 @@
 ---
 title: "AI Gets Things to 60 out of 100. Where Do the Last 20 Points Come From?"
 seoTitle: "Human Edge in the AI Era: AI Gets You 60, Expertise Gets 80"
-description: "What is a person's real edge once everyone uses AI? AI can make an ordinary person look like a pseudo-expert, but getting real work done still takes hands-on experience. People who understand their industry, domain, and organization can get the most out of AI in supply and demand, business models, organizational productivity, and information architecture."
+description: "Once everyone uses AI to hit 60/100, real edge comes from industry, domain, and org depth—supply-demand, business models, efficiency, and info architecture."
 locale: en
 translationStatus: reviewed
 createdAt: 2026-12-02

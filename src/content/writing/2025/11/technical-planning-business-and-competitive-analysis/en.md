@@ -1,7 +1,7 @@
 ---
 title: "Technical Planning Is Fundamentally Business Analysis and Competitive Analysis"
 seoTitle: "Technical Planning Is Business and Competitive Analysis"
-description: "Technical planning is not a project list. At its core it is two things: understanding the business you serve (business analysis) and understanding the gap and level against competitors (competitive analysis), then linking them into a causal chain of goals, trade-offs, and execution."
+description: "Technical planning connects business analysis and competitive analysis into a causal chain of goals, trade-offs, and execution—not just a project list."
 createdAt: 2025-11-10
 publishedAt: 2025-11-10
 updatedAt: 2026-08-15

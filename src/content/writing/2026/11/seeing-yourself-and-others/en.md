@@ -1,7 +1,7 @@
 ---
 title: "Seeing and Cherishing in *I Miss You*"
 seoTitle: "After *I Miss You*: Seeing and Cherishing"
-description: "Why did *I Miss You* resonate with so many people, and what did I see in it? We often see only ourselves in our relationships. We need to see one another and say things out loud. I also write about watching sunsets, cooking, raising a cat, and why the ordinary deserves our care."
+description: "Reflections on *I Miss You*, seeing others beyond ourselves, saying things out loud—plus Bay Area sunsets, cooking, raising a cat, and cherishing the ordinary."
 locale: en
 createdAt: 2026-11-09
 publishedAt: 2026-11-09

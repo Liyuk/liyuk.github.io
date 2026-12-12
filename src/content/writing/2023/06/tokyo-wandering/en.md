@@ -12,7 +12,7 @@ primaryQuery: "tokyo six day trip real expenses experience"
 searchIntent: essay
 relatedQueries:
   - "tokyo cost of living accommodation prices"
-  - "shibuya shibuya kamakura day trip"
+  - "ginza shibuya kamakura day trip"
   - "tokyo transit crowding metro"
 ---
 
