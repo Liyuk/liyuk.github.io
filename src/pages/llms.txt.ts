@@ -1,6 +1,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { getAllPublished } from '../lib/content-query.ts';
-import { contentUrl, galleryUrl } from '../lib/content-paths.ts';
+import { contentUrl, galleryUrl, columnUrl, tagUrl } from '../lib/content-paths.ts';
+import { columns } from '../lib/taxonomy.ts';
+import { topicHubs } from '../lib/topic-hubs.ts';
 import { lastUpdatedDate } from '../lib/timeline.ts';
 import { isoDate } from '../lib/format-dates.ts';
 import { site } from '../data/site.mjs';
@@ -35,6 +37,20 @@ function section(title: string, entries: LlmsEntry[], locale: string): string {
   return [`## ${title}`, '', ...lines, ''].join('\n');
 }
 
+function columnsSection(title: string, locale: 'zh-CN' | 'en'): string {
+  const lines = Object.entries(columns).map(
+    ([slug, meta]) => `- [${meta.label[locale]}](${absolute(columnUrl(slug, locale))}) — ${meta.description[locale]}`,
+  );
+  return [`## ${title}`, '', ...lines, ''].join('\n');
+}
+
+function hubsSection(title: string, locale: 'zh-CN' | 'en'): string {
+  const lines = Object.entries(topicHubs).map(
+    ([slug, hub]) => `- [${hub.title[locale]}](${absolute(tagUrl(slug, locale))}) — ${hub.description[locale]}`,
+  );
+  return [`## ${title}`, '', ...lines, ''].join('\n');
+}
+
 const withCollection = <T extends LlmsEntry['collection']>(entries: CollectionEntry<T>[], collection: T): LlmsEntry[] =>
   entries.map((entry) => ({ ...entry, collection }) as LlmsEntry);
 
@@ -66,12 +82,16 @@ export async function GET() {
     `- [Photos](${absolute('/photos/')}) · [English](${absolute('/en/photos/')})`,
     `- [Columns](${absolute('/columns/')}) · [English](${absolute('/en/columns/')})`,
     '',
+    columnsSection('Columns — 中文', 'zh-CN'),
+    columnsSection('Columns — English', 'en'),
+    hubsSection('Topic hubs — 中文', 'zh-CN'),
+    hubsSection('Topic hubs — English', 'en'),
     section('Research — 中文', zhResearch, 'zh-CN'),
     section('Research — English', enResearch, 'en'),
     section('Projects — 中文', zhProjects, 'zh-CN'),
     section('Projects — English', enProjects, 'en'),
-    section('Recent writing — 中文', zhWriting.slice(0, 40), 'zh-CN'),
-    section('Recent writing — English', enWriting.slice(0, 40), 'en'),
+    section('Writing — 中文', zhWriting, 'zh-CN'),
+    section('Writing — English', enWriting, 'en'),
     section('Consulting — 中文', zhConsulting, 'zh-CN'),
     section('Consulting — English', enConsulting, 'en'),
     section('Photography — 中文', zhGalleries, 'zh-CN'),
