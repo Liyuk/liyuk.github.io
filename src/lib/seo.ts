@@ -64,7 +64,8 @@ const seo: LocalizedSeo = {
   },
   en: {
     home: {
-      description: 'Liyuk’s personal site for AI engineering, software systems, technical leadership, career development, research, writing, and consulting.',
+      description:
+        'Personal site of Liyuk (Silent Potato): essays and field notes on AI engineering, software systems, technical leadership, research, projects, and consulting.',
       keywords: ['AI engineering', 'software engineering', 'technical leadership', 'career development', 'technical writing', 'engineering consulting'],
     },
     writing: {
