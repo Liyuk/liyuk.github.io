@@ -361,6 +361,7 @@ export async function handleChatRequest(request, env, fetcher = fetch) {
         contents,
         generationConfig: { maxOutputTokens: 512, temperature: 0.3 },
       }),
+      signal: AbortSignal.timeout(15_000),
     });
   } catch {
     return error('MODEL_UNAVAILABLE', 'The AI service is temporarily unavailable.', 502);

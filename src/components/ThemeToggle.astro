@@ -13,6 +13,8 @@ const { labels } = Astro.props;
 
   function applyTheme(theme: string) {
     document.documentElement.dataset.theme = theme;
+    const color = theme === 'dark' ? '#121614' : '#f8f9f8';
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute('content', color));
     const label = theme === 'dark' ? button?.dataset.darkLabel : button?.dataset.lightLabel;
     if (label) {
       button?.setAttribute('aria-label', label);
