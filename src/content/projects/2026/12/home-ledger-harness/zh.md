@@ -15,7 +15,7 @@ tags: [open-source, coding-agent, python, typescript, privacy, everyday-life]
 translationKey: 2026/12/home-ledger-harness
 ---
 
-[GitHub 仓库](https://github.com/Liyuk/home-ledger-harness) · [在线体验 6 个月合成数据 Demo](https://liyuk.github.io/home-ledger-harness/)
+[GitHub 仓库](https://github.com/Liyuk/home-ledger-harness) · [在线体验 6 个月合成数据 Demo](https://liyuk.github.io/home-ledger-harness/) · [v1.0.0 发布说明](https://github.com/Liyuk/home-ledger-harness/releases/tag/v1.0.0)
 
 银行流水能告诉你某天在某家店刷了多少钱，却看不出小票里哪些菜涨了价、哪些是娃的日用品、哪些是一次性耐用品。做净资产的 Maybe Finance（现在由社区分支 Sure 维护）、做信封预算的 Actual Budget、全功能自托管的 Firefly III，还有纯文本复式记账工具 Beancount + Fava，各自在账户和账目层已经很成熟，但一碰到“超市小票单品比价”和“家庭固定生活底盘核算”，两边还是接不上。为了把这两件事合在同一个本地流程里，我做了 [home-ledger-harness](https://github.com/Liyuk/home-ledger-harness)。
 
@@ -49,10 +49,10 @@ flowchart LR
 
 ### Tab 1 总账与大头：优化前后 6 个月对照
 
-![Home Ledger Harness 总账与大头看板，展示月度对账表、储蓄池与消费趋势](/images/projects/home-ledger-harness/tab1-overview.webp)
-*配图来自仓库内合成演示截图（对应早期 153 张小票版本，`Seed = 20261213`）；下文表格数据对应当前 164 张小票的最新合成数据集。*
+![Home Ledger Harness 总账与大头看板，展示顶栏外观与分享按钮、年份与月份筛选条、四项现金流卡片及月度总账对账表](/images/projects/home-ledger-harness/tab1-overview.webp)
+*配图来自 `v1.0.0` 合成演示截图（`2026.07`–`2026.12` 共 164 张小票、601 条商品明细，`Seed = 20261213`）。*
 
-在 **Tab 1（总账与大头）** 里，所有数字由小票明细和固定支出配置汇总而来：
+在 **Tab 1（总账与大头）** 里，所有数字由小票明细和固定支出配置汇总而来。月份条上方加了跨年筛选栏（[`overview.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/overview.ts) 中的 `年份` 选项，支持切换 `全部年份` 或单一年份），账本记满一年后月度对账表依然能按年收拢查看：
 
 | 阶段 | 月份 | 固定月付扣款 | 常规日常变动（超市+日用+外食） | 一次性耐用品 / 旅行专项 | 完整口径月总成本（含 \$280 预付摊销） |
 |---|---|---:|---:|---:|---:|
@@ -73,10 +73,10 @@ flowchart LR
 
 ### Tab 2 日常开销与超市：门店分工、`$/lb` 曲线与外食旅行
 
-![Home Ledger Harness 日常开销与超市看板，展示门店分析、跨店比价与 22 个白名单 SKU](/images/projects/home-ledger-harness/tab2-grocery.webp)
-*日常开销与超市页包含 5 个子视图，这里展示门店分析、同品类跨店比价与 22 个白名单基线。*
+![Home Ledger Harness 日常开销与超市看板，展示 5 个子视图入口、72 次采购总评与 5 家主力门店画像卡片](/images/projects/home-ledger-harness/tab2-grocery.webp)
+*日常开销与超市页包含 5 个子视图，首屏给出 5 家主力门店的采购次数、均单花费与主力品类分布。*
 
-**Tab 2（日常开销与超市）**分成 5 个子视图：`超市比价与攻略`、`通胀与菜价雷达`、`补货 · 宠物 · 质保`、`饮食优化 & 会员`、`全量小票与明细库`，把银行账单看不到的具体商品和单价摊出来。
+**Tab 2（日常开销与超市）**分成 5 个子视图：`超市比价与攻略`、`通胀与菜价雷达`、`补货 · 宠物 · 质保`、`饮食优化 & 会员`、`全量小票与明细库`，把银行账单看不到的具体商品和单价摊出来。其中 `补货 · 宠物 · 质保`（[`restock.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/restock.ts)）顶部还做了一份出门买菜前用的速查清单，把复购补货提醒、白名单常态基准价和首选门店汇到一块，能按门店过滤、在本地 `localStorage` 里保留勾选进度，并按门店分组一键复制还没买的项目。
 
 门店分工上，Costco 承担肉禽海鲜、24 枚有机鸡蛋和育儿大件（均单 \$249.31，6 个月立减优惠省下 \$112.50）；Trader Joe's 承担小份乳制品、酸种吐司和连续 6 个月保持 \$0.99 的有机胡萝卜；Uwajimaya 承担亚洲绿叶菜、鲜香菇和有机嫩豆腐。季节性 `$/lb` 曲线上的每个点都能反查回具体小票号和原始小票行文本：野生红三文鱼排在 7–8 月产季低至约 \$11.99/lb，冬季涨到约 \$15.49/lb（`+29%`）；华州蜜脆苹果夏季约 \$2.89/lb，10 月本地丰收季降到约 \$1.49/lb（`-48%`）；上海青苗从夏季约 \$1.69/lb 涨到冬季约 \$2.55/lb（`+51%`）；Costco 24 枚有机散养鸡蛋 6 个月一直是 \$8.99（`0.0%` 波动），刚好作为对照组锚点。白名单价格库只围绕家里常买且认可的 22 个 SKU 维护跨店常态价，用来过滤后续的超市海报。
 
@@ -84,7 +84,7 @@ flowchart LR
 
 ### Tab 3 基础大开销：三阶梯总账与 What-If 模拟
 
-![Home Ledger Harness 基础大开销看板，展示三阶梯总账、支付人分摊与 What-If 订阅模拟器](/images/projects/home-ledger-harness/tab3-cashflow.webp)
+![Home Ledger Harness 基础大开销看板，展示家庭开销三阶梯总览卡片与月度固定成本汇总](/images/projects/home-ledger-harness/tab3-cashflow.webp)
 *基础大开销页把每月实付固定账单、半年/年付预缴摊销与一次性专项拆成三阶梯。*
 
 半年付车险、年付手机套餐、车牌年检和偶发大件混在一起时，很多家庭很难算清每月真实花销。**Tab 3** 用三阶梯总账把这几笔钱拆开：
@@ -122,9 +122,13 @@ flowchart LR
 
 账本底层是一组有 Schema 约束的本地 JSON 文件，加新功能大多只需要在 `AGENTS.md` 里补充规则，再在前端加一个视图就能用起来。
 
-**白名单反向过滤超市海报（Reverse Flyer Filtering）。** 平时看促销海报是从 200 个打折商品里挑，容易顺手多买不需要的东西。维护好 `whitelist_prices.json` 后，把周末海报或促销邮件丢进 `inbox/`，AI Agent 先用家里的 22-SKU 白名单过滤掉大约 95% 的无关促销，再把命中的商品折算成税后单价或 `$/lb`，对照历史常态价标出哪些是真降价、哪些只是抬高原价后再打折。
+**白名单反向过滤超市海报（Reverse Flyer Filtering）。** 平时逛超市海报是从几百个打折商品里挑，很容易顺手买回不需要的凑单品。仓库现在内置了纯 Python 3 标准库脚本 [`filter_flyer.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/filter_flyer.py) 和 25 条合成样例 [`sample_weekly_flyer.txt`](https://github.com/Liyuk/home-ledger-harness/blob/main/demo_data/sample_weekly_flyer.txt)：AI Agent 可以直接检索常去门店的本周线上特价（Flipp、Costco 优惠册、超市 Weekly Ad），或读取放进 `inbox/` 的海报图片和促销邮件，整理成 `门店 | 商品 | 价格 | 单位 | 促销说明` 格式并通过 `--stdin` 传给脚本，也可以直接跑本地文件或 `--demo`。脚本用 `whitelist_prices.json` 过滤掉约 70%–95% 的无关品项（内置样例从 25 条里过滤掉 18 条，过滤率 72.0%），再把命中的条目对照 `household_actual` 常态价算差价：低于基准价 97% 标为 `REAL DEAL`，高于 105% 标为 `FAKE SALE`，其余标为 `NORMAL`。
 
-**单引擎与外部私有数据解耦。** 自托管工具一旦自己改了几行代码，个人账本就容易和程序代码混在同一个仓库里，既不敢 `git push`，同步上游也麻烦。`home-ledger-harness` 把开源引擎（`core.py`、`build_site.py`、`export_csv.py`、`app/web/src/`）和个人数据分开，真账本可以放在仓库外部的独立目录里，靠命令行参数指向：
+```bash
+python3 app/scripts/filter_flyer.py --demo
+```
+
+**单引擎与外部私有数据解耦。** 自托管工具一旦自己改了几行代码，个人账本就容易和程序代码混在同一个仓库里，既不敢 `git push`，同步上游也麻烦。`home-ledger-harness` 把开源引擎（`core.py`、`build_site.py`、`export_csv.py`、`filter_flyer.py`、`app/web/src/`）和个人数据分开，真账本可以放在仓库外部的独立目录里，靠命令行参数指向：
 
 ```bash
 python3 app/scripts/core.py --data-dir /path/to/private/data
@@ -138,10 +142,22 @@ python3 app/scripts/build_site.py --data-dir /path/to/private/data --out-html /p
 
 个人长期自用的小工具常死在两件事上：半年后依赖升级全挂（Dependency Rot），或者让 AI 改几行前端时把账目口径算乱。项目在技术栈上故意写得很薄。
 
-**后端只用 Python 3 标准库。** [`core.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/core.py) 与 [`build_site.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/build_site.py) 没有任何第三方 pip 依赖，macOS 和 Linux 克隆下来就能直接跑。小票行项目加总校验 `round(sum(items.line_total) + tax + tip, 2) == round(total, 2)`（仅对极少数多税项分摊舍入容忍 `$0.01` 误差）、耐用品税费分摊以及固定账单的 `effective_from / effective_to` 区间切片全部写在确定性 Python 函数和不变量断言里，不让概率模型替你做加减法。
+**后端只用 Python 3 标准库。** [`core.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/core.py)、[`build_site.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/build_site.py) 与 [`filter_flyer.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/filter_flyer.py) 没有任何第三方 pip 依赖，macOS 和 Linux 克隆下来就能直接跑。小票行项目加总校验 `round(sum(items.line_total) + tax + tip, 2) == round(total, 2)`（仅对极少数多税项分摊舍入容忍 `$0.01` 误差）、耐用品税费分摊以及固定账单的 `effective_from / effective_to` 区间切片全部写在确定性 Python 函数和不变量断言里，不让概率模型替你做加减法。
 
 **前端用严格模式、无框架的纯 TypeScript。** [`package.json`](https://github.com/Liyuk/home-ledger-harness/blob/main/package.json) 里只有 `typescript` 一个开发依赖，[`tsconfig.json`](https://github.com/Liyuk/home-ledger-harness/blob/main/tsconfig.json) 开启 `strict: true`、`noImplicitAny: true` 与 `noUnusedLocals: true`；[`types.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/types.ts) 和 [`schemas/`](https://github.com/Liyuk/home-ledger-harness/tree/main/schemas) 下的 5 份 Draft 2020-12 JSON Schema 保持一致。以后让 AI Agent 给看板加新卡片时，字段名或类型一错，`npm run typecheck` 就会拦住。编译产物由 `build_site.py` 内联进单个 `index.html`，双击就能离线查看。
 
+**12 套独立皮肤与 3 套布局。** 日常查账默认只开一套瑞士金融浅色主题（`classic` 布局），换肤和排版入口统一收在顶栏 `外观` 浮层里，带一键恢复默认，也支持用 `?theme=<id>` URL 直达。[`themes.css`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/themes.css) 与 [`themes.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/themes.ts) 把纯 CSS `data-theme` 变量和 `data-layout`（`classic` / `bento` / `editorial`）结构拆开，按 5 类日常与阅读场景提供 12 套皮肤，涵盖 Notion 极简文档、莫兰迪奶油、手账点阵、纯黑白灰阶墨水屏、System 7 横纹窗口风格的经典 Mac OS、浅色与暗黑毛玻璃以及新粗野波普，切换时会同步重绘 Chart.js 图表配色。
+
+**纯浏览器本地“分享中心”。** 顶栏 `分享中心`（`?share=1`）完全用原生 HTML5 Canvas 在本机渲染，不引第三方绘图库也不上传数据。[`share.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/share.ts) 内置月度总览、超市采购、旅行账单、固定支出结构和外食档位 5 种 2× Retina PNG 卡片，支持 `3:4` 竖图与 `16:9` 横图一键下载或复制；默认勾选脱敏开关隐藏城市、门店和支付人姓名，也可以切到仅显示百分比隐藏真实金额。
+
+![Home Ledger Harness 本地分享中心弹窗，展示 5 类 2× Retina 账单卡模板、脱敏开关与月度总览预览](/images/projects/home-ledger-harness/share-center.webp)
+*分享中心直接在浏览器 Canvas 上生成 5 类 2× Retina 图片，默认隐去城市、店名和支付人，也能切到只看百分比。*
+
+**移动端自动表格卡片化与首列固定。** [`components.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/components.ts) 与 [`styles.css`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/styles.css) 在宽度不超过 720px 时启用窄屏适配：前端用 `MutationObserver` 把 4 列以上的明细和目录宽表转成按条竖排的键值对卡片，自动藏起 `#` 与 `小票原文` 列；对账表和品类矩阵保留横滑并固定首列在左侧，KPI 区块收紧为 2×2 网格，手机上翻看也不用左右反复拖动。
+
+![Home Ledger Harness 移动端响应式视图，展示顶部折叠按钮、跨年与月份筛选以及 2×2 KPI 网格](/images/projects/home-ledger-harness/mobile-view.webp)
+*720px 以下自动切换成移动端布局：顶栏控制按钮折叠成多行，月份筛选自动换行，核心指标排成 2×2 网格。*
+
 **CI 自动门禁。** [`.github/workflows/ci.yml`](https://github.com/Liyuk/home-ledger-harness/blob/main/.github/workflows/ci.yml) 在每次推送时依次跑 `npm run typecheck`、`npm run build:web`、`python3 app/scripts/core.py --demo`（全量 164 张合成小票 `$0.00` 对账），以及 `python3 app/scripts/build_site.py --demo` 后的内联 JS 语法验证。
 
-仓库以 MIT 协议开源，欢迎克隆 [home-ledger-harness](https://github.com/Liyuk/home-ledger-harness) 跑一遍 `--demo`，或者让自己的 AI Agent 读一遍 `AGENTS.md` 用几张小票试起来；遇到问题或有新分类需求，也可以直接去仓库开 issue 或 PR。
+仓库以 MIT 协议开源，现已发布 `v1.0.0`。可以克隆 [home-ledger-harness](https://github.com/Liyuk/home-ledger-harness) 跑一遍 `--demo` 和 `filter_flyer.py --demo`，或者让自己的 AI Agent 读一遍 `AGENTS.md` 用几张小票试起来；遇到问题或有新分类需求，也可以直接去仓库开 issue 或 PR。
