@@ -4,7 +4,7 @@ description: "十年看过三四千份简历、帮同事和来访者改简历的
 locale: zh-CN
 translationStatus: original
 createdAt: 2026-12-13
-draft: true
+draft: false
 format: career-case
 featured: false
 tags: [interview, hiring, career-development, campus-recruitment, engineering-management, communication, judgment]
@@ -12,11 +12,7 @@ column: { slug: interview-job-search, order: 1 }
 translationKey: 2026/12/how-to-revise-your-resume
 primaryQuery: "简历怎么改"
 searchIntent: howto
-relatedQueries:
-  - "工程师简历怎么改"
-  - "HR和面试官看简历的区别"
-  - "不同阶段简历怎么写"
-  - "用AI改简历有什么问题"
+relatedQueries: ["工程师简历怎么改", "HR和面试官看简历的区别", "不同阶段简历怎么写", "用AI改简历有什么问题"]
 ---
 
 > 本文根据我过去十年看简历、以及帮同事和来访者看简历的常见场景整理，不是某一次谈话的逐字稿。文中的项目和岗位场景均已抽象脱敏。
