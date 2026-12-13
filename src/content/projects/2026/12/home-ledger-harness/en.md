@@ -49,7 +49,7 @@ To test the entire pipeline without exposing private records, the repository shi
 
 ### Tab 1 Overview: six months before and after optimization
 
-![Home Ledger Harness Overview tab showing the Appearance and Share Center buttons, year and month filters, four cash-flow summary cards, and the monthly reconciliation table](/images/projects/home-ledger-harness/tab1-overview.webp)
+![Home Ledger Harness Overview tab showing the Appearance and Share Center buttons, year and month filters, four cash-flow summary cards, and the monthly reconciliation table](/images/projects/home-ledger-harness/tab1-overview-v1.webp)
 *Screenshot from the `v1.0.0` synthetic demo (`2026.07` to `2026.12`, 164 receipts, 601 reconciled line items, `Seed = 20261213`).*
 
 In **Tab 1 (Overview, labeled `总账与大头` in the demo UI)**, every number rolls up dynamically from receipt line items and fixed-bill rules. Above the month bar, a year filter (`年份` in [`overview.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/overview.ts), switching between all years and individual years such as `2026年`) keeps the monthly reconciliation table easy to scan once records cross a full year:
@@ -73,7 +73,7 @@ Under those numbers, regular daily variable spending falls from an average of \$
 
 ### Tab 2 Daily Spending and Grocery: store roles, `$/lb` curves, dining, and travel
 
-![Home Ledger Harness Daily Spending and Grocery tab showing five sub-view buttons, a 72-trip summary banner, and five store profile cards](/images/projects/home-ledger-harness/tab2-grocery.webp)
+![Home Ledger Harness Daily Spending and Grocery tab showing five sub-view buttons, a 72-trip summary banner, and five store profile cards](/images/projects/home-ledger-harness/tab2-grocery-v1.webp)
 *The Daily Spending and Grocery tab holds five sub-views (labeled in Chinese in the demo UI); the opening screen summarizes 72 grocery trips alongside visit counts, average baskets, and top categories across five core stores.*
 
 **Tab 2 (Daily Spending & Grocery, `日常开销与超市`)** splits into five sub-views: store strategy, inflation and price radar, restock, pet, and warranty tracking, dining optimizer and memberships, and the full receipt explorer, exposing line-item unit prices that bank statements hide. At the top of the restock view ([`restock.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/restock.ts)), a quick shopping checklist pulls together restock reminders, whitelist everyday prices, and preferred store labels, letting you filter by store, keep checkmarks in browser `localStorage`, and copy pending items grouped by store in one click.
@@ -84,7 +84,7 @@ The dining optimizer sub-tab also tracks restaurant meals and travel bookings. I
 
 ### Tab 3 Fixed Base Costs: 3-Step Cost Ladder and What-If simulator
 
-![Home Ledger Harness Fixed Base Costs tab showing the 3-Step Cost Ladder cards and the monthly fixed cost summary](/images/projects/home-ledger-harness/tab3-cashflow.webp)
+![Home Ledger Harness Fixed Base Costs tab showing the 3-Step Cost Ladder cards and the monthly fixed cost summary](/images/projects/home-ledger-harness/tab3-cashflow-v1.webp)
 *The Fixed Base Costs tab separates monthly cash bills, amortized semi-annual/annual prepaid bills, and one-off special buckets into three steps.*
 
 When semi-annual auto insurance, annual phone plans, vehicle registration tabs, and one-off gear sit in the same pool, it is hard to see what a household actually spends each month. **Tab 3 (Fixed Base, `基础大开销`)** separates those layers with a **3-Step Cost Ladder**:
