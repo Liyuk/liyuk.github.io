@@ -1154,7 +1154,7 @@ quota-router 自身：
 
 $$
 \mathrm{FRR} =
-\frac{N_{\mathrm{fallback\ subtask\succeeded}}}
+\frac{N_{\mathrm{fallback\ subtask\ succeeded}}}
 {N_{\mathrm{fallback\ subtask}}}
 $$
 

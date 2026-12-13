@@ -12,7 +12,6 @@ import Comments from '../../components/Comments.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import RelatedEntries from '../../components/RelatedEntries.astro';
 import DiagramLightbox from '../../components/DiagramLightbox.astro';
-import KatexStyles from '../../components/KatexStyles.astro';
 import { previewable } from '../../lib/content-model.ts';
 import { getColumnCollections, groupByLocaleVariant, pickLocaleVariant } from '../../lib/content-query.ts';
 import { writingSlug } from '../../lib/content-paths.ts';
@@ -100,5 +99,4 @@ const hasOutline = headings.filter((heading) => heading.depth === 2).length >= 2
     {relatedEntries.length > 0 && <RelatedEntries items={relatedEntries} locale={locale} />}
   </article>
   )}
-  <KatexStyles />
 </BaseLayout>

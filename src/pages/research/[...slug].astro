@@ -10,7 +10,6 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import Comments from '../../components/Comments.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import RelatedEntries from '../../components/RelatedEntries.astro';
-import KatexStyles from '../../components/KatexStyles.astro';
 import { contentSlug, researchUrl, columnUrl, columnEntryUrl } from '../../lib/content-paths.ts';
 import { getColumn, getColumnEntries, getIndexableTags, getRelatedEntries, RELATED_LIMIT } from '../../lib/taxonomy.ts';
 import { previewable } from '../../lib/content-model.ts';
@@ -77,5 +76,4 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
   <Comments lang={locale} />
   {relatedEntries.length > 0 && <RelatedEntries items={relatedEntries} locale={locale} />}
   </article>
-  <KatexStyles />
 </BaseLayout>
