@@ -49,7 +49,7 @@ flowchart LR
 
 ### Tab 1 总账与大头：优化前后 6 个月对照
 
-![Home Ledger Harness 总账与大头看板，展示顶栏外观与分享按钮、年份与月份筛选条、四项现金流卡片及月度总账对账表](/images/projects/home-ledger-harness/tab1-overview.webp)
+![Home Ledger Harness 总账与大头看板，展示顶栏外观与分享按钮、年份与月份筛选条、四项现金流卡片及月度总账对账表](/images/projects/home-ledger-harness/tab1-overview-v1.webp)
 *配图来自 `v1.0.0` 合成演示截图（`2026.07`–`2026.12` 共 164 张小票、601 条商品明细，`Seed = 20261213`）。*
 
 在 **Tab 1（总账与大头）** 里，所有数字由小票明细和固定支出配置汇总而来。月份条上方加了跨年筛选栏（[`overview.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/overview.ts) 中的 `年份` 选项，支持切换 `全部年份` 或单一年份），账本记满一年后月度对账表依然能按年收拢查看：
@@ -73,7 +73,7 @@ flowchart LR
 
 ### Tab 2 日常开销与超市：门店分工、`$/lb` 曲线与外食旅行
 
-![Home Ledger Harness 日常开销与超市看板，展示 5 个子视图入口、72 次采购总评与 5 家主力门店画像卡片](/images/projects/home-ledger-harness/tab2-grocery.webp)
+![Home Ledger Harness 日常开销与超市看板，展示 5 个子视图入口、72 次采购总评与 5 家主力门店画像卡片](/images/projects/home-ledger-harness/tab2-grocery-v1.webp)
 *日常开销与超市页包含 5 个子视图，首屏给出 5 家主力门店的采购次数、均单花费与主力品类分布。*
 
 **Tab 2（日常开销与超市）**分成 5 个子视图：`超市比价与攻略`、`通胀与菜价雷达`、`补货 · 宠物 · 质保`、`饮食优化 & 会员`、`全量小票与明细库`，把银行账单看不到的具体商品和单价摊出来。其中 `补货 · 宠物 · 质保`（[`restock.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/restock.ts)）顶部还做了一份出门买菜前用的速查清单，把复购补货提醒、白名单常态基准价和首选门店汇到一块，能按门店过滤、在本地 `localStorage` 里保留勾选进度，并按门店分组一键复制还没买的项目。
@@ -84,7 +84,7 @@ flowchart LR
 
 ### Tab 3 基础大开销：三阶梯总账与 What-If 模拟
 
-![Home Ledger Harness 基础大开销看板，展示家庭开销三阶梯总览卡片与月度固定成本汇总](/images/projects/home-ledger-harness/tab3-cashflow.webp)
+![Home Ledger Harness 基础大开销看板，展示家庭开销三阶梯总览卡片与月度固定成本汇总](/images/projects/home-ledger-harness/tab3-cashflow-v1.webp)
 *基础大开销页把每月实付固定账单、半年/年付预缴摊销与一次性专项拆成三阶梯。*
 
 半年付车险、年付手机套餐、车牌年检和偶发大件混在一起时，很多家庭很难算清每月真实花销。**Tab 3** 用三阶梯总账把这几笔钱拆开：
