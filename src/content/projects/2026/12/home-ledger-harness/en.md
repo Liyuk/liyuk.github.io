@@ -15,7 +15,7 @@ tags: [open-source, coding-agent, python, typescript, privacy, everyday-life]
 translationKey: 2026/12/home-ledger-harness
 ---
 
-[GitHub Repository](https://github.com/Liyuk/home-ledger-harness) · [Try the 6-Month Synthetic Demo](https://liyuk.github.io/home-ledger-harness/)
+[GitHub Repository](https://github.com/Liyuk/home-ledger-harness) · [Try the 6-Month Synthetic Demo](https://liyuk.github.io/home-ledger-harness/) · [v1.0.0 Release Notes](https://github.com/Liyuk/home-ledger-harness/releases/tag/v1.0.0)
 
 A bank statement tells you how much you spent at a given store on a given day, not which groceries crept up in price, which lines were baby supplies, or which item was a one-off purchase. Tools like Maybe Finance (now maintained by the community fork Sure) for net worth, Actual Budget for local-first envelope budgeting, Firefly III for self-hosted bookkeeping, and Beancount plus Fava for plain-text double-entry accounting are mature at the account and ledger level. Yet grocery SKU price tracking and fixed household baseline accounting still sit in separate places. I built [home-ledger-harness](https://github.com/Liyuk/home-ledger-harness) to keep both in one local workflow.
 
@@ -49,10 +49,10 @@ To test the entire pipeline without exposing private records, the repository shi
 
 ### Tab 1 Overview: six months before and after optimization
 
-![Home Ledger Harness Overview tab showing the monthly reconciliation table, HYSA reserve, and spending trends](/images/projects/home-ledger-harness/tab1-overview.webp)
-*Screenshots show the repository's earlier 153-receipt synthetic demo build (`Seed = 20261213`); the table below reflects the updated 164-receipt synthetic dataset.*
+![Home Ledger Harness Overview tab showing the Appearance and Share Center buttons, year and month filters, four cash-flow summary cards, and the monthly reconciliation table](/images/projects/home-ledger-harness/tab1-overview.webp)
+*Screenshot from the `v1.0.0` synthetic demo (`2026.07` to `2026.12`, 164 receipts, 601 reconciled line items, `Seed = 20261213`).*
 
-In **Tab 1 (Overview, labeled `总账与大头` in the demo UI)**, every number rolls up dynamically from receipt line items and fixed-bill rules:
+In **Tab 1 (Overview, labeled `总账与大头` in the demo UI)**, every number rolls up dynamically from receipt line items and fixed-bill rules. Above the month bar, a year filter (`年份` in [`overview.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/overview.ts), switching between all years and individual years such as `2026年`) keeps the monthly reconciliation table easy to scan once records cross a full year:
 
 | Phase | Month | Fixed monthly outflow | Regular daily variable (grocery, household, dining) | One-off durables and travel | Full amortized monthly total (incl. \$280 prepaid amortization) |
 |---|---|---:|---:|---:|---:|
@@ -73,10 +73,10 @@ Under those numbers, regular daily variable spending falls from an average of \$
 
 ### Tab 2 Daily Spending and Grocery: store roles, `$/lb` curves, dining, and travel
 
-![Home Ledger Harness Daily Spending and Grocery tab showing store profiles, cross-store unit price comparisons, and the 22-SKU whitelist](/images/projects/home-ledger-harness/tab2-grocery.webp)
-*The Daily Spending and Grocery tab holds five sub-views (labeled in Chinese in the demo UI); shown here are store profiles, cross-store price comparisons, and the 22-SKU whitelist baseline.*
+![Home Ledger Harness Daily Spending and Grocery tab showing five sub-view buttons, a 72-trip summary banner, and five store profile cards](/images/projects/home-ledger-harness/tab2-grocery.webp)
+*The Daily Spending and Grocery tab holds five sub-views (labeled in Chinese in the demo UI); the opening screen summarizes 72 grocery trips alongside visit counts, average baskets, and top categories across five core stores.*
 
-**Tab 2 (Daily Spending & Grocery, `日常开销与超市`)** splits into five sub-views: store strategy, inflation and price radar, restock, pet, and warranty tracking, dining optimizer and memberships, and the full receipt explorer, exposing line-item unit prices that bank statements hide.
+**Tab 2 (Daily Spending & Grocery, `日常开销与超市`)** splits into five sub-views: store strategy, inflation and price radar, restock, pet, and warranty tracking, dining optimizer and memberships, and the full receipt explorer, exposing line-item unit prices that bank statements hide. At the top of the restock view ([`restock.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/tabs/restock.ts)), a quick shopping checklist pulls together restock reminders, whitelist everyday prices, and preferred store labels, letting you filter by store, keep checkmarks in browser `localStorage`, and copy pending items grouped by store in one click.
 
 Each store fills a clear role. Costco covers meat, seafood, 24-count organic eggs, and bulk toddler supplies (averaging \$249.31 per trip, with \$112.50 saved from instant discounts over six months). Trader Joe's supplies small-pack dairy, sourdough bread, and organic carrots held steady at \$0.99 across all six months. Uwajimaya supplies Asian greens, fresh shiitake mushrooms, and extra-soft organic tofu. Every point on the seasonal `$/lb` price radar links back to its receipt ID and raw line text: wild Pacific sockeye salmon dips to roughly \$11.99/lb during the July and August season and climbs to about \$15.49/lb in winter (`+29%`); Washington Honeycrisp apples move from around \$2.89/lb in summer down to \$1.49/lb in the October harvest (`-48%`); Shanghai baby bok choy rises from roughly \$1.69/lb in summer to \$2.55/lb in winter (`+51%`); and Costco's 24-count organic pasture eggs stay flat at \$8.99 (`0.0%` change) as a baseline anchor. The whitelist library maintains everyday cross-store prices strictly for 22 repeat SKUs the household actually buys, forming the filter for weekly store flyers.
 
@@ -84,7 +84,7 @@ The dining optimizer sub-tab also tracks restaurant meals and travel bookings. I
 
 ### Tab 3 Fixed Base Costs: 3-Step Cost Ladder and What-If simulator
 
-![Home Ledger Harness Fixed Base Costs tab showing the 3-Step Cost Ladder, Jordan vs Taylor payer split, and What-If subscription simulator](/images/projects/home-ledger-harness/tab3-cashflow.webp)
+![Home Ledger Harness Fixed Base Costs tab showing the 3-Step Cost Ladder cards and the monthly fixed cost summary](/images/projects/home-ledger-harness/tab3-cashflow.webp)
 *The Fixed Base Costs tab separates monthly cash bills, amortized semi-annual/annual prepaid bills, and one-off special buckets into three steps.*
 
 When semi-annual auto insurance, annual phone plans, vehicle registration tabs, and one-off gear sit in the same pool, it is hard to see what a household actually spends each month. **Tab 3 (Fixed Base, `基础大开销`)** separates those layers with a **3-Step Cost Ladder**:
@@ -122,9 +122,13 @@ Who should not use `home-ledger-harness` is equally clear:
 
 Because the ledger sits in schema-validated local JSON files, new features usually only take a rule update in `AGENTS.md` and a small frontend view.
 
-**Reverse Flyer Filtering against the whitelist.** Store flyers normally throw 200 discounted items at you and invite impulse buys. Once `whitelist_prices.json` is populated, dropping a weekend flyer screenshot or promo email into `inbox/` lets your AI agent filter out roughly 95% of unrelated items against the 22-SKU whitelist, compute after-tax unit or `$/lb` prices for matches, and flag real deals versus inflated-list fake sales.
+**Reverse Flyer Filtering against the whitelist.** Store flyers normally throw hundreds of discounted items at you and invite impulse buys. The repository now ships with a standard-library Python 3 CLI, [`filter_flyer.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/filter_flyer.py), and a 25-line synthetic circular, [`sample_weekly_flyer.txt`](https://github.com/Liyuk/home-ledger-harness/blob/main/demo_data/sample_weekly_flyer.txt). Your AI agent can fetch weekly online ads from stores you visit (Flipp, Costco coupon books, local store weekly ads) or read flyers and promo emails dropped into `inbox/`, format each line as `Store | Item Name | Price | Unit | Promo Note`, and pipe it to `--stdin`, or run against a local file or `--demo`. Matching against `whitelist_prices.json` filters out roughly 70% to 95% of unrelated promo clutter (dropping 18 of 25 lines, or 72.0%, on the built-in sample) and scores each hit against your `household_actual` baseline: prices under 97% of baseline print as `REAL DEAL`, prices above 105% print as `FAKE SALE`, and anything between prints as `NORMAL`.
 
-**Decoupled upstream engine and external private data.** Self-hosted tools often tangle personal tweaks and private ledgers in the same git repository, making `git push` risky and upstream updates painful. `home-ledger-harness` separates the open-source engine (`core.py`, `build_site.py`, `export_csv.py`, `app/web/src/`) from private data, which can live in any folder outside the checkout:
+```bash
+python3 app/scripts/filter_flyer.py --demo
+```
+
+**Decoupled upstream engine and external private data.** Self-hosted tools often tangle personal tweaks and private ledgers in the same git repository, making `git push` risky and upstream updates painful. `home-ledger-harness` separates the open-source engine (`core.py`, `build_site.py`, `export_csv.py`, `filter_flyer.py`, `app/web/src/`) from private data, which can live in any folder outside the checkout:
 
 ```bash
 python3 app/scripts/core.py --data-dir /path/to/private/data
@@ -138,10 +142,22 @@ python3 app/scripts/build_site.py --data-dir /path/to/private/data --out-html /p
 
 Personal tools tend to fail in two ways: dependency rot six months later, or silent arithmetic errors after an AI edit. The codebase keeps its stack thin on purpose.
 
-**Pure Python 3 standard library backend.** [`core.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/core.py) and [`build_site.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/build_site.py) have zero third-party `pip` dependencies and run directly on macOS and Linux. Line-item reconciliation `round(sum(items.line_total) + tax + tip, 2) == round(total, 2)` (allowing `$0.01` tolerance only for rare multi-rate tax rounding), durable-good tax proration, and `effective_from / effective_to` date slicing on fixed bills run in deterministic Python functions with invariant assertions rather than letting a language model do the arithmetic.
+**Pure Python 3 standard library backend.** [`core.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/core.py), [`build_site.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/build_site.py), and [`filter_flyer.py`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/scripts/filter_flyer.py) have zero third-party `pip` dependencies and run directly on macOS and Linux. Line-item reconciliation `round(sum(items.line_total) + tax + tip, 2) == round(total, 2)` (allowing `$0.01` tolerance only for rare multi-rate tax rounding), durable-good tax proration, and `effective_from / effective_to` date slicing on fixed bills run in deterministic Python functions with invariant assertions rather than letting a language model do the arithmetic.
 
 **Strict, framework-free TypeScript frontend.** [`package.json`](https://github.com/Liyuk/home-ledger-harness/blob/main/package.json) lists `typescript` as its sole `devDependency`, and [`tsconfig.json`](https://github.com/Liyuk/home-ledger-harness/blob/main/tsconfig.json) enables `strict: true`, `noImplicitAny: true`, and `noUnusedLocals: true`. [`types.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/types.ts) matches the five Draft 2020-12 JSON Schemas in [`schemas/`](https://github.com/Liyuk/home-ledger-harness/tree/main/schemas). Whenever an AI agent adds a new card, any typo in a field name or type mismatch fails `npm run typecheck` on the spot instead of breaking the dashboard. `build_site.py` inlines the compiled script into one `index.html` you can open straight from disk.
 
+**Twelve independent skins and three layouts.** Everyday checking opens with a plain Swiss Fintech Light theme (`classic` layout), while theme and layout pickers sit inside one top-bar `外观` (Appearance) popover with a one-click reset button and `?theme=<id>` URL deep links. [`themes.css`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/themes.css) and [`themes.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/themes.ts) decouple CSS `data-theme` variables from `data-layout` structural modes (`classic`, `bento`, and `editorial`), offering 12 skins across five usage scenarios, including Notion minimal document, Morandi clay, Hobonichi dot-grid paper, grayscale E-Ink, Classic Mac OS System 7 pinstripes, light and dark frosted glass, and Neo-Brutalism pop, redrawing Chart.js colors whenever you switch.
+
+**Browser-local Share Center.** Clicking `分享中心` (Share Center, `?share=1`) renders locally on native HTML5 Canvas with no external libraries and no server uploads. [`share.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/share.ts) produces five 2x Retina PNG cards (monthly overview, grocery summary, trip ledger, fixed cost breakdown, and dining tiers) in `3:4` or `16:9` aspect ratios with one-click download or clipboard copy. Privacy masking starts on by default to hide city, store, and payer names, and a percent-only toggle hides dollar figures completely.
+
+![Home Ledger Harness local Share Center modal showing five 2x Retina card templates, privacy toggles, and a monthly overview preview](/images/projects/home-ledger-harness/share-center.webp)
+*The Share Center renders five 2x Retina PNG cards directly on HTML5 Canvas, hiding city, store, and payer names by default with an option to show percentages only.*
+
+**Responsive mobile card tables and sticky first columns.** At screen widths of 720px or under, [`components.ts`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/src/components.ts) and [`styles.css`](https://github.com/Liyuk/home-ledger-harness/blob/main/app/web/styles.css) adapt wide ledger tables for phone reading. A `MutationObserver` turns detail and catalog tables with four or more columns into vertical key-value cards while dropping `#` and raw-receipt columns, keeps reconciliation and store-category matrices horizontally scrollable with a sticky first column, and compresses top KPI blocks into a 2x2 grid.
+
+![Home Ledger Harness mobile responsive layout showing stacked toolbar controls, wrapped year and month filters, and a 2x2 KPI grid](/images/projects/home-ledger-harness/mobile-view.webp)
+*At 720px or below, top toolbar controls stack cleanly, year and month filters wrap across rows, and summary KPIs tighten into a 2x2 grid.*
+
 **Automated CI gates.** [`.github/workflows/ci.yml`](https://github.com/Liyuk/home-ledger-harness/blob/main/.github/workflows/ci.yml) runs `npm run typecheck`, `npm run build:web`, `python3 app/scripts/core.py --demo` (`$0.00` reconciliation across all 164 synthetic receipts), and `python3 app/scripts/build_site.py --demo` followed by an inline JavaScript syntax check on every push.
 
-The repository is MIT-licensed. Clone [home-ledger-harness](https://github.com/Liyuk/home-ledger-harness) to run `--demo`, or ask your AI coding agent to read `AGENTS.md` and start with a few real receipts. If you hit a bug or want another category supported, open an issue or PR in the repository.
+The repository is MIT-licensed and now tagged at `v1.0.0`. Clone [home-ledger-harness](https://github.com/Liyuk/home-ledger-harness) to run `--demo` and `filter_flyer.py --demo`, or ask your AI coding agent to read `AGENTS.md` and start with a few real receipts. If you hit a bug or want another category supported, open an issue or PR in the repository.
