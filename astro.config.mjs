@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
-import { glob, readFile } from 'node:fs/promises';
+import { cp, glob, mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import rehypeMermaid from 'rehype-mermaid';
@@ -31,6 +33,36 @@ for await (const file of glob('src/content/**/*.{md,mdx}')) {
   routeDateIndex.set(localizedRoute, date.replace(/^['"]|['"]$/g, ''));
 }
 
+
+function katexOnDemand() {
+  return {
+    name: 'katex-on-demand',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        const distDir = fileURLToPath(dir);
+        let matched = 0;
+        const linkTag = '<link rel="stylesheet" href="/katex/katex.min.css">';
+        for await (const htmlFile of glob('**/*.html', { cwd: distDir })) {
+          const fullPath = path.join(distDir, htmlFile);
+          const html = await readFile(fullPath, 'utf8');
+          if (!html.includes('class="katex"') || html.includes('/katex/katex.min.css')) continue;
+          const updated = html.replace('</head>', `${linkTag}</head>`);
+          if (updated !== html) {
+            await writeFile(fullPath, updated, 'utf8');
+            matched++;
+          }
+        }
+        if (matched > 0) {
+          const katexSrc = path.join(process.cwd(), 'node_modules', 'katex', 'dist');
+          const katexDest = path.join(distDir, 'katex');
+          await mkdir(katexDest, { recursive: true });
+          await cp(path.join(katexSrc, 'katex.min.css'), path.join(katexDest, 'katex.min.css'));
+          await cp(path.join(katexSrc, 'fonts'), path.join(katexDest, 'fonts'), { recursive: true });
+        }
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: 'https://liyuk.com',
@@ -95,5 +127,6 @@ export default defineConfig({
         return item;
       },
     }),
+    katexOnDemand(),
   ],
 });

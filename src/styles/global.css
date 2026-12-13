@@ -774,7 +774,7 @@ a.cadence-year:hover { color: var(--accent); text-decoration: underline; }
 
 
 /* ---------- Footer ---------- */
-.site-footer { width: 100%; margin: clamp(2rem, 5vw, 4rem) 0 0; padding: 1.5rem max(1.5rem, calc((100% - var(--shell-w)) / 2)) 2.5rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
+.site-footer { width: 100%; margin: clamp(2rem, 5vw, 4rem) 0 0; padding: 1.5rem max(1.5rem, calc((100% - var(--shell-w)) / 2)) 5rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
 .site-footer p { margin: 0; }
 .footer-links { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
 .elsewhere { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .35rem 1.1rem; }
