@@ -17,6 +17,10 @@ draft: false
 tags: [open-source, python, data, time-series]
 translationKey: 2026/11/openbars
 highlight: "Open source · Local market data"
+hero:
+  src: /images/projects/openbars/dashboard-preview.webp
+  alt: "OpenBars Dashboard preview showing latest market sessions, data freshness, bar coverage, and quality flags using synthetic sample data."
+  caption: "OpenBars static demo interface populated with synthetic TEST* data from the repository."
 ---
 
 When I started building a quantitative backtesting and stock-screening system, I thought I would keep data collection, strategies, and factors in one project. Later, I realized I did not need as much data as I had expected. Daily bars from public sources were enough for many backtests. Most of the work came after downloading them: why two sources disagreed on the same session, whether a stock had changed tickers, how to align prices after a split, and which sessions were missing from each daily update.

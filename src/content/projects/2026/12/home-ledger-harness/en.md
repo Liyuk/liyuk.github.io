@@ -15,6 +15,10 @@ tags: [open-source, coding-agent, python, typescript, privacy, everyday-life]
 translationKey: 2026/12/home-ledger-harness
 websiteUrl: https://liyuk.github.io/home-ledger-harness/
 highlight: "Open source · Live synthetic demo"
+hero:
+  src: /images/projects/home-ledger-harness/tab1-overview-v1.webp
+  alt: "Home Ledger Harness overview dashboard showing the header controls, year and month filters, four cashflow summary cards, and monthly reconciliation table."
+  caption: "Synthetic demo screenshot from v1.0.0 (2026.07–2026.12, 164 receipts and 601 line items, Seed = 20261213)."
 ---
 
 [GitHub Repository](https://github.com/Liyuk/home-ledger-harness) · [Try the 6-Month Synthetic Demo](https://liyuk.github.io/home-ledger-harness/) · [v1.0.0 Release Notes](https://github.com/Liyuk/home-ledger-harness/releases/tag/v1.0.0)

@@ -17,6 +17,10 @@ draft: false
 tags: [open-source, python, data, time-series]
 translationKey: 2026/11/openbars
 highlight: "开源 · 本地量化行情层"
+hero:
+  src: /images/projects/openbars/dashboard-preview.webp
+  alt: "OpenBars Dashboard 预览：按市场展示最近 session、数据新鲜度、K 线覆盖和质量标记，使用仓库内的合成样例数据。"
+  caption: "OpenBars 静态演示界面，使用仓库内置的 TEST* 合成数据。"
 ---
 
 最开始做量化回测和选股系统时，我把数据采集、策略和因子放在同一个项目里。后来发现，公开渠道的日线已经够跑不少回测，真正费时间的是数据拿回来之后：来源之间价格对不上、股票代码换过主人、拆股后历史价格没对齐、每日更新漏了交易日。

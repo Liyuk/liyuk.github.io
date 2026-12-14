@@ -6,6 +6,10 @@ publishedAt: 2018-05-19
 updatedAt: 2026-08-15
 status: archived
 repositoryUrl: https://github.com/weNKers/OurBook
+hero:
+  src: /images/projects/ourbook/homepage.webp
+  alt: "OurBook（我们眼中的大学）站点首页截图，展示项目标题、阅读入口与关于南开校友公益留档的三栏说明。"
+  caption: "www.wenkers.cn 首页截图：收录 66 所高校、400 余篇学生亲历分享的公益静态留档站。"
 tags: [education, public-good, vuepress, static-site, community]
 primaryQuery: "OurBook 大学真实体验 高考填志愿"
 searchIntent: project

@@ -19,6 +19,10 @@ relatedQueries:
   - "idempotency in queue-based systems"
   - "cross-team requirements validation"
 highlight: "Open source · Engineering decision skills"
+hero:
+  src: /images/projects/engineering-decision-skills/editorial-concept.webp
+  alt: "A conceptual illustration of raw project inputs passing through five engineering decision modules into a structured judgment, representing review, planning, retrospectives, metrics, and reporting."
+  caption: "Conceptual illustration: five standalone skills turn engineering notes into concrete trade-offs and decisions; not a screenshot of a project interface."
 ---
 
 [View the project on GitHub ↗](https://github.com/Liyuk/engineering-decision-skills)
