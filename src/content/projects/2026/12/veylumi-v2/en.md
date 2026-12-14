@@ -1,7 +1,7 @@
 ---
-title: "Veylumi V2: Pulling a Beauty Dupe Workbench Back to Makeup Teaching"
-seoTitle: "Veylumi v2.5: Zone Makeup Tutorials & Shade Matching"
-description: "Why Veylumi drifted into a 477-SKU dupe workbench, and how v2.5.0 rebuilt it around zone tutorials, creator playlists, and Vanity reuse."
+title: "Veylumi V2: Feature-Matched Makeup Tutorials, Creator Playlists, and Shade Dupes"
+seoTitle: "Veylumi V2: Makeup Tutorials, Creator Playlists & Dupes"
+description: "Open-source bilingual makeup coach: 8 zone lessons, 12 creator playlists, local 5-zone color reading, makeup-bag tracking, and 477-SKU dupes."
 locale: en
 translationStatus: reviewed
 translationKey: 2026/12/veylumi-v2
@@ -13,93 +13,85 @@ repositoryUrl: https://github.com/Liyuk/veylumi
 paperUrl: https://liyuk.github.io/veylumi/
 hero:
   src: /images/projects/veylumi-v2/home-hero.webp
-  alt: "Screenshot of the Veylumi v2.5 homepage leading with zone makeup tutorials and aesthetic looks ahead of the product catalog and shade lab."
-  caption: "Veylumi v2.5 homepage: putting feature-matched technique lessons and creator playlists ahead of SKU shopping."
+  alt: "Screenshot of the Veylumi V2 homepage leading with makeup tutorials, look guides, quick start, and the shade and dupe catalog, with eye-shape lesson entry points."
+  caption: "Veylumi V2 homepage: start with lessons matched to your eye shape and proportions, with no login and no shopping pitch up front."
 draft: false
 tags: [product, beauty, ai, privacy, seo, static-site]
-primaryQuery: "Veylumi teaching-first makeup tutorials and shade matching"
+primaryQuery: "Veylumi makeup tutorials and feature matching"
 searchIntent: project
-relatedQueries: ["hooded eye makeup tutorial steps", "beauty creator tutorial video playlist", "CIELAB makeup dupe matcher", "browser canvas skin tone privacy"]
+relatedQueries: ["hooded eye makeup tutorial steps", "beauty creator tutorial video playlist", "CIELAB makeup dupe matcher", "browser local skin tone sampling privacy"]
 ---
 
-[GitHub Repository](https://github.com/Liyuk/veylumi) · [Live Demo](https://liyuk.github.io/veylumi/) · [V1 Prototype Notes](/en/projects/2026/08/veylumi/) · [v2.5.0 Alignment PR #3](https://github.com/Liyuk/veylumi/pull/3)
+[Live Site](https://liyuk.github.io/veylumi/) · [GitHub Repository](https://github.com/Liyuk/veylumi) · [Tutorials Hub](https://liyuk.github.io/veylumi/tutorials) · [V1 Notes](/en/projects/2026/08/veylumi/)
 
-The project started from a plain frustration while learning how to do makeup: sitting in front of a mirror rarely fails because you lack another palette. It fails because nobody explains where a brush should land on your specific eyes or midface. Follow a generic eye look with hooded lids or monolids and you end up smudging pigment into your crease. Watch videos instead and the knowledge sits scattered across creators: Cheng Shi'an on Bilibili for base texture, Mao Geping for bone structure contouring, Jung Saem Mool and PONY on YouTube for thin foundation layering and glossy lips. Even after buying the exact products, you forget the brush angle a creator demonstrated three minutes into a video by the next morning.
+Learning makeup usually stalls on two practical points. First, watching videos leaves everything scattered: you check Cheng Shi'an on Bilibili for base texture, Mao Geping for bone-structure contour, and Jung Saem Mool or PONY on YouTube for thin foundation layers and glossy lips. Your bookmark folder grows, yet once you sit in front of a mirror with a brush, it is hard to recall the exact angle or amount, and generic routines smudge or cake easily on monolids, narrow hooded lids, a longer midface, or cheeks prone to redness. Second, most beauty apps take a selfie, hand back a vague skin-tone label, and immediately push a wall of products to buy while ignoring what is already sitting in your makeup bag.
 
-Looking back, I managed to veer off that original goal twice.
+[Veylumi](https://liyuk.github.io/veylumi/) is an open-source, bilingual (`zh-CN` / `en-US`) makeup learning and shade-matching web app built around those two problems. It supports both `CN ¥` and `US $`, works on desktop and mobile browsers without creating an account, and orders the whole experience in four steps: learn techniques matched to your eye shape and facial proportions first, compare how different everyday looks feel, reuse what you already own in your makeup bag, and check the real shade catalog or dupe matrix only when you are actually missing something.
 
-[Veylumi V1](/en/projects/2026/08/veylumi/) back in August suffered from basic structural mistakes. Every visitor hit a mandatory sign-in screen, the repository lugged along half-built iOS and Android shells next to full-body outfit sizing forms, and inside sat a tiny hardcoded list of sample products. Once someone read a single template-looking skin report, there was nothing left to open again the next day.
+## Start with zone lessons and creator playlists
 
-Starting the rewrite in December (`v2.0.0` through `v2.4.0`), I tried fixing the missing foundation first by building a verified dual-market catalog. That snowballed fast: live Shopify storefront pulls and brand-counter checks grew to 68 brands, 213 product lines, and 477 individual SKUs, joined by CIELAB $\Delta E_{76}$ dupe rankings, open-jar hygiene alerts (PAO), a browser Canvas arm swatch picker, and 157 static dupe comparison pages plus `llms.txt`. The engineering felt solid, yet stepping back after `v2.4.0` exposed a real mismatch. The site had drifted into a polished catalog and dupe-ranking workbench, while thorough makeup tutorials, look-feel comparisons, and organized creator playlists stayed tucked away in small corners.
+The top bar puts [Tutorials](https://liyuk.github.io/veylumi/tutorials) right at the front. The curriculum follows the real order of putting on makeup across 8 structured zone lessons: base prep, concealer placement, brow structure, puffy-eye shaping, clean liner, cheek blush and contour, lip layering, and a 6-minute morning routine. Together they break down 25 concrete moves with explicit amounts, such as shearing half a pump of foundation thin on the back of your hand before tapping it on, or keeping blush placement above the nostril line so small details from videos become repeatable steps.
 
-So I opened [Issue #2](https://github.com/Liyuk/veylumi/issues/2) to pull `v2.5.0` back onto its intended path:
-
-**Makeup tutorials (local 5-zone diagnosis + creator playlists) -> feature matching & look feel -> Vanity-first shade reuse and catalog dupes.**
-
-```mermaid
-flowchart LR
-  T["8 Zone Lessons x 12 Creators (32 Clips)"] --> E["teaching-engine Feature Ranking"]
-  C["Browser Canvas 5-Zone Sampling (Zero Upload)"] --> E
-  E --> L["Look Feel Comparison & Zone Diagrams"]
-  L --> P["Vanity-First Shade Reuse"]
-  P --> S["68 Brands / 477 SKUs CIELAB Dupes"]
-```
-
-## Moving tutorials, creator playlists, and rescue tips to the front
-
-After trimming the clutter, the top bar in `SiteHeader` now places [Tutorials](https://liyuk.github.io/veylumi/tutorials) and Lookbooks directly to the right of Home, moving Catalog, Shade Lab, and Dupes behind them.
-
-Rather than scattering quick tips under product cards, `scripts/tutorials/` builds a dedicated curriculum into [`tutorials-curriculum.json`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/packages/catalog/tutorials-curriculum.json):
-
-- **Eight structured zone modules**: Base prep, concealer placement, brow architecture, puffy-eye shaping, clean liner, cheek contour/blush, lip layering, and a five-minute morning dash, totaling 25 step-by-step moves with explicit amounts (shearing half a pump of base on the back of your hand, stopping blush placement above the nostril line).
-- **Thirty-two curated clips from twelve core creators**: Spanning Bilibili, Xiaohongshu, and YouTube (Mao Geping, Cheng Shi'an, Tang Yi, Chun Nan, Shenye Xu, Jung Saem Mool, PONY, Risabae, Dear Peachie, Haley Kim, Lisa Eldridge, and Ali Andreea). Each card skips bare channel homepages and highlights the relevant minute mark, suited lid or facial balance, and concrete takeaway.
-- **Sixteen immediate rescue fixes**: Knowing what to do when makeup goes wrong beats repeating ideal steps. Across the eight modules, 16 common slip-ups include immediate recovery moves: if concealer flakes beside the nose an hour in, sweep the caked edge clean with a cotton swab dipped in light lotion, let it settle half-dry, and tap back in with sponge residue instead of packing on a second layer of foundation.
-
-One deliberate boundary sits in how the video index is built. I resisted writing a live high-concurrency HTML scraper against Xiaohongshu or Bilibili pages on every build, since anti-bot gates there would make static CI flaky. Creator rosters, minute marks, and feature tags live cleanly in versioned files ([`creators.mjs`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/scripts/tutorials/creators.mjs) and [`curriculum.mjs`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/scripts/tutorials/curriculum.mjs)), verified for link reachability via `tutorials:fetch -- --dry-run` across 44 creator and playlist endpoints while cross-checking SKU IDs against `catalog.json`.
+At the top of the page sits a local feature matcher for eye type (monolid, narrow hooded, puffy lid, double lid), face and midface proportion, brow density, lip profile, and overall contrast level. Picking your own features immediately reorders the 8 lessons and video clips so the areas where you usually get stuck move to the top.
 
 ![Veylumi tutorials hub showing local feature calibration pills above ranked makeup lessons and creator collections](/images/projects/veylumi-v2/tutorials-hub.webp)
-*`/tutorials`: selecting hooded eyes, an elongated midface, or low-contrast tones immediately re-ranks all eight lessons and 32 creator videos.*
+*Selecting your eye type, midface proportion, and contrast level on the tutorials hub immediately re-ranks all 8 zone lessons and 32 creator demos.*
 
-Opening an individual lesson page such as [Eye Shaping (`/tutorials/eye-shaping`)](https://liyuk.github.io/veylumi/tutorials/eye-shaping) puts minimal tools, measured hand motions, common mistakes, and an interactive eye/face SVG diagram up front. Optional product links stay at the bottom, sorted so items you can already cover in your Vanity appear first; even at zero budget, a beginner can practice the full lesson cleanly.
+To save jumping across platforms mid-routine, the hub also gathers a curated playlist of 32 clips from 12 beauty creators across Bilibili, Xiaohongshu, and YouTube: Mao Geping, Cheng Shi'an, Tang Yi, Chun Nan, Shenye Xu, Jung Saem Mool, PONY, Risabae, Dear Peachie, Haley Kim, Lisa Eldridge, and Hung Vanngo. You can filter by platform or creator, and each card shows the exact timestamp, suited eye or face features, and a short takeaway so you jump straight to the move you need instead of scrubbing through a long upload.
+
+Opening any individual lesson, such as [Eye Shaping](https://liyuk.github.io/veylumi/tutorials/eye-shaping), starts with a minimal tool list, measured step-by-step instructions, interactive feature-adaptation diagrams (24 eye and face adjustments across the 8 lessons), and creator clips for that step. Each lesson also includes immediate recovery tips when something goes wrong, totaling 16 beginner rescue moves across the curriculum. For instance, if foundation flakes around the nose, sweep the caked edge clean with a cotton swab dipped in a drop of light lotion, let it settle half-dry, and press back in with residual product on a clean puff instead of packing on another layer. Similar product references stay at the very bottom, with shades already in your makeup bag ranked first, so you can practice every lesson cleanly at zero extra budget.
 
 ![Veylumi individual eye shaping lesson detail showing numbered steps, product amounts, and interactive SVG diagrams](/images/projects/veylumi-v2/tutorial-lesson.webp)
-*Each individual lesson page lays out amounts and error-prone margins first, keeping similar tools and SKU links strictly at the end.*
+*Each lesson puts tools, amounts, eye-and-face placement diagrams, and slip-up fixes first, leaving product references at the bottom.*
 
-## Five-zone Canvas analysis and honest local feature matching
+## Compare look feel, then match with local five-zone sampling
 
-Most photo-based beauty demos take one selfie and immediately serve five foundation links behind a vague "warm undertone" banner.
+It is easy to save a makeup photo you like and still feel it looks off on your own face. Veylumi includes 5 everyday look guides (such as [Korean Soft Matte](https://liyuk.github.io/veylumi/looks/korean-soft)) that start by explaining the glow-to-matte contrast, where the visual focus sits, which features suit it best, and matching creator demos before showing an 8-step product list. You can switch between 7 common neckline colors and pair earrings, necklaces, hair accessories, eyewear, and bags across five face-framing zones to judge overall warm-or-cool balance before picking up a brush.
 
-For `v2.5.0`, [`canvas-color.ts`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/apps/web/app/lib/canvas-color.ts) replaces single-patch cheek averaging. In static browser mode, `estimateSkinToneFromImage` reads `<canvas>` pixels across five separate regions: forehead T-zone, inner cheeks, under-eye triangle, jawline perimeter, and perioral lip area. Comparing cheek lightness against under-eye depth (`underEyeDeltaL`) and cheek redness (`cheekRednessDeltaA`) translates directly into placement adjustments: when `underEyeDeltaL` drops just 3.7 L* below the cheeks, it suggests narrowing brightener strictly along the tear-trough line while leaving the lower lash line bare, alongside reading overall feature contrast. `URL.revokeObjectURL` clears the temporary object URL right after sampling without saving originals to disk or servers.
+If you want to pair lessons with your own skin tone and redness readings, start at [How It Works](https://liyuk.github.io/veylumi/how-it-works) for natural-light photo tips and 3 built-in sample models with different undertones that let you preview results without uploading your own photo. When you are ready, open [Look Studio](https://liyuk.github.io/veylumi/studio) with a front-facing natural-light photo. The browser samples **five regions locally**: forehead T-zone, cheeks, under-eye triangle, jawline, and lip area. Comparing brightness and redness across those five zones produces specific placement notes, such as keeping under-eye brightener narrow along the tear trough while leaving the lower lash line bare when the under-eye shadow is only slightly darker than the cheek.
 
-Color metrics alone still leave open how lid folds and proportions govern brush geometry. Because a pure client-side rule engine cannot reliably invent skeletal landmarks, both `/tutorials` and Look Studio provide direct feature toggles (eye type, facial proportion, brow density, lip profile, and contrast level) rather than guessing eyelid folds off pixel averages. Passing that profile alongside past lookbook aesthetic choices and check-in history into `matchLocalTechniques` inside [`packages/domain/teaching-engine.ts`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/packages/domain/teaching-engine.ts) dynamically reorders the top three lessons and creator clips.
+Studio results appear in three clear stages:
 
-Look Studio splits generated results into three explicit stages:
-
-1. **Stage 01: 5-zone local readings & aesthetic feel**, linked to `/looks/[styleId]` contrast guides (soft low-contrast no-makeup glow versus crisp berry-lip focus) so you settle on the vibe before choosing shades;
-2. **Stage 02: top three feature-matched lessons and creator demos** aligned with your eye and face settings;
-3. **Stage 03: Vanity-first product checklist**, highlighting owned shades ready for reuse, toggling between a quick three-step dash and full eight-step plan, and tallying only remaining spend.
+1. **Five-zone readings and look feel**: see brightness and redness across all five zones, overall contrast tendency, and the visual focus of your chosen style.
+2. **Feature-matched lessons and creator videos**: get the top 3 zone lessons and creator demos ranked for your selected eye type, midface proportion, brow and lip profile, and chosen look.
+3. **Makeup-bag-first checklist**: see step-by-step items last, with owned shades marked ready to reuse, a toggle between a quick 3-step routine and a full 8-step plan, and an estimate of only the remaining budget if gaps exist.
 
 ![Veylumi Look Studio showing local feature buttons and the five-zone CIELAB skin sampling card](/images/projects/veylumi-v2/studio.webp)
-*In Look Studio, uploading a sample portrait outputs hex and L* readings across all five facial zones locally before ranking lessons and Vanity shades.*
+*Uploading a portrait in Look Studio computes five-zone hex and lightness readings locally inside the browser before displaying matched lessons and your bag checklist.*
 
-Post-practice check-ins were upgraded in the same pass. Previously, flagging a tricky step only tweaked numeric weights for future generations; now tapping `eye-tricky`, `base-cakey`, or `shade-off` opens a troubleshooting card right underneath via `getPracticeTroubleshooting` with root cause, three corrective hand moves, a timestamped creator rescue clip, and a link into the corresponding lesson page.
+If a step still goes sideways during practice, the quick check-in at the bottom of Look Studio lets you tap what went wrong ("Tricky Eyes", "Base Felt Cakey", or "Ran Too Yellow") and opens a troubleshooting card tailored to your selected features, listing common causes, three corrective hand moves, a timestamped creator rescue clip, and a direct link back to the lesson.
 
-## Keeping the 477-SKU catalog and CIELAB dupe base in its proper seat
+## Makeup bag, expiry tracking, and the CN/US shade catalog
 
-Putting teaching ahead of shopping did not require throwing out `v2.0` to `v2.4`'s data engineering. Instead, the 68-brand, 213-line, 477-SKU catalog (410 beauty shades across nine categories plus 67 face-framing accents across five spatial zones: earrings, necklaces, hairwear, eyewear, and bags) steps back into its proper place as a verified reference shelf.
+When learning makeup, it is easy to buy near-duplicate shades by accident or keep using an opened product past its shelf life. Inside [Workspace](https://liyuk.github.io/veylumi/workspace), you can log what you already own from all 477 catalog items. For lipsticks or blushes outside the catalog, upload an arm-swatch photo in the browser to sample the color directly and save it as a custom item. Your makeup bag also tracks Period After Opening (PAO) expiry windows by category: 6 months for liquid eye products, 12 months for bases and lip tints, 18 months for solid lipsticks, and 24 months for dry powders, flagging items nearing or past expiration. Both the lesson pages and Look Studio check your bag first.
 
-The CIELAB $\Delta E_{76}$ dupe lab keeps its reference swatch cards and comparison tables on `#ffffff` neutral white surfaces so the soft-pink site palette never skews color comparison, while strictly separating comparable items by subcategory (setting sprays match setting sprays; eyeliners match eyeliners). Once someone learns how to blend a cream blush or sheer lip tint, checking owned Vanity matches or regional CN/US official dupes becomes a practical follow-up rather than an opening pitch.
+Once you have practiced the technique and checked your bag, three reference sections cover genuine gaps or local alternatives to shades used by overseas creators:
+
+- **[Verified Shade Catalog](https://liyuk.github.io/veylumi/catalog)**: covers 68 Western, Japanese, Korean, and Chinese brands across 213 product lines and 477 individual SKUs (410 beauty shades across 9 categories plus 67 face-framing accessories across earrings, necklaces, hair accessories, eyewear, and bags). Filter by category, origin, skin type, budget, and CN/US official channels, preview shades right on each card, and open individual product pages with CN and US official pricing (US direct coverage 477/477, CN official flagship coverage 224/477).
+- **[CIELAB Shade Lab](https://liyuk.github.io/veylumi/shade-lab)**: finds close matches using CIELAB $\Delta E_{76}$ strictly within the same subcategory (setting sprays compare only against setting sprays, eyeliners only against eyeliners). Side-by-side color panels sit on `#ffffff` neutral white surfaces so the site's light-pink palette never skews color judgment. The browser arm-swatch picker also lives here so you can match your own swatch photo against the catalog.
+- **[157 Dupe Comparison Pages](https://liyuk.github.io/veylumi/dupes)**: every one of the 157 beauty lines has a dedicated dupe comparison table (such as [fwee Lip & Cheek Blurry Pudding Pot dupes](https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot)) lining up the original shade, close alternatives, $\Delta E_{76}$ color distance, and CN/US official price differences.
 
 ![Programmatic dupe comparison matrix for fwee Pudding Pot showing neutral white cards for reference swatches and CIELAB ΔE76 comparison tables](/images/projects/veylumi-v2/dupes-matrix.webp)
-*Reference swatch cards and comparison tables stay on `#ffffff` neutral white backgrounds so the soft-pink top banner never biases color reading.*
+*Reference swatch cards and comparison tables stay on `#ffffff` neutral white backgrounds so the soft-pink site palette does not bias color reading.*
 
-Earlier quality-of-life fixes also hold steady: synchronized `StyleDNA` persistence keeps `zh-CN` / `en-US` and `CN ¥` / `US $` switches stable across reloads, all 477 SKUs are searchable in Vanity tracking with category PAO lifetimes (`6M` liquid eye items, `12M` bases/tints, `24M` powders), and users can capture custom off-catalog swatches via 7x7 Canvas sampling (`SwatchEyedropper`).
+## Privacy and key product choices
 
-## Scope boundaries and open V3 work
+**Organize creator videos by zone instead of replacing video platforms.** Watching creators on Bilibili, Xiaohongshu, and YouTube shows brush pressure, speed, and blending better than text ever will. Veylumi indexes their timestamps beside written steps and rescue tips so you can find the right clip mid-routine instead of digging through bookmarks across apps.
 
-Two boundaries remain deliberate across the codebase:
+**Zero login, zero photo uploads.** Many beauty apps require an account, send face photos to cloud servers, or paste a filter over your face that looks polished on screen without teaching your hands what to do. The online Veylumi site needs no sign-in, and both five-zone skin sampling and arm-swatch color picking run strictly in browser memory. Original photos are never uploaded or written to disk. Only if you explicitly opt into keeping a comparison thumbnail does the browser store a compressed `360px` thumbnail locally, automatically cleared after 72 hours, and the [Privacy page](https://liyuk.github.io/veylumi/privacy) includes one-click wiping for all local records.
 
-- **Web-only static delivery**: Retiring V1's stale native iOS and Android skeletons keeps one Next.js 16 + Vinext codebase exporting all 394 static routes (`390` public URLs in `sitemap.xml`, keeping `/workspace`, `/studio`, and `/admin` `noindex`). Desktop (`1440x900`) and mobile (`390x844`) Playwright end-to-end checks verify the homepage, tutorial matcher, individual lesson pages, Studio 5-zone diagnosis, and `eye-tricky` troubleshooting with zero horizontal overflow or console errors, backed by 78 passing `node --test` unit, SSR, and SEO tests.
-- **No fake landmark AI**: Opening [Issue #1](https://github.com/Liyuk/veylumi/issues/1) during the rewrite forced an honest accounting of what remains unfinished for V3. Even after updating [BYOK Vision prompts](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/services/api/server/openai-vision-provider.mjs) for custom endpoints, the zero-upload GitHub Pages site cannot reliably extract skeletal bone landmarks or photorealistic step-by-step try-on previews from a flat browser photo. Until a real vision landmark pipeline can be verified cleanly, explicit user feature toggles beat pretending an algorithm read eyelid folds from pixel averages.
+**Explicit feature selectors instead of guessing bone structure from one photo.** From a single flat photo in a static web page, software cannot reliably measure eyelid fold depth or midface proportions. Making eye type, facial proportion, brow density, and lip profile direct user controls gives steadier guidance than pretending an algorithm read your bone structure off pixel averages.
 
-Looking at the arc across releases: V1 felt like a black-box demo rushing to show off everything at once; the first half of V2 read like a product spec written for a product manager and a scraper; only in `v2.5.0` did it start looking like a makeup notebook I would actually open while practicing in front of a mirror.
+## How to use it and current boundaries
+
+The fastest way to try Veylumi is directly at [liyuk.github.io/veylumi](https://liyuk.github.io/veylumi/) on desktop or mobile:
+
+- Start in [Tutorials](https://liyuk.github.io/veylumi/tutorials), set your eye type and proportions, and pick one lesson where you usually get stuck.
+- Open [How It Works](https://liyuk.github.io/veylumi/how-it-works) to test the 3 built-in sample models, then try [Look Studio](https://liyuk.github.io/veylumi/studio) with a natural-light photo of your own.
+- Log the makeup you already own in [Workspace](https://liyuk.github.io/veylumi/workspace), then use the [Catalog](https://liyuk.github.io/veylumi/catalog) and [Dupes](https://liyuk.github.io/veylumi/dupes) pages only for shades you still need.
+
+If you prefer running the full version locally (requires Node.js 22.13 or newer), clone the [GitHub repository](https://github.com/Liyuk/veylumi) and follow the commands in the [README](https://github.com/Liyuk/veylumi/blob/main/README.md). Local mode also lets you supply your own OpenAI-compatible vision API key to assist with facial-feature observation; the key stays only in the current browser tab and clears when closed, while all recommended shades and video links still resolve strictly from the verified local catalog and curriculum so the model never invents products.
+
+A few boundaries apply before you rely on the readings: browser color sampling is sensitive to lighting, so daytime window light works far better than warm indoor bulbs or strong backlighting; everything on the site is for makeup practice and shade comparison rather than dermatological advice; and official CN/US prices and stock shift over time. True facial landmark detection and realistic step-by-step try-on previews are not part of V2 yet and remain open for discussion in [Issue #1](https://github.com/Liyuk/veylumi/issues/1).
+
+The project is open source at [Liyuk/veylumi](https://github.com/Liyuk/veylumi). If you are learning makeup, open the site and try a lesson; if you spot outdated shade info, want a product added, or have a great creator tutorial to suggest, issues and pull requests on GitHub are welcome.
