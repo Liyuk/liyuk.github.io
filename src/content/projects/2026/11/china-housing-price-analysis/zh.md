@@ -18,6 +18,10 @@ relatedQueries:
 websiteUrl: https://liyuk.github.io/cn-housing-price-training/
 highlight: "开源 · 70 城互动预测看板"
 relatedResearch: [2026/08/china-housing-price-data-methods, 2026/08/housing-price-five-year-forecast, 2026/11/china-housing-price-probabilistic-forecast]
+hero:
+  src: /images/projects/china-housing-price-analysis/overview.webp
+  alt: "中国 70 城二手住宅价格指数看板总览，展示全国历史走势曲线与未来预测区间。"
+  caption: "线上 70 城趋势看板截图（构建于 2026 年 11 月 6 日，数据截至 2026 年 9 月）。"
 ---
 
 [查看项目仓库 ↗](https://github.com/Liyuk/cn-housing-price-training) · [打开 70 城趋势看板 ↗](https://liyuk.github.io/cn-housing-price-training/)

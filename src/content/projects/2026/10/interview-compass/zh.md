@@ -17,6 +17,10 @@ relatedQueries:
   - "岗位责任与面试考核怎样对齐"
 websiteUrl: https://liyuk.github.io/interview-compass/
 highlight: "开源 · 双语在线指南"
+hero:
+  src: /images/projects/interview-compass/home.jpg
+  alt: "Interview Compass 中文首页，展示按岗位与角色浏览入口及“先看清岗位，再讲清证据”核心口号。"
+  caption: "Interview Compass 在线站点中文首页。"
 ---
 
 **先看清岗位，再讲清证据。**

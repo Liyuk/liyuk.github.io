@@ -15,6 +15,10 @@ tags: [open-source, coding-agent, python, typescript, privacy, everyday-life]
 translationKey: 2026/12/home-ledger-harness
 websiteUrl: https://liyuk.github.io/home-ledger-harness/
 highlight: "开源 · 在线合成数据 Demo"
+hero:
+  src: /images/projects/home-ledger-harness/tab1-overview-v1.webp
+  alt: "Home Ledger Harness 总账与大头看板，展示顶栏外观与分享按钮、年份与月份筛选条、四项现金流卡片及月度总账对账表。"
+  caption: "v1.0.0 合成演示截图（2026.07–2026.12，164 张小票与 601 条商品明细，Seed = 20261213）。"
 ---
 
 [GitHub 仓库](https://github.com/Liyuk/home-ledger-harness) · [在线体验 6 个月合成数据 Demo](https://liyuk.github.io/home-ledger-harness/) · [v1.0.0 发布说明](https://github.com/Liyuk/home-ledger-harness/releases/tag/v1.0.0)

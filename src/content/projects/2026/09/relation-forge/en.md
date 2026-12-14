@@ -20,6 +20,10 @@ relatedQueries:
   - "how to say no without damaging a relationship"
 highlight: "Open source · Interaction analysis"
 relatedResearch: [2026/08/relationship-material-analysis-m1-m5, 2026/08/workplace-relationship-analysis-protocol]
+hero:
+  src: /images/projects/relation-forge/editorial-concept.webp
+  alt: "A conceptual illustration of two overlapping interaction threads passing through a central lens that separates observable fact nodes from risk-boundary signals."
+  caption: "Conceptual illustration: separating an interaction into verifiable signals, perspectives, and risk boundaries; not a screenshot of a project interface."
 ---
 
 Some relationships leave you uneasy, but it can be hard to say exactly why. Maybe someone has asked you to do something you do not want to do. Maybe, after an argument, you keep wondering whether you were too harsh. Things are still unfolding, and you are not sure what to say next or whether to keep talking.

@@ -19,6 +19,10 @@ relatedQueries:
   - "异步队列 幂等性设计"
   - "跨团队协作 需求确认"
 highlight: "开源 · 工程决策技能集"
+hero:
+  src: /images/projects/engineering-decision-skills/editorial-concept.webp
+  alt: "散乱的输入线索依次经过五枚工程决策模块并收敛为结构化结论的概念示意，对应评审、排期、复盘、指标判断与工程汇报。"
+  caption: "概念示意：五个独立技能将工程材料整理为可讨论的取舍与结论；并非项目界面截图。"
 ---
 
 [在 GitHub 查看项目 ↗](https://github.com/Liyuk/engineering-decision-skills)

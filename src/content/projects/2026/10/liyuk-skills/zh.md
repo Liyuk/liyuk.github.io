@@ -16,6 +16,10 @@ relatedQueries:
   - "项目复盘 管理决策框架"
   - "开源 engineering management 技能库"
 highlight: "开源 · AI 技能集合"
+hero:
+  src: /images/projects/liyuk-skills/editorial-concept.webp
+  alt: "一枚入口路由节点将问题分发到四组模块化技能卡片的概念示意，象征 Ask Liyuk 导航与 20 项独立专项技能。"
+  caption: "概念示意：先由入口判断问题，再调用对应专项技能；并非项目界面截图。"
 ---
 
 这个项目最初是瑶子提到，他做了一个内部用的 Ask Liyuk skill。我听完想到，自己这些年也积累了一些文章、工程方法和管理沟通里的判断，或许可以蒸馏成能单独调用的技能；再补进一部分口述里的内容。做出来的东西要能解决什么问题，也慢慢清楚了：当你手上有一个方案、一次指标变化或一段工作经历，可以把材料交给 AI，让它按一套明确的方法检查。还没想清该用什么方法时，再让 Ask Liyuk 帮忙选入口。

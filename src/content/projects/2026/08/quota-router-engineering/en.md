@@ -22,6 +22,10 @@ relatedQueries:
   - "route decision and cost accounting"
 parentProject: 2026/08/quota-router
 relatedResearch: [2026/08/model-harness-task-scheduling-context-routing]
+hero:
+  src: /images/projects/quota-router/architecture.en.svg
+  alt: "Quota Router's policy-only architecture inside DSH, showing source priority, task-model mapping, guardrails, and the boundary with the native DSH layer."
+  caption: "Policy boundary of DSH Quota Router, providing the architectural context for the routing and recovery algorithms below."
 ---
 
 The hard part of multi-model, multi-provider routing is not merely switching models. It is preserving the answers to a set of operational questions:

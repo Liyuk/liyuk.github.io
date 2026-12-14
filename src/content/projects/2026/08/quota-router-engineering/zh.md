@@ -21,6 +21,10 @@ relatedQueries:
   - "路由决策和成本计算"
 parentProject: 2026/08/quota-router
 relatedResearch: [2026/08/model-harness-task-scheduling-context-routing]
+hero:
+  src: /images/projects/quota-router/architecture.svg
+  alt: "Quota Router 在 DSH 中的纯策略架构：展示来源优先级、任务模型映射、保障机制与 DSH 原生层之间的边界。"
+  caption: "DSH Quota Router 的策略层与执行边界，也是本文路由算法与恢复机制的上下文。"
 ---
 
 多模型、多 provider 的真正难点，通常不是“能不能切换模型”，而是切换之后是否仍然知道：
