@@ -384,8 +384,44 @@ try {
   check('singleton gallery has no empty related section', await page.locator('.related-entries').count() === 0);
 
   await page.goto(`${BASE}/projects/`, { waitUntil: 'networkidle' });
+  const initialProjectCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  const projectsSummaryText = (await page.locator('.projects-summary').textContent()) ?? '';
+  check('projects index defaults to grid view', (await page.locator('#projects-collection').getAttribute('data-view')) === 'grid');
+  check('projects summary renders without revenue wording', projectsSummaryText.trim().length > 0 && !/(?:MRR|收益|收入|revenue)/i.test(projectsSummaryText), projectsSummaryText);
+  check('projects showcase exposes direct GitHub and website links',
+    (await page.locator('.project-card-actions a[href*="github.com"]').count()) > 0 &&
+    (await page.locator('.project-card-actions a.is-website').count()) > 0);
+  await page.locator('[data-projects-view="list"]').click();
+  check('projects view switches to list', (await page.locator('#projects-collection').getAttribute('data-view')) === 'list');
+  await page.reload({ waitUntil: 'networkidle' });
+  check('projects list view persists across reload', (await page.locator('#projects-collection').getAttribute('data-view')) === 'list');
+  await page.locator('[data-projects-view="grid"]').click();
+  await page.locator('[data-project-filter="archived"]').click();
+  const archivedCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  check('projects status filter narrows visible cards', archivedCards > 0 && archivedCards < initialProjectCards, `archived=${archivedCards} all=${initialProjectCards}`);
+  await page.locator('[data-project-filter="all"]').click();
   const workCards = await page.locator('.work-card').count();
   check('work (novel) cards render', workCards >= 2, `count=${workCards}`);
+
+  await page.goto(`${BASE}/research/`, { waitUntil: 'networkidle' });
+  const totalResearchEntries = await page.locator('#research-list > .research-entry:not([hidden])').count();
+  check('research directory renders version-thread metadata', (await page.locator('.research-entry .version-thread').count()) > 0);
+  check('research directory filters out placeholder blog repo URLs',
+    (await page.locator('.research-meta-strip a[href="https://github.com/Liyuk/liyuk.github.io"]').count()) === 0);
+  await page.locator('[data-research-filter="housing-forecast"]').click();
+  const housingEntries = await page.locator('#research-list > .research-entry:not([hidden])').count();
+  check('research track filter narrows visible papers', housingEntries === 3 && housingEntries < totalResearchEntries, `housing=${housingEntries} all=${totalResearchEntries}`);
+  await page.locator('[data-research-filter="all"]').click();
+
+  await page.goto(`${BASE}/research/2026/08/canonloom-auditable-narrative-production/`, { waitUntil: 'networkidle' });
+  check('research detail renders abstract box', await page.locator('.paper-abstract').isVisible());
+  await page.locator('.paper-cite summary').click();
+  check('research detail expands citation block', (await page.locator('.paper-cite').getAttribute('open')) !== null && await page.locator('.paper-cite-pre').isVisible());
+  check('research detail links to paired project', (await page.locator('.article-links a[href="/projects/2026/08/canonloom/"]').count()) === 1);
+  check('research detail adds diagram expand controls', (await page.locator('.diagram-expand-btn').count()) > 0);
+  await page.locator('.diagram-expand-btn').first().click();
+  check('diagram expand button opens lightbox dialog', (await page.locator('[data-diagram-viewer][open]').count()) === 1);
+  await page.locator('[data-diagram-viewer-close]').click();
 
   // 7. en parity — same content, English UI shell
   await page.goto(`${BASE}/en/writing/`, { waitUntil: 'networkidle' });

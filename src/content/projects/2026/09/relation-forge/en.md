@@ -18,6 +18,8 @@ relatedQueries:
   - "difference between constructive workplace feedback and bullying"
   - "online dating verification when you cannot confirm identity"
   - "how to say no without damaging a relationship"
+highlight: "Open source · Interaction analysis"
+relatedResearch: [2026/08/relationship-material-analysis-m1-m5, 2026/08/workplace-relationship-analysis-protocol]
 ---
 
 Some relationships leave you uneasy, but it can be hard to say exactly why. Maybe someone has asked you to do something you do not want to do. Maybe, after an argument, you keep wondering whether you were too harsh. Things are still unfolding, and you are not sure what to say next or whether to keep talking.

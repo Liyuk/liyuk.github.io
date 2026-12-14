@@ -17,6 +17,8 @@ relatedQueries:
   - "工作纠正和职场霸凌 区别在哪"
   - "交友软件对象身份无法核实 该不该继续往来"
   - "拒绝别人的要求 怎样既坚定又不伤关系"
+highlight: "开源 · 互动关系分析"
+relatedResearch: [2026/08/relationship-material-analysis-m1-m5, 2026/08/workplace-relationship-analysis-protocol]
 ---
 
 有些关系让人不舒服，却又很难说清楚哪里不对。可能是对方提了一个你不愿意答应的要求，可能是一次争执之后，你一直在想自己是不是说重了。事情还在发生，要怎么回、要不要继续谈，心里都没个准数。

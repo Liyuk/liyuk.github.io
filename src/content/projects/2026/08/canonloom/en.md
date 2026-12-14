@@ -20,6 +20,8 @@ relatedQueries:
   - "AI collaboration for long-form writing"
   - "tracking story state and consistency"
   - "agent-assisted creative writing tool"
+highlight: "Open source · With design paper"
+relatedResearch: [2026/08/canonloom-auditable-narrative-production]
 ---
 
 [View CanonLoom on GitHub ↗](https://github.com/Liyuk/canonloom)

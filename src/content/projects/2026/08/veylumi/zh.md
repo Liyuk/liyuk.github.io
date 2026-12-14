@@ -6,7 +6,7 @@ publishedAt: 2026-08-13
 updatedAt: 2026-08-15
 status: active
 repositoryUrl: https://github.com/Liyuk/veylumi
-paperUrl: https://liyuk.github.io/veylumi/
+websiteUrl: https://liyuk.github.io/veylumi/
 hero:
   src: /images/projects/veylumi/editorial-concept.webp
   alt: 面部观察图卡、配色卡、彩妆盒与抽象手机界面共同组成的美妆决策概念静物。
@@ -15,6 +15,7 @@ tags: [product, ai, computer-vision, privacy, beauty]
 primaryQuery: Veylumi
 searchIntent: project
 relatedQueries: [AI 美妆决策产品]
+highlight: "开源 · 纯静态在线演示"
 ---
 
 [在 GitHub 查看项目 ↗](https://github.com/Liyuk/veylumi)　·　[在线体验纯静态演示 ↗](https://liyuk.github.io/veylumi/)

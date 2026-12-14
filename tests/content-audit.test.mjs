@@ -151,3 +151,33 @@ test('content audit measures double-quoted titles after unescaping', async () =>
   const { errors } = await auditContent({ contentRoot: root });
   assert.ok(!errors.some((error) => error.includes('宽度')), errors.join('\n'));
 });
+
+test('content audit rejects non-https websiteUrl values', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'liyuk-content-audit-'));
+  await fixture(
+    root,
+    `projects/2026/08/insecure-site/zh.md`,
+    `${shared}\nwebsiteUrl: http://example.com`,
+  );
+  await fixture(
+    root,
+    `projects/2026/08/insecure-site/en.md`,
+    `title: Example\ndescription: Example\nlocale: en\ntranslationStatus: reviewed\ntranslationKey: 2026/08/insecure-site\ncreatedAt: 2026-08-19\npublishedAt: 2026-08-19\ndraft: false\ntags: [technology]\nwebsiteUrl: https://example.com`,
+  );
+
+  const { errors } = await auditContent({ contentRoot: root });
+  assert.ok(errors.some((error) => error.includes('websiteUrl 必须使用 https URL')));
+});
+
+test('content audit requires parentProject to match between zh and en variants', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'liyuk-content-audit-'));
+  await fixture(root, `projects/2026/08/child/zh.md`, `${shared}\nparentProject: 2026/08/parent`);
+  await fixture(
+    root,
+    `projects/2026/08/child/en.md`,
+    `title: Child\ndescription: Child\nlocale: en\ntranslationStatus: reviewed\ntranslationKey: 2026/08/child\ncreatedAt: 2026-08-19\npublishedAt: 2026-08-19\ndraft: false\ntags: [technology]\nparentProject: 2026/08/other-parent`,
+  );
+
+  const { errors } = await auditContent({ contentRoot: root });
+  assert.ok(errors.some((error) => error.includes('parentProject 必须与中文源文件')));
+});

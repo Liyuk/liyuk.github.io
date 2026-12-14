@@ -17,6 +17,8 @@ relatedQueries:
   - "小说创作 跨章节一致性"
   - "命令行 小说写作工具"
   - "Agent 辅助创作 管理"
+highlight: "开源 · 附系统设计论文"
+relatedResearch: [2026/08/canonloom-auditable-narrative-production]
 ---
 
 [在 GitHub 查看 CanonLoom ↗](https://github.com/Liyuk/canonloom)

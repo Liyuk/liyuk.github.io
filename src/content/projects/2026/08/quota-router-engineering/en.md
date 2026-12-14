@@ -20,6 +20,8 @@ relatedQueries:
   - "task profile and model mapping configuration"
   - "candidate chain expansion and filtering algorithm"
   - "route decision and cost accounting"
+parentProject: 2026/08/quota-router
+relatedResearch: [2026/08/model-harness-task-scheduling-context-routing]
 ---
 
 The hard part of multi-model, multi-provider routing is not merely switching models. It is preserving the answers to a set of operational questions:

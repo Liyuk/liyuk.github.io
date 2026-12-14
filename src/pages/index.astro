@@ -6,10 +6,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeEntry from '../components/HomeEntry.astro';
 import { getColumn, getColumnEntries, getIndexableTags, startGroups } from '../lib/taxonomy.ts';
 import { getColumnCollections } from '../lib/content-query.ts';
-import { columnUrl, entryUrl } from '../lib/content-paths.ts';
+import { contentUrl, columnUrl, entryUrl } from '../lib/content-paths.ts';
 import RssSubscribe from '../components/RssSubscribe.astro';
 import { i18n } from '../i18n/index.mjs';
-import { sortByCreatedAt, sortByLastUpdatedAt } from '../lib/timeline.ts';
+import { lastUpdatedDate, sortByCreatedAt, sortByLastUpdatedAt } from '../lib/timeline.ts';
+import { formatFullDate, isoDate } from '../lib/format-dates.ts';
+import { getProjectPreview, getProjectWebsiteLabel, groupProjects } from '../lib/project-meta.ts';
 import { site } from '../data/site.mjs';
 
 const HOME_POSTS = 5;
@@ -24,7 +26,11 @@ const published = publishedIn(locale);
 const writing = sortByCreatedAt(await getCollection('writing', published));
 const latest = writing.slice(0, HOME_POSTS);
 const allProjects = sortByLastUpdatedAt(await getCollection('project', published));
-const projects = allProjects.slice(0, HOME_PROJECTS);
+const groupedProjects = groupProjects(allProjects);
+const projects = groupedProjects.primaryProjects
+  .slice()
+  .sort((a, b) => lastUpdatedDate(b.entry).valueOf() - lastUpdatedDate(a.entry).valueOf())
+  .slice(0, HOME_PROJECTS);
 const allResearch = sortByCreatedAt(await getCollection('research', published));
 const research = allResearch.slice(0, HOME_RESEARCH);
 const galleries = await getCollection('gallery', published);
@@ -205,10 +211,45 @@ const heroGeometries = (['wide', 'narrow'] as const).map((key) => ({ key, layout
   </section>
 
   <section class="section shell home-project-section home-list-section" aria-labelledby="projects-heading" data-home-section="projects">
-    <div class="section-label"><h2 id="projects-heading">{ux.homeSections.projects}</h2><span class="mono">{allProjects.length}</span><a href={path('/projects/')}>{copy.projects.link} <span aria-hidden="true">→</span></a></div>
-    <div class="entry-list">
-      {projects.length ? projects.map((entry) => <HomeEntry entry={entry} locale={locale} indexableTags={indexableTags} />) : <p>{copy.projects.empty}</p>}
-    </div>
+    <div class="section-label"><h2 id="projects-heading">{ux.homeSections.projects}</h2><span class="mono">{groupedProjects.summary.totalProjects}</span><a href={path('/projects/')}>{copy.projects.link} <span aria-hidden="true">→</span></a></div>
+    {projects.length ? (
+      <div class="home-project-grid">
+        {projects.map((item) => {
+          const entry = item.entry;
+          const preview = getProjectPreview(entry);
+          const date = lastUpdatedDate(entry);
+          const label = entry.data.updatedAt ? ui.entry.updatedAt : ui.entry.publishedAt;
+          const websiteLabel = entry.data.websiteUrl ? getProjectWebsiteLabel(entry.data.websiteUrl, locale) : undefined;
+          return (
+            <article class="entry-card home-project-card">
+              {preview && (
+                <div class:list={['project-card-media', { 'is-diagram': preview.isSvg }]}>
+                  <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="eager" decoding="async" />
+                </div>
+              )}
+              <div class="project-card-body">
+                <div class="project-card-meta">
+                  <span class="project-status-badge mono"><span class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]} aria-hidden="true"></span>{copy.projects.status[entry.data.status]}</span>
+                  <time class="mono" datetime={isoDate(date)} title={`${label} ${formatFullDate(date, locale)}`}>{isoDate(date)}</time>
+                </div>
+                <h3><a class="project-card-link" href={contentUrl('projects', entry.id, locale)}>{entry.data.title}</a></h3>
+                <p class="project-card-desc">{entry.data.description}</p>
+                {(entry.data.websiteUrl || entry.data.repositoryUrl) && (
+                  <div class="project-card-actions">
+                    {entry.data.websiteUrl && (
+                      <a class="project-action-link is-website" href={entry.data.websiteUrl} target="_blank" rel="noopener noreferrer">{websiteLabel} <span aria-hidden="true">↗</span><span class="visually-hidden"> — {entry.data.title}</span></a>
+                    )}
+                    {entry.data.repositoryUrl && (
+                      <a class="project-action-link" href={entry.data.repositoryUrl} target="_blank" rel="noopener noreferrer">{ui.page.projects.github} <span aria-hidden="true">↗</span><span class="visually-hidden"> — {entry.data.title}</span></a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    ) : <p>{copy.projects.empty}</p>}
   </section>
 
   <section class="section shell home-list-section" aria-labelledby="research-heading" data-home-section="research">

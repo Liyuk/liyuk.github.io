@@ -23,6 +23,7 @@ relatedQueries:
   - "chat ui theme switching"
   - "feishu slack wecom skins comparison"
   - "dsh web plugin skins"
+parentProject: 2026/08/dsh-skin-chatlab
 ---
 
 [View the project and installation guide on GitHub ↗](https://github.com/Liyuk/dsh-skin-chatlab)

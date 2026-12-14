@@ -28,6 +28,7 @@ citationUrls:
 primaryQuery: "房价预测准不准"
 searchIntent: data
 relatedQueries: ["70 城房价 预测", "二手房价格 概率预测", "房价预测 回测", "房价 长期预测"]
+relatedProjects: [2026/11/china-housing-price-analysis]
 ---
 
 **版本：** 0.3（工作稿）

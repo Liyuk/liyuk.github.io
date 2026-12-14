@@ -9,7 +9,7 @@ publishedAt: 2026-08-13
 updatedAt: 2026-08-15
 status: active
 repositoryUrl: https://github.com/Liyuk/veylumi
-paperUrl: https://liyuk.github.io/veylumi/
+websiteUrl: https://liyuk.github.io/veylumi/
 hero:
   src: /images/projects/veylumi/editorial-concept.webp
   alt: "A beauty-decision concept still life composed of a facial observation chart, color palette cards, a makeup palette, and an abstract phone interface."
@@ -18,6 +18,7 @@ tags: [product, ai, computer-vision, privacy, beauty]
 primaryQuery: Veylumi
 searchIntent: project
 relatedQueries: [AI beauty decision product]
+highlight: "Open source · Static web demo"
 ---
 
 [View the project on GitHub ↗](https://github.com/Liyuk/veylumi) · [Try the static demo online ↗](https://liyuk.github.io/veylumi/)

@@ -39,6 +39,7 @@ citationUrls:
   - "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp02.html"
   - "https://arxiv.org/abs/2608.05263"
   - "https://openreview.net/pdf?id=nu3GPfkyJV"
+relatedProjects: [2026/08/quota-router, 2026/08/quota-router-engineering]
 ---
 
 > **Version: 0.6 (working paper).** This is an engineering theory and design review, not a report of a controlled user experiment. It distinguishes a complete theoretical Agent scheduler from the engineering boundary of `dsh-quota-router`: the Planner decomposes work, quota-router selects a model for an already-defined subtask and performs bounded fallback, and the upper layer handles context regression, acceptance, and replanning. Context compression is treated as a related boundary and will be developed separately.

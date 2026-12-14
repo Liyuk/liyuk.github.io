@@ -2,29 +2,206 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { i18n } from '../i18n/index.mjs';
-import { contentUrl } from '../lib/content-paths.ts';
+import { contentSlug, contentUrl, projectUrl } from '../lib/content-paths.ts';
 import { isoDate } from '../lib/format-dates.ts';
 import { publishedIn } from '../lib/content-model.ts';
-import { sortByCreatedAt } from '../lib/timeline.ts';
-import { publishedDate } from '../lib/timeline.ts';
+import { publishedDate, sortByCreatedAt } from '../lib/timeline.ts';
+import { readingMinutes } from '../lib/reading-time.ts';
+import { getColumn } from '../lib/taxonomy.ts';
 import { PAGE_SIZE, paginateList } from '../lib/pagination.ts';
+import {
+  getResearchSignals,
+  getResearchTrack,
+  RESEARCH_TRACKS,
+  resolveResearchLinks,
+} from '../lib/research-meta.ts';
 import PaginationNav from './PaginationNav.astro';
 
 const { page = 1 } = Astro.props;
 const locale = Astro.currentLocale ?? 'zh-CN';
-const copy = i18n(locale).page.research;
-const researchStatus = i18n(locale).page.researchDetail.status;
+const ui = i18n(locale);
+const copy = ui.page.research;
+const researchStatus = ui.page.researchDetail.status;
+
 const research = sortByCreatedAt(await getCollection('research', publishedIn(locale)));
+const projects = await getCollection('project', publishedIn(locale));
 const prefix = locale === 'en' ? '/en/research/' : '/research/';
-const { items, currentPage, totalPages, prevUrl, nextUrl } = paginateList(research, page, PAGE_SIZE, prefix);
-const titleSuffix = currentPage > 1 ? i18n(locale).pagination.pageTitleSuffix(currentPage) : '';
-const descriptionSuffix = currentPage > 1 ? i18n(locale).pagination.pageDescriptionSuffix(currentPage) : '';
+const { items, currentPage, totalPages, prevUrl, nextUrl } = paginateList(
+  research,
+  page,
+  PAGE_SIZE,
+  prefix,
+);
+const titleSuffix = currentPage > 1 ? ui.pagination.pageTitleSuffix(currentPage) : '';
+const descriptionSuffix = currentPage > 1 ? ui.pagination.pageDescriptionSuffix(currentPage) : '';
+
+const trackOptions = RESEARCH_TRACKS.map((track) => ({
+  value: track,
+  label: copy.tracks[track],
+  count: items.filter((paper) => getResearchTrack(paper) === track).length,
+})).filter((opt) => opt.count > 0);
 ---
 
-<BaseLayout title={copy.metaTitle + titleSuffix} description={copy.metaDescription} pageKind="collection" section="research" seoPage="research" descriptionSuffix={descriptionSuffix}>
-  <section class="page-heading shell"><h1>{copy.title[0]}<br />{copy.title[1]}</h1><p>{copy.description}</p></section>
-  <section class="shell entry-list archive-list">
-    {items.map((paper) => <article class="entry-card"><div class="entry-meta"><span>{researchStatus[paper.data.status]} · {paper.data.version}</span><time datetime={isoDate(publishedDate(paper))}>{publishedDate(paper).getFullYear()}</time></div><h2><a href={contentUrl('research', paper.id, locale)}>{paper.data.title}</a></h2><p>{paper.data.description}</p><a class="text-link" href={contentUrl('research', paper.id, locale)}>{i18n(locale).page.tagCards.research.action} <span aria-hidden="true">↗</span></a></article>)}
-    <PaginationNav prevUrl={prevUrl} nextUrl={nextUrl} currentPage={currentPage} totalPages={totalPages} locale={locale} />
+<BaseLayout
+  title={copy.metaTitle + titleSuffix}
+  description={copy.metaDescription}
+  pageKind="collection"
+  section="research"
+  seoPage="research"
+  descriptionSuffix={descriptionSuffix}
+>
+  <section class="page-heading shell">
+    <h1>{copy.title[0]}<br />{copy.title[1]}</h1>
+    <p>{copy.description}</p>
+  </section>
+
+  <section class="shell archive-list">
+    <div class="research-toolbar">
+      <p class="research-summary mono">{copy.summary(research.length, trackOptions.length)}</p>
+      {trackOptions.length > 1 && (
+        <div class="filter-pills" role="group" aria-label={copy.filterLabel}>
+          <button
+            type="button"
+            class="filter-pill is-active"
+            data-research-filter="all"
+            data-filter-label={copy.filterAll}
+            aria-pressed="true"
+          >
+            {copy.filterAll} <span class="mono">{items.length}</span>
+          </button>
+          {trackOptions.map((opt) => (
+            <button
+              type="button"
+              class="filter-pill"
+              data-research-filter={opt.value}
+              data-filter-label={opt.label}
+              aria-pressed="false"
+            >
+              {opt.label} <span class="mono">{opt.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <p id="research-status" class="visually-hidden" aria-live="polite"></p>
+    </div>
+
+    <div class="entry-list research-list" id="research-list">
+      {items.map((paper) => {
+        const track = getResearchTrack(paper);
+        const links = resolveResearchLinks(paper);
+        const signals = getResearchSignals(paper);
+        const versionLabel = /^\d/.test(paper.data.version)
+          ? `v${paper.data.version}`
+          : paper.data.version;
+        const versionOpen = paper.data.status === 'in-progress';
+        const columnLabel = paper.data.column
+          ? getColumn(paper.data.column.slug, locale)?.label
+          : undefined;
+        const pairedProjects = (paper.data.relatedProjects ?? [])
+          .map((slug) => projects.find((proj) => contentSlug(proj.id) === slug))
+          .filter((proj): proj is typeof projects[number] => Boolean(proj));
+        const pubDate = publishedDate(paper);
+
+        return (
+          <article class="entry-card research-entry" data-research-track={track}>
+            <div class="research-entry-meta mono">
+              <span class:list={['version-thread', { 'is-open': versionOpen }]}>
+                <span class="thread-node is-filled" aria-hidden="true"></span>
+                {versionOpen && <span class="version-tail" aria-hidden="true"></span>}
+                <span>{versionLabel}</span>
+              </span>
+              <span class="research-status-text">{researchStatus[paper.data.status]}</span>
+              <time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time>
+            </div>
+            <div class="research-entry-body">
+              <div class="research-eyebrow">
+                <span class="research-track-label">{copy.tracks[track]}</span>
+                {columnLabel && <span class="research-column-label"> · {columnLabel}</span>}
+              </div>
+              <h2>
+                <a class="row-link" href={contentUrl('research', paper.id, locale)}>
+                  {paper.data.title}
+                </a>
+              </h2>
+              <p class="research-abstract">{paper.data.description}</p>
+              <div class="research-meta-strip">
+                <span class="mono">{ui.entry.readingMinutes(readingMinutes(paper.body, locale))}</span>
+                {signals.citationCount > 0 && (
+                  <span class="mono">{copy.citations(signals.citationCount)}</span>
+                )}
+                {links.paperUrl && (
+                  <a
+                    class="research-action-link"
+                    href={links.paperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.fullPaper} <span aria-hidden="true">↗</span>
+                    <span class="visually-hidden"> — {paper.data.title}</span>
+                  </a>
+                )}
+                {links.repositoryUrl && (
+                  <a
+                    class="research-action-link"
+                    href={links.repositoryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.codeAndData} <span aria-hidden="true">↗</span>
+                    <span class="visually-hidden"> — {paper.data.title}</span>
+                  </a>
+                )}
+                {pairedProjects.map((proj) => (
+                  <a class="research-paired-link" href={projectUrl(proj.id, locale)}>
+                    {copy.pairedProject}: {proj.data.title}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <PaginationNav
+      prevUrl={prevUrl}
+      nextUrl={nextUrl}
+      currentPage={currentPage}
+      totalPages={totalPages}
+      locale={locale}
+    />
   </section>
 </BaseLayout>
+
+<script
+  define:vars={{
+    filterStatusTemplate: copy.filterStatus('__LABEL__', 0).replace('0', '__COUNT__'),
+  }}
+>
+  const statusEl = document.getElementById('research-status');
+  const filterButtons = [...document.querySelectorAll('[data-research-filter]')];
+  const entries = [...document.querySelectorAll('#research-list > .research-entry')];
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-research-filter') || 'all';
+      const label = btn.getAttribute('data-filter-label') || filter;
+      let visibleCount = 0;
+      entries.forEach((entry) => {
+        const show = filter === 'all' || entry.getAttribute('data-research-track') === filter;
+        entry.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      filterButtons.forEach((other) => {
+        const active = other === btn;
+        other.setAttribute('aria-pressed', String(active));
+        other.classList.toggle('is-active', active);
+      });
+      if (statusEl) {
+        statusEl.textContent = filterStatusTemplate
+          .replace('__LABEL__', label)
+          .replace('__COUNT__', String(visibleCount));
+      }
+    });
+  });
+</script>

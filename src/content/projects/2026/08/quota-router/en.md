@@ -11,7 +11,7 @@ updatedAt: 2026-08-19
 status: active
 draft: false
 repositoryUrl: https://github.com/Liyuk/dsh-quota-router
-paperUrl: https://www.npmjs.com/package/@liyuk/dsh-quota-router
+websiteUrl: https://www.npmjs.com/package/@liyuk/dsh-quota-router
 hero:
   src: /images/projects/quota-router/architecture.en.svg
   alt: "Quota Router inside DSH: a user turn enters the policy layer, passes through source priority, task-model mapping, and guardrails, then returns to the native DSH layer."
@@ -23,6 +23,8 @@ relatedQueries:
   - "ai gateway automatic model failover"
   - "quota-aware model selection with fallback"
   - "transparent model routing for cost optimization"
+highlight: "Open source · Published on npm"
+relatedResearch: [2026/08/model-harness-task-scheduling-context-routing]
 ---
 
 [View Quota Router on GitHub ↗](https://github.com/Liyuk/dsh-quota-router) · [View the published package on npm ↗](https://www.npmjs.com/package/@liyuk/dsh-quota-router)

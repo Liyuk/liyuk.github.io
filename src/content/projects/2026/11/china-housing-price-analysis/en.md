@@ -18,6 +18,9 @@ relatedQueries:
   - "compare city property trends"
   - "NBS housing data download"
   - "how to interpret price index"
+websiteUrl: https://liyuk.github.io/cn-housing-price-training/
+highlight: "Open source · 70-city forecast dashboard"
+relatedResearch: [2026/08/china-housing-price-data-methods, 2026/08/housing-price-five-year-forecast, 2026/11/china-housing-price-probabilistic-forecast]
 ---
 
 [View the repository ↗](https://github.com/Liyuk/cn-housing-price-training) · [Open the 70-city dashboard ↗](https://liyuk.github.io/cn-housing-price-training/)

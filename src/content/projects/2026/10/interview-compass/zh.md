@@ -15,6 +15,8 @@ relatedQueries:
   - "面试官如何评估候选人能力"
   - "工程师晋升准备 收集升职证据"
   - "岗位责任与面试考核怎样对齐"
+websiteUrl: https://liyuk.github.io/interview-compass/
+highlight: "开源 · 双语在线指南"
 ---
 
 **先看清岗位，再讲清证据。**

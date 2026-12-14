@@ -14,6 +14,8 @@ relatedQueries:
   - "高考志愿填报 信息来源 2011-2026"
   - "南开校友写的大学体验 公益项目"
   - "填志愿找真实反馈 而不是算法推荐"
+websiteUrl: https://www.wenkers.cn
+highlight: "2018 大学公益协作站"
 ---
 
 [在 GitHub 查看 OurBook ↗](https://github.com/weNKers/OurBook)　·　[www.wenkers.cn ↗](https://www.wenkers.cn)
