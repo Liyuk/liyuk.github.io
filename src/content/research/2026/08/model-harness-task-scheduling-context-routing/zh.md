@@ -38,6 +38,7 @@ citationUrls:
   - "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp02.html"
   - "https://arxiv.org/abs/2608.05263"
   - "https://openreview.net/pdf?id=nu3GPfkyJV"
+relatedProjects: [2026/08/quota-router, 2026/08/quota-router-engineering]
 ---
 
 > **版本：工作稿 v0.6。** 这是一篇面向工程设计的研究综述，不报告新的受控用户实验。本文讨论完整的 Agent 调度问题，但明确区分“理论上的完整调度系统”和 `dsh-quota-router` 的工程边界：Planner 负责拆解，quota-router 负责为已拆分的 subtask 选择模型并执行有界 fallback，上层负责上下文回归、验收和 replan。上下文压缩只作为相关边界，完整方法另行展开。

@@ -17,6 +17,7 @@ relatedQueries:
   - "agent 文件操作隔离"
   - "ai编程助手系统边界设计"
   - "模型工具调用审批流程"
+highlight: "开源 · Harness 架构拆解"
 ---
 
 [在 GitHub 查看项目与学习记录 ↗](https://github.com/Liyuk/claude-code-harness-study)

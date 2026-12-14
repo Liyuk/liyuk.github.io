@@ -20,6 +20,7 @@ relatedQueries:
   - "独立作者内容管理系统推荐"
   - "博客专栏和标签组织结构"
   - "静态网站生成器对比"
+highlight: "开源 · 本站同源主题"
 ---
 
 [在 GitHub 查看 Fourfold ↗](https://github.com/Liyuk/astro-fourfold)

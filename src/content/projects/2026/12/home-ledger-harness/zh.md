@@ -13,6 +13,8 @@ repositoryUrl: https://github.com/Liyuk/home-ledger-harness
 draft: false
 tags: [open-source, coding-agent, python, typescript, privacy, everyday-life]
 translationKey: 2026/12/home-ledger-harness
+websiteUrl: https://liyuk.github.io/home-ledger-harness/
+highlight: "开源 · 在线合成数据 Demo"
 ---
 
 [GitHub 仓库](https://github.com/Liyuk/home-ledger-harness) · [在线体验 6 个月合成数据 Demo](https://liyuk.github.io/home-ledger-harness/) · [v1.0.0 发布说明](https://github.com/Liyuk/home-ledger-harness/releases/tag/v1.0.0)

@@ -25,6 +25,7 @@ citationUrls:
   - "https://benny.aeaweb.org/articles?id=10.1257/aer.99.2.406"
   - "https://www.sciencedirect.com/science/article/abs/pii/S0169207009000119"
   - "https://ideas.repec.org/r/eee/regeco/v42y2012i3p531-543.html"
+relatedProjects: [2026/11/china-housing-price-analysis]
 ---
 
 **Version:** 0.2 (working paper)

@@ -5,7 +5,7 @@ import lightboxScript from '../lib/diagram-lightbox.js?url';
 const copy = i18n(Astro.props.locale ?? Astro.currentLocale ?? 'zh-CN').diagramViewer;
 ---
 
-<dialog class="diagram-viewer" data-diagram-viewer aria-labelledby="diagram-viewer-title">
+<dialog class="diagram-viewer" data-diagram-viewer data-diagram-zoom-label={copy.zoomDiagram} aria-labelledby="diagram-viewer-title">
   <div class="diagram-viewer-toolbar">
     <h2 id="diagram-viewer-title" data-diagram-viewer-title>{copy.title}</h2>
     <div class="diagram-viewer-actions">

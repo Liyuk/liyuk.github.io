@@ -10,15 +10,17 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import Comments from '../../components/Comments.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import RelatedEntries from '../../components/RelatedEntries.astro';
-import { contentSlug, researchUrl, columnUrl, columnEntryUrl } from '../../lib/content-paths.ts';
+import DiagramLightbox from '../../components/DiagramLightbox.astro';
+import { contentSlug, researchUrl, projectUrl, columnUrl, columnEntryUrl } from '../../lib/content-paths.ts';
 import { getColumn, getColumnEntries, getIndexableTags, getRelatedEntries, RELATED_LIMIT } from '../../lib/taxonomy.ts';
-import { previewable } from '../../lib/content-model.ts';
+import { previewable, publishedIn } from '../../lib/content-model.ts';
 import { getAllPublished, getColumnCollections, groupByLocaleVariant, pickLocaleVariant } from '../../lib/content-query.ts';
 import { formatFullDate, isoDate } from '../../lib/format-dates.ts';
 import { i18n } from '../../i18n/index.mjs';
 import { publishedDate, getChronologicalNeighbors } from '../../lib/timeline.ts';
 import { contentKeywords, pageTitle } from '../../lib/seo.ts';
 import { readingMinutes } from '../../lib/reading-time.ts';
+import { buildBibtexCitation, buildPlainCitation, resolveResearchLinks } from '../../lib/research-meta.ts';
 
 export async function getStaticPaths() {
   const research = await getCollection('research', previewable);
@@ -38,6 +40,10 @@ const { writing, research, projects, galleries } = await getAllPublished(entry.d
 const all = [...writing, ...research, ...projects, ...galleries];
 const indexableTags = getIndexableTags(all).map(({ slug }) => slug);
 const relatedEntries = getRelatedEntries(all, entry, RELATED_LIMIT, entry.data.locale);
+const localizedProjects = locale === entry.data.locale ? projects : await getCollection('project', publishedIn(locale));
+const pairedProjects = (entry.data.relatedProjects ?? [])
+  .map((slug) => localizedProjects.find((proj) => contentSlug(proj.id) === slug))
+  .filter((proj): proj is typeof localizedProjects[number] => Boolean(proj));
 const { writing: columnWriting, consulting: columnConsulting, research: columnResearch, galleries: columnGalleries } = await getColumnCollections(entry.data.locale);
 const columnMembers = [...columnWriting, ...columnConsulting, ...columnResearch, ...columnGalleries];
 const columnEntries = entry.data.column ? getColumnEntries(columnMembers, entry.data.column.slug) : [];
@@ -46,11 +52,7 @@ const previousColumnEntry = columnEntries[columnIndex - 1];
 const nextColumnEntry = columnEntries[columnIndex + 1];
 const { previous: previousResearch, next: nextResearch } = getChronologicalNeighbors(research, entry);
 const formatDate = (date: Date) => formatFullDate(date, locale);
-// 论文/仓库链接：多数 research 的 paperUrl/repositoryUrl 是占位值，指向本博客
-// 仓库本身（无意义的循环跳转）。仅当指向真实外部仓库时才展示对应链接。
-const BLOG_REPO_URL = 'https://github.com/Liyuk/liyuk.github.io';
-const paperUrl = entry.data.paperUrl && entry.data.paperUrl !== BLOG_REPO_URL ? entry.data.paperUrl : undefined;
-const repositoryUrl = entry.data.repositoryUrl && entry.data.repositoryUrl !== BLOG_REPO_URL ? entry.data.repositoryUrl : undefined;
+const { paperUrl, repositoryUrl } = resolveResearchLinks(entry);
 const pad2 = (n: number) => String(n).padStart(2, '0');
 const columnPosition = entry.data.column ? `${pad2(entry.data.column.order)} / ${pad2(columnEntries.length)}` : '';
 // Version as a node on a short thread. The schema holds only the current
@@ -60,15 +62,18 @@ const versionLabel = /^\d/.test(entry.data.version) ? `v${entry.data.version}` :
 const versionOpen = entry.data.status === 'in-progress';
 const hasOutline = headings.filter((heading) => heading.depth === 2).length >= 2;
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
+const plainCitation = buildPlainCitation(entry, shareUrl, locale);
+const bibtexCitation = buildBibtexCitation(entry, shareUrl);
 ---
 <script is:inline>
   document.documentElement.dataset.readingContext = new URLSearchParams(window.location.search).get('context') === 'column' ? 'column' : 'chronological';
 </script>
 <BaseLayout noindex={entry.data.draft} title={pageTitle(entry.data.seoTitle ?? entry.data.title, ui.brand)} description={entry.data.description} type="article" pageKind="research" section="research" articleTitle={entry.data.title} keywords={contentKeywords(entry.data.tags, locale, [entry.data.primaryQuery, ...(entry.data.relatedQueries ?? [])].filter((value): value is string => Boolean(value)))} citations={entry.data.citationUrls} publishedAt={isoDate(publishedDate(entry))} updatedAt={entry.data.updatedAt && isoDate(entry.data.updatedAt)} repositoryUrl={repositoryUrl} paperUrl={paperUrl} status={entry.data.status} version={entry.data.version}>
   <ReadingProgress />
-  <article class="article shell"><header><div class="article-dates"><span>{ui.navigation.research}</span><span class:list={['version-thread', { 'is-open': versionOpen }]}><span class="thread-node is-filled" aria-hidden="true"></span>{versionOpen && <span class="version-tail" aria-hidden="true"></span>}<span>{versionLabel}</span></span><span>{pageCopy.researchDetail.status[entry.data.status]}</span><time datetime={isoDate(publishedDate(entry))}>{pageCopy.researchDetail.versionDate} {formatDate(publishedDate(entry))}</time><span>{ui.entry.readingMinutes(readingMinutes(entry.body, entry.data.locale))}</span>{entry.data.column && columnIndex >= 0 && <span>{getColumn(entry.data.column.slug, locale)?.label} {columnPosition}</span>}</div><p class="article-note">{pageCopy.researchDetail.disclosure}</p><h1 lang={entry.data.locale}>{entry.data.title}</h1><p class="article-dek" lang={entry.data.locale}>{entry.data.description}</p><div class="article-links"><AuthorByline locale={locale} />{paperUrl && <a href={paperUrl}>{pageCopy.researchDetail.readPaper} ↗</a>}{repositoryUrl && <a href={repositoryUrl}>{pageCopy.researchDetail.repo} ↗</a>}</div><TagList tags={entry.data.tags} locale={locale} indexableTags={indexableTags} class="article-tags" /></header>
+  <article class="article shell"><header><div class="article-dates"><span>{ui.navigation.research}</span><span class:list={['version-thread', { 'is-open': versionOpen }]}><span class="thread-node is-filled" aria-hidden="true"></span>{versionOpen && <span class="version-tail" aria-hidden="true"></span>}<span>{versionLabel}</span></span><span>{pageCopy.researchDetail.status[entry.data.status]}</span><time datetime={isoDate(publishedDate(entry))}>{pageCopy.researchDetail.versionDate} {formatDate(publishedDate(entry))}</time><span>{ui.entry.readingMinutes(readingMinutes(entry.body, entry.data.locale))}</span>{entry.data.column && columnIndex >= 0 && <span>{getColumn(entry.data.column.slug, locale)?.label} {columnPosition}</span>}</div><p class="article-note">{pageCopy.researchDetail.disclosure}</p><h1 lang={entry.data.locale}>{entry.data.title}</h1><div class="paper-abstract"><span class="paper-abstract-label">{pageCopy.researchDetail.abstractLabel}</span><p class="article-dek" lang={entry.data.locale}>{entry.data.description}</p></div><div class="article-links"><AuthorByline locale={locale} />{paperUrl && <a href={paperUrl} target="_blank" rel="noopener noreferrer">{pageCopy.researchDetail.readPaper} ↗</a>}{repositoryUrl && <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">{pageCopy.researchDetail.repo} ↗</a>}{pairedProjects.map((proj) => <a class="paired-project-link" href={projectUrl(proj.id, locale)}>{pageCopy.researchDetail.pairedProjectsLabel}: {proj.data.title} →</a>)}</div><TagList tags={entry.data.tags} locale={locale} indexableTags={indexableTags} class="article-tags" /><details class="paper-cite"><summary>{pageCopy.researchDetail.cite}</summary><div class="paper-cite-panel"><div class="paper-cite-block"><div class="paper-cite-head"><span class="mono">{pageCopy.researchDetail.citePlain}</span><button type="button" class="paper-cite-copy" data-cite-copy="plain">{pageCopy.researchDetail.copyCitation}</button></div><p class="paper-cite-text" data-cite-text="plain">{plainCitation}</p></div><div class="paper-cite-block"><div class="paper-cite-head"><span class="mono">{pageCopy.researchDetail.citeBibtex}</span><button type="button" class="paper-cite-copy" data-cite-copy="bibtex">{pageCopy.researchDetail.copyCitation}</button></div><pre class="paper-cite-pre mono" data-cite-text="bibtex">{bibtexCitation}</pre></div></div></details></header>
   {entry.data.column && <ColumnCard entry={entry} columnSlug={entry.data.column.slug} locale={locale} allEntries={columnMembers} />}
   <div class="article-body">{hasOutline && <TableOfContents headings={headings} locale={locale} />}<div class="prose" lang={entry.data.locale}><Content /></div></div>
+  <DiagramLightbox locale={locale} />
   <ShareRow locale={locale} title={entry.data.title} url={shareUrl} type="research" />
   <RssSubscribe locale={locale} />
   {(previousResearch || nextResearch) && <nav class="post-pagination" data-reading-nav="chronological" aria-label={ui.postNav.prev || ui.postNav.next}><div class="pagination-col">{previousResearch && <a class="prev" href={researchUrl(previousResearch.id, locale)}><span class="nav-label">{ui.postNav.prev}</span><span class="nav-title">{previousResearch.data.title}</span></a>}</div><div class="pagination-col">{nextResearch && <a class="next" href={researchUrl(nextResearch.id, locale)}><span class="nav-label">{ui.postNav.next}</span><span class="nav-title">{nextResearch.data.title}</span></a>}</div></nav>}
@@ -77,3 +82,43 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
   {relatedEntries.length > 0 && <RelatedEntries items={relatedEntries} locale={locale} />}
   </article>
 </BaseLayout>
+
+<script define:vars={{ copyLabel: pageCopy.researchDetail.copyCitation, copiedLabel: pageCopy.researchDetail.citationCopied }}>
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      area.remove();
+      return ok;
+    }
+  };
+  const live = document.getElementById('ux-live');
+  document.querySelectorAll('[data-cite-copy]').forEach((btn) => {
+    if (!(btn instanceof HTMLButtonElement)) return;
+    let timer;
+    btn.addEventListener('click', async () => {
+      const kind = btn.dataset.citeCopy;
+      const source = document.querySelector(`[data-cite-text="${kind}"]`);
+      if (!source) return;
+      const ok = await copyText(source.textContent || '');
+      if (!ok) return;
+      btn.textContent = copiedLabel;
+      if (live) {
+        live.textContent = '';
+        requestAnimationFrame(() => { live.textContent = copiedLabel; });
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = copyLabel; }, 1800);
+    });
+  });
+</script>

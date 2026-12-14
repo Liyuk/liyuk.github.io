@@ -17,6 +17,8 @@ relatedQueries:
   - "gaokao application information beyond rankings"
   - "college admissions market 2011 to 2026"
   - "public interest project student university reviews"
+websiteUrl: https://www.wenkers.cn
+highlight: "2018 campus open-source project"
 ---
 
 [View OurBook on GitHub ↗](https://github.com/weNKers/OurBook) · [www.wenkers.cn ↗](https://www.wenkers.cn)

@@ -23,7 +23,7 @@ export const TRANSLATION_POLICY = {
 
 const CONTENT_COLLECTIONS = Object.keys(TRANSLATION_POLICY);
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---(?:\n|$)/;
-const URL_FIELDS = ['repositoryUrl', 'paperUrl', 'workUrl'];
+const URL_FIELDS = ['repositoryUrl', 'websiteUrl', 'paperUrl', 'workUrl'];
 const SENSITIVE_PATTERNS = [
   /(?:api[_-]?key|access[_-]?token|secret)\s*[:=]\s*['"]?[A-Za-z0-9_\-]{16,}/i,
   /\bsk-[A-Za-z0-9]{16,}\b/,
@@ -180,6 +180,14 @@ function compareSharedMetadata(source, translation, errors) {
   if (columnOf(source.frontmatter) !== columnOf(translation.frontmatter)) {
     errors.push(
       `${translation.relativePath}: column 必须与中文源文件 ${source.relativePath} 一致。`,
+    );
+  }
+
+  const leftParent = unquote(valueOf(source.frontmatter, 'parentProject')) ?? '';
+  const rightParent = unquote(valueOf(translation.frontmatter, 'parentProject')) ?? '';
+  if (leftParent !== rightParent) {
+    errors.push(
+      `${translation.relativePath}: parentProject 必须与中文源文件 ${source.relativePath} 一致。`,
     );
   }
 }

@@ -18,6 +18,7 @@ relatedQueries:
   - "project retrospective root cause analysis"
   - "idempotency in queue-based systems"
   - "cross-team requirements validation"
+highlight: "Open source · Engineering decision skills"
 ---
 
 [View the project on GitHub ↗](https://github.com/Liyuk/engineering-decision-skills)

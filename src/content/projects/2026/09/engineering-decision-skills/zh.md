@@ -18,6 +18,7 @@ relatedQueries:
   - "项目延期 复盘根本原因"
   - "异步队列 幂等性设计"
   - "跨团队协作 需求确认"
+highlight: "开源 · 工程决策技能集"
 ---
 
 [在 GitHub 查看项目 ↗](https://github.com/Liyuk/engineering-decision-skills)

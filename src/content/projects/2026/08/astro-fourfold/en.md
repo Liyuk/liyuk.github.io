@@ -20,6 +20,7 @@ relatedQueries:
   - "personal publication information architecture"
   - "static site content model design"
   - "open source blogging template"
+highlight: "Open source · Theme behind this site"
 ---
 
 [View Fourfold on GitHub ↗](https://github.com/Liyuk/astro-fourfold)

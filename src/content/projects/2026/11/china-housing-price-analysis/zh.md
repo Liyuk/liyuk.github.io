@@ -15,6 +15,9 @@ relatedQueries:
   - "二手房价格预测模型"
   - "国家统计局房价数据下载"
   - "房价指数怎么理解"
+websiteUrl: https://liyuk.github.io/cn-housing-price-training/
+highlight: "开源 · 70 城互动预测看板"
+relatedResearch: [2026/08/china-housing-price-data-methods, 2026/08/housing-price-five-year-forecast, 2026/11/china-housing-price-probabilistic-forecast]
 ---
 
 [查看项目仓库 ↗](https://github.com/Liyuk/cn-housing-price-training) · [打开 70 城趋势看板 ↗](https://liyuk.github.io/cn-housing-price-training/)

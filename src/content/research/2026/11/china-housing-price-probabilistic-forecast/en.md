@@ -30,6 +30,7 @@ citationUrls:
 primaryQuery: "China home price forecast accuracy"
 searchIntent: data
 relatedQueries: ["70-city home price forecast", "probabilistic house price forecasting", "house price forecast backtest"]
+relatedProjects: [2026/11/china-housing-price-analysis]
 ---
 
 **Version:** 0.3 (working paper)

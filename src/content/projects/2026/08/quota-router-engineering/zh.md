@@ -19,6 +19,8 @@ relatedQueries:
   - "任务 Profile 和模型映射配置"
   - "候选链算法展开和过滤"
   - "路由决策和成本计算"
+parentProject: 2026/08/quota-router
+relatedResearch: [2026/08/model-harness-task-scheduling-context-routing]
 ---
 
 多模型、多 provider 的真正难点，通常不是“能不能切换模型”，而是切换之后是否仍然知道：

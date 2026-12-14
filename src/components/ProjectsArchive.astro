@@ -2,50 +2,361 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { i18n } from '../i18n/index.mjs';
-import { contentUrl } from '../lib/content-paths.ts';
+import { contentUrl, projectUrl } from '../lib/content-paths.ts';
 import { isoDate } from '../lib/format-dates.ts';
 import { publishedIn } from '../lib/content-model.ts';
-import { sortByCreatedAt } from '../lib/timeline.ts';
 import { publishedDate } from '../lib/timeline.ts';
 import { PAGE_SIZE, paginateList } from '../lib/pagination.ts';
+import {
+  getProjectPreview,
+  getProjectWebsiteLabel,
+  getRepoDisplayPath,
+  groupProjects,
+} from '../lib/project-meta.ts';
 import PaginationNav from './PaginationNav.astro';
+import Icon from './Icon.astro';
 
 const { page = 1 } = Astro.props;
 const locale = Astro.currentLocale ?? 'zh-CN';
-const copy = i18n(locale).page.projects;
-const projectStatus = i18n(locale).page.home.projects.status;
-const projects = sortByCreatedAt(await getCollection('project', publishedIn(locale)));
+const ui = i18n(locale);
+const copy = ui.page.projects;
+const detailCopy = ui.page.projectsDetail;
+const projectStatus = ui.page.home.projects.status;
+
+const projects = await getCollection('project', publishedIn(locale));
+const { primaryProjects, works, summary } = groupProjects(projects);
 const prefix = locale === 'en' ? '/en/projects/' : '/projects/';
-const { items, currentPage, totalPages, prevUrl, nextUrl } = paginateList(projects, page, PAGE_SIZE, prefix);
-const titleSuffix = currentPage > 1 ? i18n(locale).pagination.pageTitleSuffix(currentPage) : '';
-const descriptionSuffix = currentPage > 1 ? i18n(locale).pagination.pageDescriptionSuffix(currentPage) : '';
+const { items, currentPage, totalPages, prevUrl, nextUrl } = paginateList(
+  primaryProjects,
+  page,
+  PAGE_SIZE,
+  prefix,
+);
+const titleSuffix = currentPage > 1 ? ui.pagination.pageTitleSuffix(currentPage) : '';
+const descriptionSuffix = currentPage > 1 ? ui.pagination.pageDescriptionSuffix(currentPage) : '';
+
+const statusOptions = (['active', 'maintained', 'archived'] as const)
+  .map((status) => ({
+    value: status,
+    label: projectStatus[status],
+    count: items.filter((item) => item.entry.data.status === status).length,
+  }))
+  .filter((opt) => opt.count > 0);
 ---
 
-<BaseLayout title={copy.metaTitle + titleSuffix} description={copy.metaDescription} pageKind="collection" section="projects" seoPage="projects" descriptionSuffix={descriptionSuffix}>
-  <section class="page-heading shell"><h1>{copy.title[0]}<br />{copy.title[1]}</h1><p>{copy.description}</p></section>
-  <section class="shell entry-list archive-list">
-    {items.map((project) =>
-      project.data.workUrl && project.data.work ? (
-        <article class="entry-card row-entry work-card">
-          <time class="row-date mono" datetime={isoDate(publishedDate(project))}>{publishedDate(project).getFullYear()}</time>
-          <div class="row-body">
-            <h2><a class="row-link" href={project.data.workUrl} target="_blank" rel="noopener noreferrer">{project.data.title}<span aria-hidden="true"> ↗</span><span class="visually-hidden">{copy.readOn(project.data.work.platform)}</span></a></h2>
-            <p class="entry-type">{[project.data.work.penName, project.data.work.platform].filter(Boolean).join(' · ')}</p>
-            <p>{project.data.description}</p>
-          </div>
-          <span class="row-aside mono"><span class:list={['status-line', { 'is-archived': project.data.status === 'archived' }]} aria-hidden="true"></span>{projectStatus[project.data.status]}</span>
-        </article>
-      ) : (
-        <article class="entry-card row-entry">
-          <time class="row-date mono" datetime={isoDate(publishedDate(project))}>{publishedDate(project).getFullYear()}</time>
-          <div class="row-body">
-            <h2><a class="row-link" href={contentUrl('projects', project.id, locale)}>{project.data.title}</a></h2>
-            <p>{project.data.description}</p>
-          </div>
-          <span class="row-aside mono"><span class:list={['status-line', { 'is-archived': project.data.status === 'archived' }]} aria-hidden="true"></span>{projectStatus[project.data.status]}</span>
-        </article>
-      )
-    )}
-    <PaginationNav prevUrl={prevUrl} nextUrl={nextUrl} currentPage={currentPage} totalPages={totalPages} locale={locale} />
+<BaseLayout
+  title={copy.metaTitle + titleSuffix}
+  description={copy.metaDescription}
+  pageKind="collection"
+  section="projects"
+  seoPage="projects"
+  descriptionSuffix={descriptionSuffix}
+>
+  <section class="page-heading shell">
+    <h1>{copy.title[0]}<br />{copy.title[1]}</h1>
+    <p>{copy.description}</p>
   </section>
+
+  <section class="shell archive-list">
+    <div class="projects-toolbar">
+      <p class="projects-summary mono">{copy.summary(summary)}</p>
+      <div class="projects-controls">
+        {statusOptions.length > 1 && (
+          <div class="filter-pills" role="group" aria-label={copy.filterLabel}>
+            <button
+              type="button"
+              class="filter-pill is-active"
+              data-project-filter="all"
+              data-filter-label={copy.filterAll}
+              aria-pressed="true"
+            >
+              {copy.filterAll} <span class="mono">{items.length}</span>
+            </button>
+            {statusOptions.map((opt) => (
+              <button
+                type="button"
+                class="filter-pill"
+                data-project-filter={opt.value}
+                data-filter-label={opt.label}
+                aria-pressed="false"
+              >
+                {opt.label} <span class="mono">{opt.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <div class="view-toggle" role="group" aria-label={copy.viewLabel}>
+          <button
+            type="button"
+            class="view-toggle-btn is-active"
+            data-projects-view="grid"
+            aria-pressed="true"
+          >
+            <Icon name="grid" size="sm" />
+            <span>{copy.viewGrid}</span>
+          </button>
+          <button
+            type="button"
+            class="view-toggle-btn"
+            data-projects-view="list"
+            aria-pressed="false"
+          >
+            <Icon name="list" size="sm" />
+            <span>{copy.viewList}</span>
+          </button>
+        </div>
+      </div>
+      <p id="projects-status" class="visually-hidden" aria-live="polite"></p>
+    </div>
+
+    <div class="projects-collection" id="projects-collection" data-view="grid">
+      {items.map(({ entry, companions }, index) => {
+        const preview = getProjectPreview(entry);
+        const repoPath = getRepoDisplayPath(entry.data.repositoryUrl);
+        const websiteLabel = entry.data.websiteUrl
+          ? getProjectWebsiteLabel(entry.data.websiteUrl, locale)
+          : undefined;
+        const cardDate = publishedDate(entry);
+        const hasActions = Boolean(
+          entry.data.websiteUrl || entry.data.repositoryUrl || entry.data.paperUrl,
+        );
+        return (
+          <article
+            class:list={['entry-card', 'project-card', { 'project-card--text': !preview }]}
+            data-project-status={entry.data.status}
+          >
+            {preview ? (
+              <div class:list={['project-card-media', { 'is-diagram': preview.isSvg }]}>
+                <img
+                  src={preview.src}
+                  alt={preview.alt}
+                  width={preview.width}
+                  height={preview.height}
+                  loading={index < 4 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="project-card-monogram" aria-hidden="true">
+                <span class="monogram-thread"><span class="thread-node is-filled"></span><span class="monogram-line"></span><span class="thread-node"></span></span>
+                <span class="mono monogram-repo">{repoPath ?? entry.data.title}</span>
+                {entry.data.highlight && <span class="monogram-sub">{entry.data.highlight}</span>}
+              </div>
+            )}
+            <div class="project-card-body">
+              <div class="project-card-meta">
+                <span class="project-status-badge mono">
+                  <span
+                    class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]}
+                    aria-hidden="true"
+                  ></span>
+                  {projectStatus[entry.data.status]}
+                </span>
+                <time class="mono" datetime={isoDate(cardDate)}>{cardDate.getFullYear()}</time>
+                {entry.data.highlight && <span class="project-highlight">{entry.data.highlight}</span>}
+              </div>
+              <h2>
+                <a class="project-card-link" href={contentUrl('projects', entry.id, locale)}>
+                  {entry.data.title}
+                </a>
+              </h2>
+              <p class="project-card-desc">{entry.data.description}</p>
+              {companions.length > 0 && (
+                <div class="project-card-companions">
+                  <span class="project-card-companions-label">{copy.companionsLabel}</span>
+                  {companions.map((companion, idx) => (
+                    <>
+                      {idx > 0 && <span aria-hidden="true"> · </span>}
+                      <a href={projectUrl(companion.id, locale)}>{companion.data.title}</a>
+                    </>
+                  ))}
+                </div>
+              )}
+              {hasActions && (
+                <div class="project-card-actions">
+                  {entry.data.websiteUrl && (
+                    <a
+                      class="project-action-link is-website"
+                      href={entry.data.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {websiteLabel} <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — {entry.data.title}</span>
+                    </a>
+                  )}
+                  {entry.data.repositoryUrl && (
+                    <a
+                      class="project-action-link"
+                      href={entry.data.repositoryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {copy.github} <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — {entry.data.title}</span>
+                    </a>
+                  )}
+                  {entry.data.paperUrl && (
+                    <a
+                      class="project-action-link"
+                      href={entry.data.paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {copy.paper} <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — {entry.data.title}</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <PaginationNav
+      prevUrl={prevUrl}
+      nextUrl={nextUrl}
+      currentPage={currentPage}
+      totalPages={totalPages}
+      locale={locale}
+    />
+  </section>
+
+  {currentPage === 1 && works.length > 0 && (
+    <section class="shell projects-works-section" aria-labelledby="works-heading">
+      <div class="projects-works-head">
+        <h2 id="works-heading">{copy.worksTitle}</h2>
+        <p>{copy.worksNote}</p>
+      </div>
+      <div class="projects-works-grid">
+        {works.map((work) => {
+          const cover = getProjectPreview(work);
+          const workDate = publishedDate(work);
+          return (
+            <article class="entry-card work-card project-work-card">
+              {cover && (
+                <div class="project-work-cover">
+                  <img
+                    src={cover.src}
+                    alt={detailCopy.coverAlt(work.data.title)}
+                    width={cover.width}
+                    height={cover.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
+              <div class="project-work-body">
+                <div class="project-work-meta mono">
+                  <span>{detailCopy.work}</span>
+                  {work.data.work?.platform && <span>{work.data.work.platform}</span>}
+                  {work.data.work?.penName && <span>{work.data.work.penName}</span>}
+                  <time datetime={isoDate(workDate)}>{workDate.getFullYear()}</time>
+                </div>
+                <h3>
+                  <a
+                    class="project-card-link"
+                    href={work.data.workUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {work.data.title}
+                    <span aria-hidden="true"> ↗</span>
+                    <span class="visually-hidden">{copy.readOn(work.data.work?.platform)}</span>
+                  </a>
+                </h3>
+                <p>{work.data.description}</p>
+                <div class="project-work-footer">
+                  <span class="project-status-badge mono">
+                    <span
+                      class:list={['status-line', { 'is-archived': work.data.status === 'archived' }]}
+                      aria-hidden="true"
+                    ></span>
+                    {projectStatus[work.data.status]}
+                  </span>
+                  <a class="project-action-link" href={projectUrl(work.id, locale)}>
+                    {copy.introLink}
+                    <span class="visually-hidden"> — {work.data.title}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
 </BaseLayout>
+
+<script
+  define:vars={{
+    viewStatusGrid: copy.viewStatus('grid'),
+    viewStatusList: copy.viewStatus('list'),
+    filterStatusTemplate: copy.filterStatus('__LABEL__', 0).replace('0', '__COUNT__'),
+  }}
+>
+  const collection = document.getElementById('projects-collection');
+  const statusEl = document.getElementById('projects-status');
+  const viewButtons = [...document.querySelectorAll('[data-projects-view]')];
+  const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
+  const cards = [...document.querySelectorAll('#projects-collection > .project-card')];
+  const STORAGE_KEY = 'liyuk-projects-view';
+
+  const applyView = (mode, announce = false) => {
+    const next = mode === 'list' ? 'list' : 'grid';
+    if (!collection) return;
+    collection.dataset.view = next;
+    viewButtons.forEach((btn) => {
+      const active = btn.getAttribute('data-projects-view') === next;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('is-active', active);
+    });
+    if (announce && statusEl) {
+      statusEl.textContent = next === 'list' ? viewStatusList : viewStatusGrid;
+    }
+  };
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'grid' || saved === 'list') applyView(saved, false);
+  } catch {
+    // Ignore storage unavailability.
+  }
+
+  viewButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-projects-view') === 'list' ? 'list' : 'grid';
+      applyView(next, true);
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignore storage unavailability.
+      }
+    });
+  });
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-project-filter') || 'all';
+      const label = btn.getAttribute('data-filter-label') || filter;
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const show = filter === 'all' || card.getAttribute('data-project-status') === filter;
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      filterButtons.forEach((other) => {
+        const active = other === btn;
+        other.setAttribute('aria-pressed', String(active));
+        other.classList.toggle('is-active', active);
+      });
+      if (statusEl) {
+        statusEl.textContent = filterStatusTemplate
+          .replace('__LABEL__', label)
+          .replace('__COUNT__', String(visibleCount));
+      }
+    });
+  });
+</script>

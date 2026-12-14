@@ -10,7 +10,8 @@ import Comments from '../../components/Comments.astro';
 import TipCard from '../../components/TipCard.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import RelatedEntries from '../../components/RelatedEntries.astro';
-import { contentSlug, projectUrl } from '../../lib/content-paths.ts';
+import DiagramLightbox from '../../components/DiagramLightbox.astro';
+import { contentSlug, projectUrl, researchUrl } from '../../lib/content-paths.ts';
 import { getIndexableTags, getRelatedEntries, RELATED_LIMIT } from '../../lib/taxonomy.ts';
 import { getAllPublished, groupByLocaleVariant, pickLocaleVariant } from '../../lib/content-query.ts';
 import { previewable } from '../../lib/content-model.ts';
@@ -19,6 +20,7 @@ import { i18n } from '../../i18n/index.mjs';
 import { publishedDate, getChronologicalNeighbors } from '../../lib/timeline.ts';
 import { contentKeywords, pageTitle } from '../../lib/seo.ts';
 import { publicImageSize } from '../../lib/image-size.mjs';
+import { getProjectWebsiteLabel } from '../../lib/project-meta.ts';
 
 export async function getStaticPaths() {
   const projects = await getCollection('project', previewable);
@@ -43,6 +45,17 @@ const workCover = entry.data.work?.cover;
 const formatDate = (date: Date) => formatFullDate(date, locale);
 const hasOutline = headings.filter((heading) => heading.depth === 2).length >= 2;
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
+const websiteLabel = entry.data.websiteUrl ? getProjectWebsiteLabel(entry.data.websiteUrl, locale) : undefined;
+const ownSlug = contentSlug(entry.id);
+const parentEntry = entry.data.parentProject
+  ? projects.find((candidate) => contentSlug(candidate.id) === entry.data.parentProject)
+  : undefined;
+const companionEntries = projects.filter(
+  (candidate) => candidate.data.parentProject === ownSlug && candidate.id !== entry.id,
+);
+const pairedResearchEntries = (entry.data.relatedResearch ?? [])
+  .map((slug) => research.find((candidate) => contentSlug(candidate.id) === slug))
+  .filter((candidate): candidate is typeof research[number] => Boolean(candidate));
 // Intrinsic hero/cover dimensions reserve layout space (no CLS) and give og:image real sizes.
 const heroSize = entry.data.hero ? publicImageSize(entry.data.hero.src) : undefined;
 const workCoverSize = workCover ? publicImageSize(workCover) : undefined;
@@ -50,5 +63,30 @@ const ogImageSize = heroSize ?? (entry.data.work?.cover ? publicImageSize(entry.
 ---
 <BaseLayout noindex={entry.data.draft} title={pageTitle(entry.data.seoTitle ?? entry.data.title, ui.brand)} description={entry.data.description} type="article" pageKind="project" section="projects" articleTitle={entry.data.title} keywords={contentKeywords(entry.data.tags, locale, [entry.data.primaryQuery, ...(entry.data.relatedQueries ?? [])].filter((value): value is string => Boolean(value)))} image={entry.data.hero?.src ?? entry.data.work?.cover} imageWidth={ogImageSize?.width} imageHeight={ogImageSize?.height} imageAlt={entry.data.hero?.alt} publishedAt={isoDate(publishedDate(entry))} updatedAt={entry.data.updatedAt && isoDate(entry.data.updatedAt)} repositoryUrl={entry.data.repositoryUrl} paperUrl={entry.data.paperUrl} status={entry.data.status} isWork={isWork}>
   <ReadingProgress />
-  <article class="article shell"><header><div class="article-dates"><span>{isWork ? pageCopy.projectsDetail.work : <>{pageCopy.projectsDetail.project} · <span class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]} aria-hidden="true"></span>{pageCopy.home.projects.status[entry.data.status]}</>}</span><time datetime={isoDate(publishedDate(entry))}>{isWork ? pageCopy.projectsDetail.collectedAt : pageCopy.projectsDetail.startedAt} {formatDate(publishedDate(entry))}</time>{entry.data.updatedAt && <span>{formatDate(entry.data.updatedAt)}</span>}{isWork ? <>{entry.data.work?.penName && <span>{entry.data.work?.penName}</span>}{entry.data.work?.platform && <span>{entry.data.work?.platform}</span>}{entry.data.work?.status && <span>{entry.data.work?.status}</span>}<a href={entry.data.workUrl} target="_blank" rel="noopener noreferrer">{pageCopy.projectsDetail.read} ↗</a></> : entry.data.repositoryUrl ? <a href={entry.data.repositoryUrl}>{pageCopy.projectsDetail.github} ↗</a> : null}{!isWork && entry.data.paperUrl && <a href={entry.data.paperUrl}>{pageCopy.projectsDetail.systemDesignPaper} ↗</a>}</div><h1>{entry.data.title}</h1><p class="article-dek">{entry.data.description}</p><AuthorByline locale={locale} /><TagList tags={entry.data.tags} locale={locale} indexableTags={indexableTags} class="article-tags" /></header>{workCover ? <figure class="project-hero work-cover"><img src={workCover} alt={pageCopy.projectsDetail.coverAlt(entry.data.title)} width={workCoverSize?.width} height={workCoverSize?.height} decoding="async" /></figure> : isWork ? <div class="work-cover-placeholder" aria-hidden="true"><span>《{entry.data.title}》</span><em>{pageCopy.projectsDetail.coverPlaceholder}</em></div> : entry.data.hero && <figure class="project-hero"><img src={entry.data.hero.src} alt={entry.data.hero.alt} width={heroSize?.width} height={heroSize?.height} decoding="async" />{entry.data.hero.caption && <figcaption>{entry.data.hero.caption}</figcaption>}</figure>}<div class="article-body">{hasOutline && <TableOfContents headings={headings} locale={locale} />}<div class="prose"><Content /></div></div>{entry.data.support && <TipCard locale={locale} variant="project" />}<ShareRow locale={locale} title={entry.data.title} url={shareUrl} type="project" /><RssSubscribe locale={locale} />{(previousProject || nextProject) && <nav class="post-pagination" aria-label={ui.postNav.prev || ui.postNav.next}><div class="pagination-col">{previousProject && <a class="prev" href={projectUrl(previousProject.id, locale)}><span class="nav-label">{ui.postNav.prev}</span><span class="nav-title">{previousProject.data.title}</span></a>}</div><div class="pagination-col">{nextProject && <a class="next" href={projectUrl(nextProject.id, locale)}><span class="nav-label">{ui.postNav.next}</span><span class="nav-title">{nextProject.data.title}</span></a>}</div></nav>}<Comments lang={locale} />{relatedEntries.length > 0 && <RelatedEntries items={relatedEntries} locale={locale} />}</article>
+  <article class="article shell"><header><div class="article-dates"><span>{isWork ? pageCopy.projectsDetail.work : <>{pageCopy.projectsDetail.project} · <span class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]} aria-hidden="true"></span>{pageCopy.home.projects.status[entry.data.status]}</>}</span><time datetime={isoDate(publishedDate(entry))}>{isWork ? pageCopy.projectsDetail.collectedAt : pageCopy.projectsDetail.startedAt} {formatDate(publishedDate(entry))}</time>{entry.data.updatedAt && <span>{formatDate(entry.data.updatedAt)}</span>}{isWork ? <>{entry.data.work?.penName && <span>{entry.data.work?.penName}</span>}{entry.data.work?.platform && <span>{entry.data.work?.platform}</span>}{entry.data.work?.status && <span>{entry.data.work?.status}</span>}<a href={entry.data.workUrl} target="_blank" rel="noopener noreferrer">{pageCopy.projectsDetail.read} ↗</a></> : <>{entry.data.websiteUrl && <a href={entry.data.websiteUrl} target="_blank" rel="noopener noreferrer">{websiteLabel === 'npm' ? pageCopy.projectsDetail.npm : pageCopy.projectsDetail.website} ↗</a>}{entry.data.repositoryUrl && <a href={entry.data.repositoryUrl} target="_blank" rel="noopener noreferrer">{pageCopy.projectsDetail.github} ↗</a>}</>}{!isWork && entry.data.paperUrl && <a href={entry.data.paperUrl} target="_blank" rel="noopener noreferrer">{pageCopy.projectsDetail.systemDesignPaper} ↗</a>}</div><h1>{entry.data.title}</h1><p class="article-dek">{entry.data.description}</p><AuthorByline locale={locale} /><TagList tags={entry.data.tags} locale={locale} indexableTags={indexableTags} class="article-tags" />{(parentEntry || companionEntries.length > 0 || pairedResearchEntries.length > 0) && (
+    <div class="paired-links">
+      {parentEntry && (
+        <p class="paired-links-row">
+          <span class="paired-links-label">{pageCopy.projectsDetail.parentProjectLabel}</span>
+          <a href={projectUrl(parentEntry.id, locale)}>{parentEntry.data.title}</a>
+        </p>
+      )}
+      {companionEntries.length > 0 && (
+        <p class="paired-links-row">
+          <span class="paired-links-label">{pageCopy.projectsDetail.companionsLabel}</span>
+          {companionEntries.map((companion, idx) => (
+            <>{idx > 0 && <span aria-hidden="true"> · </span>}<a href={projectUrl(companion.id, locale)}>{companion.data.title}</a></>
+          ))}
+        </p>
+      )}
+      {pairedResearchEntries.length > 0 && (
+        <p class="paired-links-row">
+          <span class="paired-links-label">{pageCopy.projectsDetail.pairedResearchLabel}</span>
+          {pairedResearchEntries.map((paper, idx) => (
+            <>{idx > 0 && <span aria-hidden="true"> · </span>}<a href={researchUrl(paper.id, locale)}>{paper.data.title}</a></>
+          ))}
+        </p>
+      )}
+    </div>
+  )}</header>{workCover ? <figure class="project-hero work-cover"><img src={workCover} alt={pageCopy.projectsDetail.coverAlt(entry.data.title)} width={workCoverSize?.width} height={workCoverSize?.height} decoding="async" /></figure> : isWork ? <div class="work-cover-placeholder" aria-hidden="true"><span>《{entry.data.title}》</span><em>{pageCopy.projectsDetail.coverPlaceholder}</em></div> : entry.data.hero && <figure class="project-hero"><img src={entry.data.hero.src} alt={entry.data.hero.alt} width={heroSize?.width} height={heroSize?.height} decoding="async" />{entry.data.hero.caption && <figcaption>{entry.data.hero.caption}</figcaption>}</figure>}<div class="article-body">{hasOutline && <TableOfContents headings={headings} locale={locale} />}<div class="prose"><Content /></div></div><DiagramLightbox locale={locale} />{entry.data.support && <TipCard locale={locale} variant="project" />}<ShareRow locale={locale} title={entry.data.title} url={shareUrl} type="project" /><RssSubscribe locale={locale} />{(previousProject || nextProject) && <nav class="post-pagination" aria-label={ui.postNav.prev || ui.postNav.next}><div class="pagination-col">{previousProject && <a class="prev" href={projectUrl(previousProject.id, locale)}><span class="nav-label">{ui.postNav.prev}</span><span class="nav-title">{previousProject.data.title}</span></a>}</div><div class="pagination-col">{nextProject && <a class="next" href={projectUrl(nextProject.id, locale)}><span class="nav-label">{ui.postNav.next}</span><span class="nav-title">{nextProject.data.title}</span></a>}</div></nav>}<Comments lang={locale} />{relatedEntries.length > 0 && <RelatedEntries items={relatedEntries} locale={locale} />}</article>
 </BaseLayout>

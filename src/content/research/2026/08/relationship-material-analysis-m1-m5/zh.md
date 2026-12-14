@@ -23,6 +23,7 @@ citationUrls:
   - "https://psycnet.apa.org/record/2002-11678-004"
   - "https://doi.org/10.1111/phpe.12046"
   - "https://doi.org/10.1037/rev0000111"
+relatedProjects: [2026/09/relation-forge]
 ---
 
 **版本：** 0.1（工作稿）

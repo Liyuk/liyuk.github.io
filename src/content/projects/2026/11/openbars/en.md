@@ -16,6 +16,7 @@ repositoryUrl: https://github.com/Liyuk/openbars
 draft: false
 tags: [open-source, python, data, time-series]
 translationKey: 2026/11/openbars
+highlight: "Open source · Local market data"
 ---
 
 When I started building a quantitative backtesting and stock-screening system, I thought I would keep data collection, strategies, and factors in one project. Later, I realized I did not need as much data as I had expected. Daily bars from public sources were enough for many backtests. Most of the work came after downloading them: why two sources disagreed on the same session, whether a stock had changed tickers, how to align prices after a split, and which sessions were missing from each daily update.
