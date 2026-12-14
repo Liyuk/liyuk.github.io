@@ -1,6 +1,13 @@
 import { contentSlug } from './content-paths.ts';
-import { isoDate } from './format-dates.ts';
 import { publishedDate } from './timeline.ts';
+
+/** YYYY-MM-DD from the UTC calendar day (stable across build time zones). */
+function utcIsoDate(date: Date): string {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 export const BLOG_REPO_URL = 'https://github.com/Liyuk/liyuk.github.io';
 
@@ -133,7 +140,7 @@ export function buildBibtexCitation(entry: ResearchMetaEntry, canonicalUrl: stri
     `  title        = {{${escapeBibtex(entry.data.title)}}},`,
     `  year         = {${year}},`,
     `  howpublished = {\\url{${canonicalUrl}}},`,
-    `  note         = {${escapeBibtex(`${versionLabel}, ${entry.data.status}, ${isoDate(date)}`)}}`,
+    `  note         = {${escapeBibtex(`${versionLabel}, ${entry.data.status}, ${utcIsoDate(date)}`)}}`,
     `}`,
   ].join('\n');
 }
