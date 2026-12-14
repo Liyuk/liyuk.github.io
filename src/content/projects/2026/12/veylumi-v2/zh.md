@@ -1,109 +1,105 @@
 ---
-title: "Veylumi V2：从 AI 美妆原型重写成双区色号库与平替工作台"
-seoTitle: "Veylumi V2：双区彩妆色号库、CIELAB 平替与化妆包复用工具"
-description: "记录 Veylumi 从 V1 三端原型重写为 V2（v2.0.0–v2.4.0）的过程：收敛 80% 美妆实用与 20% 面周协调、68 品牌 477 SKU 双轨商品库、CIELAB 平替、化妆包复用与 PAO 体检，以及尚未强化的三块 AI 能力。"
+title: "Veylumi V2：把跑偏的商品库，拉回按眼型和博主视频学化妆"
+seoTitle: "Veylumi v2.5：分区化妆教程、5 区分析与平替工具"
+description: "从 8 月初版回溯到 v2.5.0：记录 Veylumi 如何从 68 品牌、477 SKU 商品库的跑偏里收手，回归「5 区本地分析 + 核心博主合辑 → 局部特征匹配 → 化妆包复用与平替」的完整重写。"
 locale: zh-CN
 translationStatus: original
 translationKey: 2026/12/veylumi-v2
 createdAt: 2026-12-14
 publishedAt: 2026-12-14
+updatedAt: 2026-12-14
 status: active
 repositoryUrl: https://github.com/Liyuk/veylumi
 paperUrl: https://liyuk.github.io/veylumi/
 hero:
   src: /images/projects/veylumi-v2/home-hero.webp
-  alt: "Veylumi V2 公开官网首页截图，展示浅粉冰白首屏、三步演示入口、日韩试色预览卡以及顶部的双区与语言切换栏。"
-  caption: "Veylumi V2 L1 首页（摄于 v2.2.0 阶段）：把逛色号库、查平替和一图上手搬到登录墙之前。"
+  alt: "Veylumi v2.5 官网首页截图，顶栏首屏优先突出化妆教程与妆风灵感，下方衔接 5 区采样指引和在售色号库"
+  caption: "Veylumi v2.5 首页：把「先学适合自己五官的手法」放到购买色号之前"
 draft: false
 tags: [product, beauty, ai, privacy, seo, static-site]
-primaryQuery: "Veylumi V2 彩妆色号库 平替工具"
+primaryQuery: "Veylumi 化妆教程 局部特征匹配"
 searchIntent: project
-relatedQueries: ["CIELAB 色差彩妆平替", "中美双区彩妆色号对比", "化妆包复用与 PAO 保质期管理", "程序化彩妆平替页静态生成"]
+relatedQueries: ["新手分区化妆教程与博主合辑", "内双肿眼泡眼影怎么画", "CIELAB 化妆品色号平替计算", "本地 Canvas 肤色采样隐私"]
 ---
 
-[GitHub 仓库](https://github.com/Liyuk/veylumi) · [在线体验站](https://liyuk.github.io/veylumi/) · [v2.4.0 发布说明](https://github.com/Liyuk/veylumi/releases/tag/v2.4.0) · [V1 原型记录](/projects/2026/08/veylumi/)
+[GitHub 仓库](https://github.com/Liyuk/veylumi) · [在线站点](https://liyuk.github.io/veylumi/) · [V1 阶段记录](/projects/2026/08/veylumi/) · [v2.5.0 回归 PR #3](https://github.com/Liyuk/veylumi/pull/3)
 
-回看 8 月做的那版 [Veylumi V1](/projects/2026/08/veylumi/)，问题挺明显的：一打开页面先挡一道登录框，仓库里拖着 Web、iOS 和 Android 三端骨架，还顺手预留了全身穿搭和尺码表单；可真点进去看，商品只有几条写死的静态样例，用户看完一次模拟 AI 分析报告，就想不起来第二天为什么还要再点开它。
+做这个项目最初的原因很简单：学化妆时最难的从来不是买不到网红同款，而是坐到镜子前面不知道手该怎么落笔。单眼皮、窄内双、中庭偏长或者两颊容易泛红，照搬别人的通用步骤大概率画脏或卡粉。看视频学又很碎——底妆要去 B站找程十安、骨相修容看毛戈平、清透打底和玻璃唇要去 YouTube 翻 Jung Saem Mool 和 PONY，同一个盘子买回来，第二天还是想不起来博主在视频第三分钟讲过的刷具角度。
 
-这次从 `v2.0.0` 改到 `v2.4.0`，我把顺序彻底倒了过来，先盯住两个具体问题：从每天化妆或帮伴侣挑化妆品的人来看，到底什么功能真的用得上、会反复回来用？如果先把真实商品和色号库立住，顺着它能长出哪些不用靠模型碰运气就能用得稳的工具？
+尴尬的是，我自己却在重写路上连着跑偏了两次。
 
-做到后面我也更确定了一件事：妆容生成和妆容教学，最后还是得落回到具体商品上。如果推荐的眼影、腮红或唇釉在手边化妆包里找不到对应件，也不知道自己所在市场（中国大陆或美国）的官方渠道有没有卖、多少钱、哪支平替最接近，那整套妆容步骤还是停在“给你几张好看参考图”，照着画依然无从下手。
+8 月份写 [Veylumi V1](/projects/2026/08/veylumi/) 时做得太粗糙。点开页面先撞上一堵登录墙，仓库里还硬塞着 Web、iOS、Android 三套骨架和没填完的全身穿搭尺码表，里面只有几件写死的示例商品。拿张照片跑完一段像模板拼出来的皮肤分析报告，用户关掉浏览器以后就再也不会回来。
 
-## 先做减法：把范围收进 80% 美妆实用与 20% 面周协调
+到今年 12 月动手推翻重写（`v2.0.0` 一路做到 `v2.4.0`），我原本想补足最缺的“真实现货底座”，结果越做越上瘾：先是接通 Shopify 门店直采和官网专柜核验，把数据库扩到了 68 个品牌、213 个系列和 477 个在售单品（SKU）；紧接着又补了 CIELAB $\Delta E_{76}$ 色差排序、开封保质期（PAO）提醒、本地 Canvas 试色取色器，甚至为 157 个彩妆系列生成了程序化平替对比矩阵页和 `llms.txt`。技术上跑得很顺，可等 `v2.4.0` 截图拍完再回头审视整套站点，问题一下就暴露出来了：**它变成了一个精致的“彩妆选品与平替比价工作台”，而我最想做的详尽化妆教学、不同妆风的直观感受、核心美妆博主的分类视频整理，反而被挤进了小角落。**
 
-动手重写 V2 时，最先改的是入口门槛和产品边界，还没轮到模型。
+所以我在仓库里单独开了 [Issue #2](https://github.com/Liyuk/veylumi/issues/2)，趁着这次整理版本把 `v2.5.0` 的主干动线彻底扭回来：
 
-第一刀是把“必须先登录”的前置门槛拆掉，改成 **L1 / L2 / L3 公开站点 + 登录态个人工作台**。现在访客不登录就能逛官网首页 `/`、一图上手指南 `/how-it-works`、双区产品库 `/catalog`、CIELAB 平替实验室 `/shade-lab`、平替全库 `/dupes` 以及全量单品和妆风详情页；只有需要保存个人化妆包、手账历史或本地试色结果时，才免密进入打上 `noindex` 的 `/workspace` 或 `/studio`。
-
-第二刀是砍掉全身穿搭和体型表单，把产品重心收成 **80% 美妆实用 + 20% 面周协调**。日常上完底妆和唇颊后，真正贴着脸影响整体观感的，主要是上衣领口颜色、耳饰、项链、发饰、镜框和随身包袋，而不是裤长或鞋码。所以 V2 在 `v2.4.0` 把面周配饰重构成了互斥且穷尽（MECE）的 5 个空间区、13 个正交子类（`earring`、`necklace`、`hairwear`、`eyewear`、`bag`），配合工作台里的 7 色上衣领口实时布片切换，联动调整唇颊饱和度与金属冷暖建议。
-
-视觉上也从 V1 偏沉的暖米陶土换成了浅粉冰白的清透色调，不过在平替实验室和双色拼接框里故意留了一条死规矩：所有色块对比卡片内部强制垫 `#ffffff` 纯中性白底与纯平色块，防止页面整体偏粉的背景把人眼带偏。
-
-![Veylumi V2 双区真实产品与平替库页面，展示 9 类彩妆筛选、产地与本地官旗过滤以及产品适配度卡片](/images/projects/veylumi-v2/catalog.webp)
-*双区产品库支持按彩妆大类与细分品类、品牌产地、肤质和「只看本地官方在售」实时筛选；到 `v2.4.0` 已扩容至 213 个系列、477 个在售色号。*
-
-## 顺着 477 SKU 真实商品库长出来的四块能力
-
-当底层数据不再是几条测试 JSON，而是有真实官方图、变体 ID、价格、渠道状态和 CIELAB 坐标的商品目录时，很多原本要硬写规则或让模型猜的功能，都可以变成确定性计算：
+**先看化妆教程（5 区本地诊断 + 博主合辑） → 再对上自己的局部五官与妆风体感 → 最后才落到化妆包复用和克制的商品推荐。**
 
 ```mermaid
 flowchart LR
-    S["Dual-Track Catalog Scripts (Shopify 434 + Curated 43)"] --> DB["Verified Catalog (68 Brands / 213 SPUs / 477 SKUs)"]
-    DB --> ENG["Domain Engine (CIELAB Delta E76, Vanity-First, PAO, MECE 5-Zone)"]
-    DB --> SEO["Static SEO / GEO / AEO Build (385 Routes, 157 /dupes, llms.txt)"]
-    ENG --> WEB["Static Web Workbench (Zero-Upload Canvas & localStorage)"]
-    ENG -. "Optional Local Full-Stack" .-> API["Local Node API & BYOK Vision / Image Edit"]
+  T["8 Zone Lessons x 12 Creators (32 Clips)"] --> E["teaching-engine Feature Ranking"]
+  C["Browser Canvas 5-Zone Sampling (Zero Upload)"] --> E
+  E --> L["Look Feel Comparison & Zone Diagrams"]
+  L --> P["Vanity-First Shade Reuse"]
+  P --> S["68 Brands / 477 SKUs CIELAB Dupes"]
 ```
 
-### 双轨采集的 477 个中美真实色号
+## 把课程、博主合辑和“翻车怎么救”搬到前排
 
-`scripts/catalog/` 下保留了可复现的数据抓取与校验管线：Track 1 直接拉取各品牌官方 Shopify `/products.json`（目前 434 个 SKU，增量拉取时按 `--only-missing` 保留既有 ID `1..191` 兼容深链，并处理韩元等币种的 `priceScale` 换算）；Track 2 补齐官网专柜核验条目（43 个 SKU，涵盖 Estée Lauder Double Wear、Giorgio Armani Luminous Silk、NARS 大白饼、Dior、YSL、Charlotte Tilbury 等）。截至 `v2.4.0`，全库一共 **68 个品牌、213 个系列（157 个彩妆 + 56 个面周配饰）、477 个在售色号（410 彩妆 + 67 配饰）和 16 篇跟练教程**，官网实拍图覆盖率 100%，美国区 477 项全量支持本地官方直购，中国大陆区有 224 项支持本地官旗现货、其余标出跨境参考价。
+做完减法后，我在顶栏 `SiteHeader` 里把「[化妆教程](https://liyuk.github.io/veylumi/tutorials)」和「妆风灵感」直接放到了「首页」右侧，产品库、平替实验室和平替全库往后退。
 
-### CIELAB $\Delta E_{76}$ 同细分平替与 157 个对比矩阵页
+整套教学内容放在 `scripts/tutorials/` 管线下独立维护，构筑出 [packages/catalog/tutorials-curriculum.json](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/packages/catalog/tutorials-curriculum.json)，不再把教程零散地挂在商品页底下当陪衬：
 
-410 个彩妆色号全部算出了 CIELAB（`L*, a*, b*`）坐标并补齐了 `subCategory` 细分标签。在 `/shade-lab` 找平替时，眼线只匹配眼线、散粉只匹配散粉、定妆喷雾只匹配定妆喷雾（只有同细分池为空时才回退同大类），并在纯白底上用零缝隙拼接框直接对照。到 `v2.2.0`–`v2.4.0`，系统把这层数据直接静态预渲染成了 `/dupes` 全库和 **157 个独立的 `/dupes/[spuId]` 平替矩阵页**，顶部用两句话直接给出最接近色号、$\Delta E_{76}$ 数值和本区差价，配合 `sitemap.xml`（381 条公开 URL）、8 类 JSON-LD Schema 以及 `llms.txt` / `llms-full.txt`，让搜索引擎和 AI 回答都能直接读到结构化结论。
+- **8 节分区结构课**：按真实上妆顺序拆成底妆打底、遮瑕提亮、眉部结构、眼部消肿、眼线细节、腮红修容、唇妆氛围和早八 5 分钟通勤，一共拆出 25 步带精准用量的动作说明（比如底妆起手只用半泵在手背刮薄、腮红落点停在鼻翼水平线以上）。
+- **12 位核心博主 32 条视频切片合辑**：涵盖 B站、小红书和 YouTube 上的毛戈平、程十安、唐毅、春楠、深夜徐老师、Jung Saem Mool、PONY、Risabae、Dear Peachie、Haley Kim、Lisa Eldridge 与 Ali Andreea。每条卡片不只放一个主页链接了事，而是直接标明“卡第几分钟看哪个手法”“适合内双还是圆短脸”，并配有针对性摘要。
+- **翻车即救比只教正确步骤更有用**：8 节课合起来整理了 16 组新手常见症状和立刻能救回来的动作，比如鼻翼刚涂完一小时就起皮，先拿棉签蘸一滴轻薄乳液轻轻滚掉卡粉边缘，等皮肤表面半干再用干净粉扑余粉轻拍回去，而不是硬刷第二层粉底。
 
-![fwee 唇颊两用布丁膏的程序化平替对比矩阵页，顶部展示直接结论卡片与 ΔE76 跨品牌对比表](/images/projects/veylumi-v2/dupes-matrix.webp)
-*157 个程序化平替对比矩阵页之一：顶部直接给出最接近跨品牌替代色号与价差，下方支持按系列内原色号与本地直购条件筛选。*
+抓视频合辑时我克制了一下，没有在构建期硬写高并发网页爬虫去强抓小红书或 B站播放页正文。那类站点有反爬和风控拦截，硬抓只会让 CI 构建动辄超时失败。现在的脚本把博主名录、关键时间戳和对应局部特征沉淀在受版本控制的 [`creators.mjs`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/scripts/tutorials/creators.mjs) 与 [`curriculum.mjs`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/scripts/tutorials/curriculum.mjs) 里，再通过 `tutorials:fetch -- --dry-run` 校验 44 条创作者和合辑入口的可达性，并把每个关联单品 ID 对齐进 `catalog.json`。
 
-![CIELAB 平替实验室页面，展示基准色号选择、ΔE76 计算结果与日韩/欧美跨品牌替代对比](/images/projects/veylumi-v2/shade-lab.webp)
-*CIELAB 平替实验室：按色差 ΔE76、明度与红黄倾向拆解差距，并支持从其他页面通过 URL 参数直接带入比对色号。*
+![Veylumi 化妆教程中心截图，上方是五官局部特征筛选器，下方对应排序后的分区课程卡片与博主合辑](/images/projects/veylumi-v2/tutorials-hub.webp)
+*`/tutorials` 教程中心：点选内双、中庭偏长或淡浓颜对比度后，8 节分区课与 32 条博主演示会按适配度重新排列。*
 
-### Vanity-First 化妆包复用与补购预算
+点进任意一节单课详情页（例如 [眼部消肿课 `/tutorials/eye-shaping`](https://liyuk.github.io/veylumi/tutorials/eye-shaping)），最先看到的是极简工具包、带用量的步骤卡和交互式五官适配图解，拉到页面最底下才是“课后可先看看化妆包里有没有同类质地”的产品衔接区。哪怕手里零预算不买任何新品，这页课程也能独立看完练完。
 
-很多人不愿再打开美妆推荐工具，是因为它每次都恨不得让你重新买一整套新化妆品。`v2.1.0` 起，我在 [`packages/domain/look-engine.ts`](https://github.com/Liyuk/veylumi/blob/main/packages/domain/look-engine.ts) 里加入了 `prioritizeVanity`：用户可在「我的空间」的化妆包管理里即时搜索全库 477 个色号（或自行录入库外自用单品），标记为「真爱空瓶（`holy-grail`）」和「手边已有（`owned`）」的单品在生成整套妆容时会获得 `+180` 与 `+150` 的高权重，同时保留之前标过的避雷标签（例如 `too-yellow` 会继续降权同方向高黄调色号）。生成结果直接标出哪些步骤可以拿手边现有件直接用、哪些需要新买，把预算从“整套原价”拆成 **“已有 N 件 · 仅需补购多少钱”**，并支持极速 3 步与完整 8 步切换、单槽位换款和 `1080×1350` PNG 妆卡导出。
+![Veylumi 单节眼妆教程详情页截图，展示步数、精准用量提示与眼型落笔图解](/images/projects/veylumi-v2/tutorial-lesson.webp)
+*单节课程详情页先把每一步该用多少、容易在哪画脏讲清楚，工具和相似色单品只放在最后收尾。*
 
-![AI 妆造台界面，展示无图直出、示例模特与拍照三种入口、七色领口选择、化妆包复用开关及生成的完整妆容卡](/images/projects/veylumi-v2/studio.webp)
-*AI 妆造台：支持开启「优先用化妆包已有单品」，按 7 种上衣领口和 3/8 步模式实时重算搭配清单与补购预算。*
+## 本地 5 区采样与“写得不虚”的局部匹配
 
-### PAO 开封卫生期体检与本地 Canvas 试色取色器
+回到拍照分析这块，很多美妆页的所谓“AI 分析”停在很虚的层面：拍一张照，吐出一句“你是暖黄皮”，接下来就急着甩五个粉底购买链接。
 
-`v2.3.0` 补上了日常化妆包真正会用到、但很少在在线工具里见到的两个小功能。一个是按品类区分的 PAO（开封后保质期）评估：眼周液体类（睫毛膏、眼线、打底）按 `6M` 算，底妆、遮瑕、液体腮红、唇蜜、润唇膏和定妆喷雾按 `12M` 算，固体唇膏 `18M`，干粉类 `24M`；一旦记入开封年月，临期或过期时可以直接点按钮跳转找同细分平替补货。另一个是浏览器本地 Canvas 试色取色器：选一张自己的手臂试色图，在内存 `<canvas>` 上点选 `7×7` 像素均值抓出 Hex 和底调倾向，马上反查库里最接近的可购色号；图片绘入画布后立刻 `URL.revokeObjectURL` 释放，原图既不写入 `localStorage` 也不上传服务器。
+在 `v2.5.0` 里，我改了浏览器端的 [`canvas-color.ts`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/apps/web/app/lib/canvas-color.ts)。本地静态模式下，页面不再只对着脸颊中央取一个均值，而是把载入内存 `<canvas>` 的图片切出 **额头 T 区、两颊苹果肌、眼下三角区、下颌边缘线和唇周** 五个区域分别算出 RGB 和 CIELAB 坐标。拿到这五个区的明暗落差（`underEyeDeltaL`）与红度高低（`cheekRednessDeltaA`）之后，就能推导出具体的减法提示——比如眼下只比面颊低 3.7 L* 时，提示“沿泪沟线窄范围提亮即可，把紧贴下睫毛的卧蚕位留白”，同时算出整张脸的浓淡颜对比度倾向。整个过程只在浏览器内存跑完，拿完坐标就调 `URL.revokeObjectURL` 丢弃原图，不写入服务器也不默认落盘。
 
-## 几处本来可以走另一条路的工程取舍
+光有颜色还不够，真正决定“眉毛挑多高、眼影铺多大范围”的，是用户的五官结构。纯粹的前端规则引擎很难伪造视觉骨骼关键点，所以我没有硬编一个假人脸识别模型去猜“你是单眼皮”，而是在教程中心和 Look Studio 加了一组直白的局部特征选择器（眼型、脸型与中庭比例、眉量、唇形、浓淡颜对比度）。选中之后，[`teaching-engine.ts`](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/packages/domain/teaching-engine.ts) 里的 `matchLocalTechniques` 会结合你这次选的妆风和上次练习复盘留下的卡点，动态决定先推哪三节课和哪几条视频。
 
-回顾整个 V2 重写，有三个地方本来可以做别的选择，当时也各自撞上了很具体的约束。
+Look Studio 的结果页也照这个顺序拆成了明明白白的三段：
 
-三端和单端之间，我把 V1 搭起来的 iOS 和 Android 骨架直接退役，收敛回了 Web-first。个人维护三端 UI 加上各自的状态同步测试，很快就会把精力耗在多端兼容上。更现实的是美妆选色和平替查询高度依赖链接直达和搜索入口：用户在小红书或搜索引擎里查一支口红的平替，点开网页就能看清色差和渠道价格，装一个 App 反而把转化卡在第一步。代价也很明确：Web 端做不到原生系统级相机管线，也没法用原生推送做 PAO 到期提醒，后面只能考虑导成 `.ics` 日历提醒来补。
+1. **第一段先看 5 区本地读数与妆风体感**：先知道自己五区明暗与红度，结合 `/looks/[styleId]` 里的光感对比度（低对比轻透伪素颜，还是强轮廓莓果唇重点），确认今天想画成什么气氛；
+2. **第二段紧跟匹配到你眼型和脸型的三节练习与博主视频**；
+3. **第三段才是产品清单**：默认勾选优先复用你化妆包里已有的色号（标出 `化妆包已有 · 直接用`），并且把「极速 3 步 / 完整 8 步」开关和「还需补购约多少元」的差额算在台面上。
 
-商品数据选在构建期生成静态 `catalog.json`，没有上实时电商比价爬虫，也没让大模型直接报色号。实时抓各家电商和专柜价，受限于反爬和 GitHub Pages 纯静态托管架构，延迟和失效率都扛不住；而把选品直接交给大语言模型口头推荐，只要提示词稍松，模型就会把已停产色号、编造出来的中文译名和根本买不到的跨境单品混在一起。把真实抓取和坐标计算锁进构建期的 `catalog.json`，前端只从这份经过核验的列表里确定性取数，就能把模型编造色号的问题挡在外面；代价是 477 个 SKU 仍然覆盖不到大量长尾或季节限定新品，价格也会随着时间推移和电商促销慢慢漂移，所以才必须在 `v2.3.0` 里补上“库外自定义单品”作为逃生口。
+![AI 妆造台截图，展示五官微调栏以及按三段顺序展示的 5 区 CIELAB 分区采样诊断卡](/images/projects/veylumi-v2/studio.webp)
+*Look Studio 上传自然光照后，会在浏览器本地输出面部五个区域的十六进制与 L* 读数，随后才展开定制化教学与产品列表。*
 
-优先级上先把确定性商品工具做实，而不是先押注更重的 AI 视觉能力。市面上大部分“AI 测脸型/测肤色”工具第一次玩很新鲜，但测完一次几乎不会回来第二次；而像 Findation、Temptalia 这类传统色号数据库虽然复访稳定，却主要停在单点查询，很少同时解决“中国大陆和美国各自哪个官方店能买到”“能不能先复用我化妆包里已有的那几支”以及“开封半年多的睫毛膏该换哪支”。先把复访的底盘搭在商品库和化妆包工作流上，工具才真正立得住。
+就连底部的「1 秒练后复盘」也借这轮一起重写了。以前勾一个“眼妆总画脏”，下一次生成只会微调几项打分权重；现在点击任何一项卡点标签（`eye-tricky`、`base-cakey`、`shade-off`），`getPracticeTroubleshooting` 会直接在按钮底下展开针对当前眼型的急救卡，给出具体原因、三步修改手势、对应博主救场演示时间戳以及直达课程页的按钮。
 
-## 现在跑到了哪一步，以及没强化的三块 AI 能力
+## 为什么这套 477 SKU 的商品和 ΔE 平替底座没有被删掉
 
-截至 `v2.4.0` 和最近的品牌视觉收尾，这套方案已经跑通了静态发布链路：仓库里有 **466 条** 中英双语词条（顺手修掉了 V1 遗留的 Web 端语言切换覆盖回弹问题，以及 `v2.1.0` 巡检发现的美国英文视图残留中文和人民币换算的问题），构建期输出 **385 个静态预渲染路由** 与 **381 条**公开 `sitemap.xml` URL，本地通过了 **21 组 74 项** `node --test` 单元与 SSR 集成测试，GitHub Actions 负责自动构建和部署到 GitHub Pages。
+动线拉回教学优先之后，前面 `v2.0`–`v2.4` 花精力打磨的数据底座反而找对了位置——它退到第三步去做“真实可查的工具箱”。
 
-不过这版并没有在 AI 本身的能力上下重手，有三块至今还是薄弱环节：
+我保留了全部 68 个品牌、213 个系列和 477 个双区核验 SKU（美妆 9 类 410 色 + 耳饰、颈饰、发饰、眼镜、包袋五区配饰 67 款），以及用纯白 `#ffffff` 内衬做底、按同子品隔离（定妆喷雾只比定妆喷雾、眼线只比眼线）的 CIELAB $\Delta E_{76}$ 平替实验室。因为学完一个妆面步骤之后，人最怕两件事：一是手头明明有相似质地的腮红或唇釉却被诱导重买；二是手边缺一支冷粉调膨胀色时，面对海外博主常用的小众色号不知道在自己所在的国内或北美官旗渠道能买哪款替代。把商品和 $\Delta E$ 放到教完手法、摸清化妆包之后，两件事刚好接在一起。
 
-1. AI 妆容分析还停在像素均值阶段。线上纯静态模式下的 [`canvas-color.ts`](https://github.com/Liyuk/veylumi/blob/main/apps/web/app/lib/canvas-color.ts) 只是把图片缩到 `160px`，对画面中央矩形区域（横向 `34%–66%`、纵向 `28%–62%`）过滤极端过暗过亮像素后求 sRGB 均值，再转成 CIELAB 估算冷暖底调和 `1–6` 深浅档位。它没有人脸关键点检测，也不分析眼型、眉形、面部留白或 T 区和两颊的肤质分区，更不能诊断你当前化好的妆容哪里出了问题；本地服务端保留的 [`openai-vision-provider.mjs`](https://github.com/Liyuk/veylumi/blob/main/services/api/server/openai-vision-provider.mjs) 也还是 V1 延续的基础结构化 Prompt。
-2. AI 妆容教学还是静态规则挂载。现在库里有 16 篇结构化教程和 3 步/8 步手法文案，练后打卡（顺手、眼影晕不开、底妆卡粉、色号偏黄）只会在下一轮推荐里调整规则权重，既没有结合具体用户的五官比例生成因人而异的落笔范围，也没有“化完拍一张自查，再由 AI 指出哪边晕染过重或眉尾偏低”的互动纠偏。
-3. AI 妆容效果预览几乎还没落地。线上 Look Studio 里那张预览图，目前只是 [`look-preview-svg.ts`](https://github.com/Liyuk/veylumi/blob/main/apps/web/app/lib/look-preview-svg.ts) 画出来的抽象矢量轮廓和四色圆点示意图，明确标了“非照片级试妆”。虽然本地后端代码里留了 [`image-edit-provider.mjs`](https://github.com/Liyuk/veylumi/blob/main/services/api/server/image-edit-provider.mjs) 调 `gpt-image-2` 接口，但它还停在 V1 阶段，没有跟当前步骤选中的具体 SKU 色号、CIELAB 坐标和质地（水光、柔雾、细闪）做绑定，也还没解决高延迟、单次成本、人脸身份漂移和“原图零上传”承诺之间的矛盾。
+![fwee 布丁膏程序化平替对比矩阵页截图，对比表格与原色参考卡保持纯白背景以展示 CIELAB ΔE76 距离与中美官旗对比价格](/images/projects/veylumi-v2/dupes-matrix.webp)
+*对比表格与原色参考卡保持中性纯白 `#ffffff` 底色，避免顶部浅粉色卡片的视觉氛围干扰色相差判断。*
 
-这三块要怎么在端侧算力、隐私边界和商品库一致性之间往下推，我已经在仓库里单开了一个讨论 Issue，方便后续继续讨论取舍：[Discussion: V3 方向探讨 — 强化 AI 妆容分析、互动式妆容教学与可控试妆效果预览](https://github.com/Liyuk/veylumi/issues/1)。
+顺带把早先几个很实际的小毛病也一并消掉了：统一 `StyleDNA` 读写链路，顶部中英文与 `CN ¥` / `US $` 切换在切页和刷新后都不再回滚；个人化妆包里开放全库 477 个 SKU 检索，按眼周湿品 `6M`、底妆 `12M`、干粉 `24M` 计算开封 PAO 提醒，也支持用本地臂试色图通过 7×7 邻域 `SwatchEyedropper` 取色录入库外自有单品。
 
-## 这套系统不做什么
+## 工程取舍与还没做完的 V3 部分
 
-Veylumi V2 不做全身穿搭、体型与尺码建模，不做医疗或皮肤病诊断，也不提供实时全网电商爬虫比价。
+有几个在取舍边界上的决定，代码里已经确定下来了：
 
-线上 [GitHub Pages 版本](https://liyuk.github.io/veylumi/) 可以免登录、零配置直接浏览全量单品与平替矩阵、运行本地 Canvas 光色采样和试色取色，个人化妆包与历史手账保存在浏览器的 `localStorage` 里；如果你需要运行本地后端的乐观锁持久化、SSE 分析队列以及自备 OpenAI 兼容 Key（BYOK，只暂存于浏览器当前标签页 `sessionStorage`）的多模态视觉体验，需要克隆仓库后在本地同时启动 `npm run api:local` 与 `npm run dev`。
+- **只保留 Web 单一载体**：删掉了 V1 仓库里的 iOS 和 Android 骨架。借助 Next.js 16 + Vinext 静态预渲染导出全部 394 个页面（`sitemap.xml` 390 条公开 URL，个人工作台、画室与后台管理页 `/admin` 全部标 `noindex`），手机浏览器打开就是可用形态。桌面 `1440×900` 与 `390×844` 移动端的 Playwright 端到端回归测试覆盖了从官网首页、教程中心筛选、课程细节到画室传图分析、5 区诊卡展开和 `eye-tricky` 急救弹出的全链路，确保零横向溢出且零控制台报错，78 项 `node --test` 单测与 SEO/SSR 检验目前全部通过。
+- **把高算力 AI 识别边界讲清楚**：写 V2 回顾时，我一度在仓库开了 [Issue #1](https://github.com/Liyuk/veylumi/issues/1) 来追问自己到底哪些地方偷了懒。`v2.5.0` 虽然把流程顺成了“教程 + 5 区分析 → 局部匹配 → 商品”，并同步更新了 [BYOK 视觉提示词](https://github.com/Liyuk/veylumi/blob/feat/v2.5-teaching-first/services/api/server/openai-vision-provider.mjs)，但静态 GitHub Pages 版本依然无法凭单张照片精准算出骨相轮廓与五官关键点间距，也没有渲染逼真的分区试妆叠加图——这些在 [Issue #1](https://github.com/Liyuk/veylumi/issues/1) 里留作 V3 要啃的真问题，在技术条件没跑稳前，宁愿让用户点选眼型和比例，也不拿糊弄人的随机输出凑数。
+
+如果让我给自己做个阶段小结，V1 像一套急着展示全能力的黑盒演示，V2 前半段像一份写给产品经理和爬虫工具看的商品说明书，直到 `v2.5.0`，它才比较像一个学化妆时自己真愿意打开照着画的笔记工具。
