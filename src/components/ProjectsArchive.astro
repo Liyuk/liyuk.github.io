@@ -6,7 +6,7 @@ import { contentUrl, projectUrl } from '../lib/content-paths.ts';
 import { isoDate } from '../lib/format-dates.ts';
 import { publishedIn } from '../lib/content-model.ts';
 import { publishedDate } from '../lib/timeline.ts';
-import { PAGE_SIZE, paginateList } from '../lib/pagination.ts';
+import { PROJECTS_PAGE_SIZE, paginateList } from '../lib/pagination.ts';
 import {
   getProjectPreview,
   getProjectWebsiteLabel,
@@ -29,7 +29,7 @@ const prefix = locale === 'en' ? '/en/projects/' : '/projects/';
 const { items, currentPage, totalPages, prevUrl, nextUrl } = paginateList(
   primaryProjects,
   page,
-  PAGE_SIZE,
+  PROJECTS_PAGE_SIZE,
   prefix,
 );
 const titleSuffix = currentPage > 1 ? ui.pagination.pageTitleSuffix(currentPage) : '';

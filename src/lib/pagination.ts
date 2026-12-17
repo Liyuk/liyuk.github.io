@@ -8,6 +8,9 @@
 // URL has no `/page/1/` suffix.
 
 export const PAGE_SIZE = 20;
+// The Projects Showcase uses client-side status filters on a 2-column grid, so keep
+// a higher page size before spilling older or archived projects onto /projects/page/2/.
+export const PROJECTS_PAGE_SIZE = 48;
 
 export interface PageSlice<T> {
   items: T[];
