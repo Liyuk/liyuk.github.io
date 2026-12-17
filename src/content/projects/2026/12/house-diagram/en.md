@@ -1,7 +1,7 @@
 ---
-title: "house-diagram: Goal-Driven Capability House Compiler and SVG Linter"
+title: "house-diagram: Capability House Compiler and Standalone SVG Linter"
 seoTitle: "house-diagram: Capability House & SVG Linter"
-description: "Compiles capability-house YAML specs into self-contained desktop and 375px mobile SVGs plus canonical Mermaid, paired with a zero-browser SVG linter for CJK overflow, collisions, CSS typos, and mobile legibility."
+description: "Compiles capability-house YAML specs into self-contained desktop and 375px mobile SVGs plus canonical Mermaid, paired with a browserless SVG linter for CJK overflow, collisions, CSS typos, and mobile legibility."
 primaryQuery: "capability house diagram svg linter"
 searchIntent: project
 relatedQueries: ["svg text overflow linter", "cjk svg diagram layout", "mobile responsive svg diagram", "architecture capability map dsl"]
@@ -19,59 +19,64 @@ tags: [open-source, typescript, systems-design, developer-experience, ai]
 translationKey: 2026/12/house-diagram
 ---
 
-Diagramming tools tend to fail at opposite ends when you write architecture docs and technical essays. When I introduced the "capability house" layout in [Letting Differences Stop at the Configuration Layer](/en/writing/2026/08/configuration-driven-multi-domain-platform/) (a roof stating the design goal and tension, responsibility layers with module classifications underneath, and an invariant bar along the bottom), Mermaid and D2 routed arbitrary boxes well enough, yet nothing stopped the roof from echoing a blank title like "System Architecture," nothing dropped empty side rails instead of padding them for symmetry, and nothing kept Chinese and English versions structurally aligned. Switching to hand-authored or LLM-generated SVG posters fixes the layout control, only to let quieter defects slip through: mixed CJK strings with `—`, `→`, `□`, or `「」` spilling past card borders, CSS typos like `class="node-name-name"` silently breaking `text-anchor: middle`, Google Fonts `@import` rules blocked inside `<img>`, and `960px` desktop diagrams shrinking to unreadable `3.5px` text on a `375px` phone screen.
+When an LLM generates an architecture SVG directly, the output often looks neat at first glance, then breaks in four specific ways once you render it inside a blog or docs site. First, mixed CJK text and punctuation spill past card borders: width estimators frequently treat East Asian Ambiguous-Width symbols such as `—`, `→`, `□`, and `「」` as Latin glyphs at `0.55em` instead of their actual `~0.98em` advance, so the trailing characters clip outside the right edge. Second, a hand-edited or generated CSS class typo such as `class="node-name-name"` triggers no browser error, yet silently drops `text-anchor: middle`. Text anchored at `x + width / 2` suddenly starts painting left-aligned from the center line and collides with the card boundary. Third, many SVGs drop a Google Fonts `@import` rule inside `<defs><style>`. That works when SVG is inlined into HTML, then breaks once a site embeds the file through an `<img>` element, because browsers block external network fetches inside image contexts and fall back to unmeasured local fonts that wrap into neighboring boxes. Fourth, and easiest to miss on a desktop monitor, a `960px` or `1080px` wide poster scaled onto a `375px` phone screen shrinks `9px` to `11px` labels down to roughly `3.5px`, making the text unreadable.
 
-I built [house-diagram](https://github.com/Liyuk/house-diagram) (`v1.3.0`, MIT) alongside a [zero-server static playground](https://liyuk.github.io/house-diagram/) to close both halves of that gap. It compiles declarative capability-house YAML or JSON into self-contained desktop posters, `375px` mobile reflow SVGs, and canonical Mermaid `flowchart TB` sources, and ships a standalone, browserless visual SVG linter that catches overflow, collisions, and mobile legibility failures on any SVG and rescues broken diagrams back into editable specs.
+I ran into the structural side of this when drawing "capability house" diagrams in [Keeping Differences at the Configuration Layer](/en/writing/2026/08/configuration-driven-multi-domain-platform/): a roof stating the design goal and tension, horizontal layers grouping capabilities underneath, and an invariant strip along the bottom. Mermaid and D2 can wire arbitrary boxes, yet neither stops a roof from repeating a blank `"System Architecture"` title, stops an author from padding empty side rails with dummy blocks for symmetry, or catches Chinese and English diagrams drifting out of sync across revisions. I built [house-diagram](https://github.com/Liyuk/house-diagram) (`v1.3.0`, MIT) alongside a static [browser playground](https://liyuk.github.io/house-diagram/) to handle both halves: it compiles declarative YAML or JSON specs into deterministic desktop posters, `375px` mobile reflow SVGs, and canonical Mermaid `flowchart TB`, and pairs that compiler with a standalone browserless SVG linter that catches overflow, collisions, and mobile legibility failures on any external SVG and rescues broken diagrams back into editable specs.
 
-## Architecture and design decisions
+## Why hand-tuned glyph tables beat launching Chromium at compile time
 
-The codebase keeps semantic validation, deterministic box layout, dual-target emission, and geometry auditing separate. Because `src/dsl/`, `src/compiler/`, and `src/linter/` use zero Node built-ins, the Node 24 CLI and the browser playground execute the exact same code:
+The most accurate way to measure SVG text boxes is to launch headless Chromium during compilation and read `text.getBBox()` directly from the DOM, the route `eraser-diagrams` takes. Real engine metrics are exact, but two constraints rule that out here: CI and local CLI runs would carry a ~300 MB browser binary, and a static GitHub Pages playground has no server where a headless browser could run.
 
-```mermaid
-flowchart TB
-  SPEC["YAML / JSON House Spec"] --> VAL["Semantic Validator & Parity Check"]
-  VAL --> LAYOUT["CJK + Ambiguous-Width Layout Engine"]
-  LAYOUT --> SVG_D["Desktop Poster SVG (1080px, img-safe)"]
-  LAYOUT --> SVG_M["Mobile Reflow SVG (375px, >=10.5px)"]
-  VAL --> MMD["Canonical Mermaid flowchart TB"]
-  EXT_SVG["Any External or Hand-Edited SVG"] --> LINT["Standalone Visual SVG Linter"]
-  EXT_SVG --> REPAIR["extractHouseSpecFromSvg / CLI repair"]
-  REPAIR --> SPEC
-  SVG_D --> LINT
-  SVG_M --> LINT
-  SPEC -.-> LINT
-  LINT --> REPORT["JSON Diagnostics + Repair Hints"]
-```
+Because `src/dsl/`, `src/compiler/`, and `src/linter/` avoid Node filesystem and process APIs, the Node 24 CLI and the browser playground execute the exact same pure TypeScript code. Rather than asking authors or models to compute `x` and `y` coordinates, the compiler validates semantics first (rejecting title-echoing roofs and empty side rails), then lays out the roof, optional non-empty side rails, responsibility layers, and bottom invariant bar in sequence. Within each layer, every card wraps its text first, expands to match the tallest sibling in the row, and only then emits SVG geometry.
 
-Three design choices could reasonably have gone another way, and each was settled by a hard operational constraint:
+All text measurement comes from calibrated Unicode width tables, adjusted after several concrete rendering failures:
 
-**Pure TypeScript glyph-width tables over headless Chromium measurement.** Running Chromium via Playwright or Puppeteer (the route `eraser-diagrams` takes) gives exact font bounding boxes, at the cost of a ~300 MB browser binary in CI and zero chance of running inside a static GitHub Pages playground. Instead, `house-diagram` uses calibrated per-character Unicode metrics: separate widths for narrow and wide Latin characters, fullwidth CJK (`>= 1.02em`), and East Asian Ambiguous-Width symbols (`—`, `→`, `□`, `「」`, `·`) priced near `0.98em` rather than Latin `0.55em`. After checking early Linux Chrome screenshots where `DejaVu Sans` bold rendered wider than macOS `SF Pro`, I bumped bold safety factors to `>= 1.14x` in `text-metrics.ts` and `layout.ts`, unified `·` compact items versus `•` bullets at the layer level so sibling cards stay visually consistent, and blocked single-character CJK widows (`CJK_ORPHAN_LINE`) on wrapped final lines in `wrapParagraphTokens`.
+- **Separating narrow/wide Latin, fullwidth CJK, and East Asian Ambiguous-Width symbols.** Fullwidth CJK characters are priced at `>= 1.02em`, while `UAX #11` Ambiguous-Width glyphs (`—`, `→`, `□`, `「」`, `·`) are priced near `0.98em` rather than Latin `0.55em`, keeping mixed lines inside card margins.
+- **Raising bold safety factors for Linux headless rendering.** Cards that fit comfortably on macOS overflowed in early Linux Chromium screenshots because `DejaVu Sans` bold is noticeably wider than macOS `SF Pro`. I raised the bold safety multiplier to `>= 1.14x` in `text-metrics.ts` and `layout.ts`.
+- **Layer-wide bullet consistency and widow prevention.** Mixing `·` compact phrases in one card with `•` bullets in the card next to it breaks visual rhythm, so the compiler picks one marker style per layer. `wrapParagraphTokens` also rejects single-character CJK widows (`CJK_ORPHAN_LINE`) on the final line, breaking one word earlier instead.
 
-**Self-contained system font stacks over `@import` external fonts.** Generated SVGs often embed Google Fonts `@import` rules inside `<defs><style>`. That renders fine when SVG is inlined in HTML, then silently fails inside `<img>` tags because browsers block external network fetches in image contexts, falling back to unmeasured local fonts. `house-diagram` emits zero external imports, writes inline `font-family="..."` attributes alongside `<style>` rules, and fails `@import` or remote `@font-face` declarations as `IMG_EXTERNAL_FONT_IMPORT` in the standalone linter.
+Keeping compilation browserless does not mean skipping real browser checks. The test suite runs **25** `node --test` unit and round-trip tests covering DSL parsing, lint rules, and SVG-to-YAML extraction. On top of that, `npm run verify:bbox` compiles all five built-in presets (`multi-domain-commerce`, `ai-gateway`, `comment-101`, `seo-geo-loop`, `incentive-ledger`) across Chinese, English, Desktop `1080px`, and Mobile `375px` (**20** SVGs total) inside headless Chromium, checking DOM `text.getBBox()` for zero overflow, zero box or line collisions, zero CJK widows, consistent layer markers, and centered module badges, while cross-browser checks verify `<img src="data:image/svg+xml...">` and playground rendering in Chromium, WebKit, and Firefox.
 
-**Dual desktop and `--mobile` output over shrinking a wide poster.** No CSS tweak makes a four-column `1080px` architecture diagram readable on a `375px` phone when `11px` card labels scale down to `~3.47px`. By default, `lintSvg` checks `effectivePx = fontSize * (375 / viewBoxWidth)` (`< 7px` error, `< 9.5px` warning), while `compile --mobile` or `--responsive` emits a dedicated `375px` vertical reflow that moves side rails into top and bottom bands and stacks modules in a single column with typography at `>= 10.5px`.
+Two other compiler constraints follow the same real-browser rule. First, `@import` and remote `@font-face` rules are banned: compiled SVGs emit system font stacks via both inline `font-family="..."` attributes and `<style>` rules so `<img>` embeds match standalone views, and the linter flags external font imports as `IMG_EXTERNAL_FONT_IMPORT`. Second, desktop and `--mobile` outputs are generated separately instead of relying on CSS scaling. A four-column `1080px` poster shrinks `11px` card labels to `~3.47px` at `375px`, so `lintSvg` checks `effectivePx = fontSize * (375 / viewBoxWidth)` (`< 7px` error, `< 9.5px` warning), while `compile --mobile` and `--responsive` emit a dedicated `375px` vertical reflow with side rails folded into top and bottom bands and typography kept at `>= 10.5px`.
 
-## Linting, one-click repair, and mobile reflow
+## Dissecting a broken AI SVG: 23 errors, 11 rules, and recovery to YAML
 
-Running `house-diagram lint` against `examples/broken-ai-sample.svg`, a fixture combining common AI-generated SVG defects, catches **23 errors and 2 warnings** across **11 rule codes**: external font imports (`IMG_EXTERNAL_FONT_IMPORT`), missing gradient or clip targets (`UNDEFINED_URL_REF`), CSS class typos (`CSS_SELECTOR_TYPO`) and unused rules (`CSS_UNUSED_SELECTOR`), card text overflow (`TEXT_OVERFLOW_CARD`), collapsed multi-line `<tspan>` spacing (`TSPAN_LINE_COLLAPSE`), box collisions (`BOX_OVERLAP`), overlapping text (`TEXT_OVERLAP`), alpha-composited WCAG contrast failures (`LOW_CONTRAST`), and miniature mobile typography (`MOBILE_FONT_TOO_SMALL`, `MOBILE_FONT_SUBOPTIMAL`) where a `9px` caption on a `960×540` canvas shrinks to `3.52px` at `375px`.
+The repository includes `examples/broken-ai-sample.svg`, a fixture combining typical LLM SVG mistakes. Running `house-diagram lint` against it catches **23 errors and 2 warnings** across **11 rule codes**. Beyond external font imports (`IMG_EXTERNAL_FONT_IMPORT`) and CSS typos (`CSS_SELECTOR_TYPO` paired with `CSS_UNUSED_SELECTOR`), several geometric and contrast bugs are easy to miss by eye:
+
+- **Broken references and collapsed lines:** Gradients or clip paths pointing to missing IDs (`UNDEFINED_URL_REF`), card text spilling past borders (`TEXT_OVERFLOW_CARD`), and miscalculated `<tspan>` `dy` offsets that stack lines on top of each other (`TSPAN_LINE_COLLAPSE`).
+- **Overlapping boxes and text:** Adjacent rectangles colliding (`BOX_OVERLAP`) and labels crossing module boundaries (`TEXT_OVERLAP`).
+- **Composited contrast and mobile collapse:** Alpha-composited WCAG contrast failures between foreground text and translucent card backgrounds (`LOW_CONTRAST`), plus `9px` notes on a `960×540` canvas shrinking to `3.52px` on a `375px` viewport (`MOBILE_FONT_TOO_SMALL`, `MOBILE_FONT_SUBOPTIMAL`).
 
 ![house-diagram Broken AI SVG vs Clean comparison showing red bounding-box overlays on 23 errors on the left, clean compiled House Diagram on the right, and an IMG_EXTERNAL_FONT_IMPORT fix hint below](/images/projects/house-diagram/linter-comparison.webp)
 
-*The "Broken AI SVG vs Clean" tab: persistent overlays highlight overflow, collision, and contrast failures while tucking mobile-font hints under diagnostic cards so the canvas remains readable.*
+*The "Broken AI SVG vs Clean" view in the playground: highlighting all 23 issues on the canvas would bury the labels under red boxes, so overlays stick to overflow, collision, and contrast errors while mobile-font warnings sit in clickable diagnostic cards below.*
 
-Rather than hand-fixing coordinates in a broken SVG, `house-diagram repair` (or the **Convert Broken SVG → Clean House Spec** button in the playground) runs `extractHouseSpecFromSvg` across `<rect>`, `<text>`, `<tspan>`, font sizes, and side rails. It recovers the title, subtitle, mixed CJK and Ambiguous-Width strings (such as `同步→校验—归档与恢复「全链路」`), card groupings, and bottom invariant. When a raw diagram has a generic `"System Architecture"` roof, the extractor flags it with `[ADD TENSION]` so the author remembers to state the architectural trade-off, and outputs valid `.house.yaml` that compiles cleanly at `0 errors, 0 warnings`.
+Editing raw `x`, `y`, `width`, and `<tspan>` coordinates in a broken SVG usually makes the layout worse. `house-diagram repair` (or the **Convert Broken SVG → Clean House Spec** action in the playground) runs `extractHouseSpecFromSvg` over `<rect>` bounds to cluster roof, layers, side rails, and bottom bar by vertical band, then collects contained `<text>` and `<tspan>` nodes into card titles and items, preserving mixed strings such as `同步→校验—归档与恢复「全链路」`. When the source roof carries a blank `"System Architecture"` label, the extractor inserts `[ADD TENSION]` so the author writes down the real trade-off, then produces a `.house.yaml` spec that recompiles at `0 errors, 0 warnings`.
 
-All five built-in presets (`multi-domain-commerce`, `ai-gateway`, `comment-101`, `seo-geo-loop`, `incentive-ledger`) ship with matching Chinese and English specs verified for structural parity via `house-diagram compare`. The **25** `node --test` unit and round-trip tests pass, and `npm run verify:bbox` compiles all **20** SVGs (5 presets × EN/ZH × Desktop `1080px` / Mobile `375px`) inside headless Chromium to verify `text.getBBox()` against zero overflows, zero box or line collisions, zero CJK orphan lines, consistent layer item styles, and centered module badges, alongside live DOM and `<img>` data-URI checks in Chromium, WebKit, and Firefox.
+All five built-in presets include matching Chinese and English specs verified with `house-diagram compare` for one-to-one layer, module, and rail ID parity. English wrapping naturally adds more line breaks than Chinese, so each locale computes its own row heights while `compare` prevents one language from quietly dropping or adding a module.
 
 ![house-diagram Mobile 375px reflow preview compiling AI Gateway and Quota Router in blueprint-slate inside a phone bezel at 1.00x scale and 10.5px minimum typography with zero errors](/images/projects/house-diagram/mobile-preview.webp)
 
-*In `Mobile 375px` mode, the `.phone-bezel` wrapper renders the vertical reflow at `1.00x` scale with a `10.5px` minimum effective font size.*
+*In `Mobile 375px` mode, the `.phone-bezel` preview displays the vertical reflow at `1.00x` scale with a `10.5px` minimum effective font size, keeping every card legible without pinch-zooming.*
 
-## How to use it
+## Where existing diagram tools fall short on these constraints
 
-To try it in 30 seconds without installing anything, open the static playground at `https://liyuk.github.io/house-diagram/`. It runs locally in your browser: switch among the five presets, toggle `EN / ZH`, compare `Desktop 1080px` and `Mobile 375px`, switch zoom (`Fit Width`, `Fit Page`, `100%`), or paste any SVG into the Standalone SVG Linter tab.
+Before building this compiler, I checked existing diagramming tools and linters against the combined constraints of capability-house semantics, SVG visual linting, and mobile legibility:
 
-For local CLI workflows (Node `22.18+` or Node 24) and AI coding-agent integration:
+| Tool | Where it fits better | Concrete constraint on SVG, CJK, and mobile |
+| --- | --- | --- |
+| **`bybit-exchange/svg-diagram`** | Agent skill using fixed template coordinates for single SVGs | No declarative compiler (LLMs still calculate pixel boxes); does not check box-over-box overlap; joins multi-line `<tspan>` elements into one width check; underestimates East Asian Ambiguous-Width symbols by ~42%; no `375px` mobile font gate |
+| **Mermaid** | Sequence diagrams, flowcharts, and state machines in docs | `flowchart TB` and `block-beta` cannot reject title-echoing roofs, omit empty side rails, or align equal-height grids; dense graphs shrink into tiny text without SVG collision or overflow checks |
+| **D2** | General graph routing with TALA and ELK layouts | `d2 validate` checks syntax and globs rather than post-render SVG overflow, CJK widths, or mobile font sizes; browser WASM bundle weighs ~8 MB and has no capability-house grammar |
+| **Eraser / `eraser-diagrams`** | Cloud infra diagrams with vendor icons and PNG/HTML export | Cloud SaaS sends prompts and repos externally; the OSS renderer depends on local Chromium font measurement and provides no lightweight standalone SVG linter for static sites or CI |
+
+As for `SVGO`, it handles XML and path minification while explicitly leaving layout and semantic checks out of scope. `Excalidraw` and `Napkin AI` are great for brainstorming or slide sketches, but hand-placed canvas coordinates do not yield clean Git diffs or bilingual structural parity checks in CI.
+
+## Wiring it into a docs repo or AI agent
+
+If you want to inspect the compiler or test an SVG directly in the browser, open the static playground at `https://liyuk.github.io/house-diagram/`. Everything runs locally in your browser: switch among the five presets, toggle `EN / ZH`, compare `Desktop 1080px` and `Mobile 375px`, switch zoom (`Fit Width`, `Fit Page`, `100%`), or paste any SVG into the Standalone SVG Linter tab.
+
+To run checks and builds in a local docs repository (Node `22.18+` or Node 24) or wire the workflow into a coding agent:
 
 ```bash
 # Install globally, or run with npx house-diagram
@@ -106,31 +111,11 @@ house-diagram compare examples/ai-gateway.zh.house.yaml examples/ai-gateway.hous
 npx skills add Liyuk/house-diagram
 ```
 
-## How it compares with existing tools
+Once wired as an agent skill, the model writes `.house.yaml` and runs `compile --lint --strict` instead of guessing SVG coordinates, or runs `lint` and `repair` whenever it has to inspect a raw SVG. When publishing to the web, pair the desktop poster and `--mobile` variant inside `<picture>` using `<source media="(max-width: 640px)">` so desktop readers get the four-column overview and phone readers get stacked `>= 10.5px` cards.
 
-Before building this, I checked the main diagram compilers, linters, and whiteboards against the two constraints of capability-house grammar and standalone SVG linting:
-
-| Tool | Where it fits better | Concrete constraint that eliminated it here |
-| --- | --- | --- |
-| **`bybit-exchange/svg-diagram`** | Agent skill for hand-placed coordinates in one fixed house style | No declarative compiler (LLMs still compute pixel coordinates); box-over-box collisions go unchecked; concatenates `<tspan>` lines into one string; estimates East Asian Ambiguous-Width symbols as Latin (~42% under-estimation); no `375px` mobile legibility check |
-| **Mermaid** | Sequence diagrams, flowcharts, and state machines in Markdown | `flowchart TB` and `block-beta` cannot reject title-echoing roofs, drop empty side rails, align equal-height card grids, or lint SVG pixel collisions; dense graphs shrink into tiny text |
-| **D2** | General graph routing with TALA and ELK layouts | `d2 validate` checks syntax and globs, not post-render SVG overflow, CJK widths, or mobile effective font sizes; browser WASM bundle weighs ~8 MB, with no capability-house grammar |
-| **LikeC4** | Typed C4 Architecture-as-Code with multi-view drill-down | Centers on C4 elements and relationships with a Vite/React runtime rather than single-article capability posters and standalone SVG linting |
-| **Eraser / `eraser-diagrams`** | Cloud infra diagrams with icon catalogs and collaborative docs | Cloud SaaS uploads prompts and repos externally; the OSS renderer requires a local Chromium runtime and does not provide a standalone SVG visual linter |
-
-Tools like `SVGO` only minify XML and paths (and explicitly reject layout/semantic checks), while `Excalidraw` and `Napkin AI` work well for fast sketching or slide visuals where manual canvas placement does not need diffable specs, bilingual parity, or automated lint gates.
-
-## Scope boundaries and known limitations
-
-`house-diagram` is at `v1.3.0` (MIT), and staying browserless leaves three clear technical limits:
+Staying light enough for terminal runs and a static web page leaves a few deliberate limits and non-goals:
 
 - The pure TypeScript XML/CSS parser supports standard `<svg>`, `<rect>`, `<circle>`, `<ellipse>`, `<line>`, `<path>`, `<text>`, `<tspan>`, `<g transform>`, `<defs>`, `<clipPath>`, and class, ID, or descendant rules. It does not expand `<use>` shadow trees or evaluate `:nth-child` selectors and `<textPath>` curves.
-- Glyph width estimation uses calibrated Unicode tables rather than loading platform font files via HarfBuzz; unusually wide display fonts outside standard sans and CJK stacks can still vary slightly from estimates.
-- Inspecting a compiled `1080px` desktop poster alone still fails the default `375px` mobile check (`~3.47px` effective small labels). That is intentional so authors pair desktop SVGs with `--mobile` variants via `<picture>` or pass `--viewport desktop` explicitly.
-
-Where not to use `house-diagram` is equally straightforward:
-
-- **Sequence, dependency, decision, or state-machine diagrams:** Use **Mermaid**, **D2**, or **PlantUML**. Capability houses flatten causality into ownership layers and hide execution order.
-- **Live codebase-to-C4 or cloud infrastructure topology:** Use **LikeC4**, **Structurizr**, **Diagrams**, or **Eraser**.
-- **Freehand whiteboarding or non-technical illustrations:** Use **Excalidraw**, **Whimsical**, or **Napkin AI**.
-- **Enterprise portfolio heatmaps across 40+ CMDB capabilities, or prose essays without a structural boundary argument:** Use dedicated EA tooling for the first, and plain prose for the second.
+- Glyph width estimation relies on calibrated Unicode tables rather than loading arbitrary font files via HarfBuzz, so exotic display fonts outside standard sans and CJK stacks can still vary slightly from estimates.
+- Running default `lint` on a standalone `1080px` desktop poster still raises the `375px` mobile legibility warning (`~3.47px` effective small labels). That gate is intentional so authors pair it with `--mobile` via `<picture>` or pass `--viewport desktop` explicitly.
+- **Not for sequence diagrams, call graphs, state machines, or freehand whiteboards:** Capability houses flatten causal order into ownership layers, so forcing execution steps into them only obscures flow. Use **Mermaid**, **D2**, or **PlantUML** for sequences and state machines, **LikeC4** or **Structurizr** for live codebase-to-C4 topologies, and **Excalidraw** for whiteboarding. And if an essay is not actually arguing a structural boundary, plain prose without a diagram is better than forcing a box layout onto it.

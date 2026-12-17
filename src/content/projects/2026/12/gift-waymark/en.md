@@ -1,10 +1,10 @@
 ---
-title: "gift-waymark: A Four-Step Gifting Decision Funnel and 4x3 Gift Universe"
-seoTitle: "gift-waymark: 4-Step Gifting Funnel & 4x3 Matrix"
-description: "A local-first open-source gifting workbench: set budget, deadline, and redlines first, filter 114 deduplicated ideas across a 4x3 matrix, get check scripts and Plan B pivots, and keep a local people archive."
-primaryQuery: "how to choose a thoughtful gift decision tool"
+title: "gift-waymark: A Decision Workbench That Sets Boundaries First"
+seoTitle: "gift-waymark: 4x3 Gift Matrix & Shortlist Workbench"
+description: "A local-first open-source gifting workbench: lock in days left, budget, and redlines first, filter 114 deduplicated ideas across a 4x3 matrix, bring natural check scripts, Plan B pivots, and short card notes, and keep a local people archive."
+primaryQuery: "what to buy when stuck on a gift 48 hours"
 searchIntent: project
-relatedQueries: ["last minute gift ideas 48 hours", "early dating gift without overstepping", "gifts for partner parents", "open source personal crm gift tracker"]
+relatedQueries: ["early dating gift without pressure", "first visit gift for partner parents", "how to ask gift preferences without spoiling surprise", "open source personal gift tracker comparison"]
 createdAt: 2026-12-17
 locale: en
 translationStatus: draft
@@ -13,120 +13,137 @@ repositoryUrl: https://github.com/Liyuk/gift-waymark
 hero:
   src: /images/projects/gift-waymark/hero.webp
   alt: "The 4x3 Gift Universe view in Gift Waymark, showing the four-step navigation bar, 12-cell matrix, recipient and budget filters, and gift cards with four decision metrics"
-  caption: "The 4x3 Gift Universe view. Once recipient context and boundaries are set, 12 non-overlapping cells hold 114 gift directions, each marked with budget, lead time, effort, and blind-buy risk."
+  caption: "The 4x3 Gift Universe view. Once recipient context, days left, and redlines are set in Step 1, 114 ideas across 12 cells display budget, latest lead time, effort, and blind-buy risk."
 draft: true
 tags: [relationships, gifts, decision-making, risk-management, python, typescript, open-source, agent-systems]
 translationKey: 2026/12/gift-waymark
 ---
 
-[GitHub Repository](https://github.com/Liyuk/gift-waymark) · [Try the Bilingual Workbench](https://liyuk.github.io/gift-waymark/) · [v2.2.0 Release Notes](https://github.com/Liyuk/gift-waymark/releases/tag/v2.2.0)
+The gifts that trip people up most often are rarely ordinary birthdays planned two weeks out. They hit on a Friday night when you realize you are having dinner at your partner's parents' house on Sunday afternoon, or when someone you have gone out with two or three times has a birthday next week and you are stuck between looking careless with something too cheap and creating an awkward obligation to reciprocate with something too pricey or personal. Worse is panicking at a department store counter, grabbing an expensive-looking supplement set or scented box, and remembering on the drive home that the recipient gets headaches from heavy fragrance.
 
-Most gifting headaches do not come from an ordinary birthday. They hit in specific situations with thin margins for error: 48 hours left before you meet up, early ambiguous dating where anything too pricey or intimate creates pressure to reciprocate, a first visit to your partner's parents where unrequested supplements or overly sweet pastries easily misfire, or workplace farewells, housewarmings, weddings, and newborn visits where a bulky ornament just leaves the recipient looking for shelf space.
+Earlier I wrote [Gifting Is Not About Picking a Product: A Question Framework for Understanding Relationships](/en/writing/2025/02/gifting-question-framework/), breaking gifting down into three rules: look at the person before the category, confirm the need before trying to surprise, and narrow choices along generic, custom, or experience tracks. Once I tried using those notes for my own friends and family, plain text fell short. I misjudged drying and turnaround times on custom gifts, dug through months of chat logs to check what I gave last year, and still felt tempted to gamble on "never guess" categories when time got tight.
 
-I previously wrote [Gifting Is Not Shopping: A Question Framework for Understanding Relationships](/en/writing/2025/02/gifting-question-framework/), breaking gifting down into three rules: start from the person, confirm needs before trying to surprise, and pick among generic, custom, or experience tracks. When I actually used those notes to choose gifts for friends and family, plain text alone made it easy to miss categories, misjudge custom lead times, or forget what I gave last year. I built [gift-waymark](https://github.com/Liyuk/gift-waymark) to turn those rules into a local-first open-source workbench with zero ads, zero affiliate links, and zero zodiac or gender stereotyping, narrowing "I have no idea what to get" down to one solid pick.
+So I turned those rules into a local-first open-source workbench called [gift-waymark](https://github.com/Liyuk/gift-waymark) (`v2.2.0`), with a [live bilingual workbench](https://liyuk.github.io/gift-waymark/?tab=universe&lang=en) you can walk through in the browser. It carries no ads, no affiliate links, and no zodiac or "Gifts for Him / Her" labels. Instead, it makes you put the deadline, budget cap, and hard redlines on the table first, then narrows the field to two or three picks you can act on right away.
 
-## A four-step funnel: set boundaries before browsing gifts
+## Three gifting situations where guesswork usually stalls
 
-The workbench follows the sequence an actual person uses to decide: lock in time, budget, and redlines first, browse a non-overlapping 12-cell universe next, clear missing details with check scripts on the shortlist desk, and finish with a delivery check and local people archive.
+Before walking through the mechanics, here are three real binds I run into repeatedly. Once you enter the recipient, days left, and redlines in Step 1, the Shortlist Desk produces concrete candidates, copyable check scripts, Plan B pivots, and short card notes like the ones below.
 
-```mermaid
-flowchart LR
-    A["Step 1: Set Context<br/>Recipient, 8 Scenarios, Budget Cap, Days Left, Redlines"] --> B["Step 2: 4x3 Gift Universe<br/>114 Deduplicated Directions (12 Cells) x 4 Metrics"]
-    B -->|"1-Click Add to Shortlist"| C["Step 3: Shortlist & De-Risk Desk<br/>Fit Check, Gap Warnings, Ask Script, Plan B, Card Draft"]
-    C -->|"Select Final Pick"| D["Step 4: Delivery & People Archive<br/>6-Item Checklist + Local Archive (Anti-Repeat)"]
-    E["Python 3.12 Epistemic, Risk & Anti-Stereotype Core"] -.->|"Deterministic Rules & JSON Bundle"| A
-    E -.-> B
-    E -.-> C
-    E -.-> D
-```
+### Situation 1: Meeting the day after tomorrow, 48 hours left
 
-### Step 1: put high-pain situations and redlines on the table first
+It is Friday night and you just remembered Sunday dinner with a close friend for their birthday. You have two days, and they already buy their own everyday gear and dislike clutter sitting on shelves. Under time pressure, it is easy to panic-order something "thoughtful" and custom, only to see that hand-painted or engraved items take two weeks.
 
-In `01 · Set Context` (`?tab=context`), you can load a saved recipient from your local archive (partner, close friend, mentor, parents and elders, colleague, or a new profile), then choose the scenario, budget cap, days left, metal preference (gold, silver, pearl, or none), and explicit redlines (sensitive to fragrance or pollen, dislikes clutter, low sugar, no alcohol, workplace cap).
+Pick **48h Emergency (`48h_emergency`)** in Step 1, lock days left to `2`, and check "dislikes shelf clutter." Anything requiring three weeks to make or cure, like custom oil paintings or bespoke motif jewelry, is flagged as out of time downstream. The Shortlist Desk leaves three picks you can execute in two days without adding clutter:
 
-Alongside birthdays, anniversaries, holidays, and thank-yous, Step 1 isolates four high-pain situations where generic gift lists fall apart:
+> **Option A | Single-Origin Coffee Beans or Drip Packs (`¥90-¥200` / `$15-$32`, same day, risk: Safe Blind)**
+>
+> - **Natural check script**: "You drink pour-over most mornings; do you lean bright floral light-roast or nutty medium-roast?"
+> - **Plan B pivot**: If they cut back on caffeine or switched to tea, pivot straight to a small tin of high-mountain oolong or zero-proof sparkling tea.
+> - **Card note draft**: "A small bag aligned with your daily coffee routine, no expectations attached."
+>
+> **Option B | Curated Train, Concert & Movie Ticket Stub Page (`¥30-¥120` / `$5-$18`, same day, risk: Safe Blind)**
+>
+> - **Natural check script**: "Do you prefer keeping paper keepsakes tucked into a notebook or out in a small frame on your desk?"
+> - **Plan B pivot**: If drawer hunting turns up short on paper stubs, lay out e-ticket screenshots and dates on a folded print sheet that night, or write a dated memory card by hand.
+> - **Card note draft**: "Put together the ticket stubs we kept onto one page with quick notes from each day."
+>
+> **Option C | Art Gallery, Museum, or Aquarium Half-Day Outing (`¥120-¥400` / `$20-$65`, same day, risk: Safe Blind)**
+>
+> - **Natural check script**: "There is a quiet exhibit on this weekend; feel like an unhurried afternoon walk and hot tea afterward?"
+> - **Plan B pivot**: If rain hits or lines stretch out, pivot to browsing a nearby independent bookstore and sitting at a quiet teahouse for the afternoon.
+> - **Card note draft**: "No packed itinerary, just a slow afternoon browsing and catching up over tea."
 
-- **48h Emergency (`48h_emergency`)**: Selecting this sets days left to `2` by default. Any direction needing one to three weeks to make or cure, such as custom oil paintings or bespoke jewelry, is flagged as out of time downstream, pushing same-day consumables, organized ticket stubs, annual digital memberships, or reschedulable invite cards to the front.
-- **Early Stage / Ambiguous (`early_ambiguous`)**: Keeps shared intimate memories turned off by default and warns against rings, expensive jewelry, skin-contact perfume, or sleepwear. It favors light, easy-to-accept items with zero obligation to reciprocate, such as pour-over coffee bags, museum bookmarks, handwritten postcards, or a casual exhibition invite.
-- **Partner's Parents / Elders (`partner_parents`)**: Filters out unprescribed vitamins, fish oil, bird's nest, and heavy sweets, prompting you to check blood-sugar and dietary limits with your partner first. It steers toward fine loose-leaf tea (aged white tea, high-mountain oolong), seasonal fruit boxes, neutral cashmere scarves, car headrests, or simple neck warmers.
-- **Farewell / Housewarming / Wedding / Newborn (`workplace_milestone`)**: Matches the physical constraints of the occasion: subway-friendly carry weight and compliance caps (`<= ¥350` or `$50`) for workplace farewells, zero counter clutter for small apartments, and parent-relief picks for exhausted new parents (one-hand leakproof tumblers, home cleaning vouchers, or hot meal delivery cards rather than noisy plastic toys).
+Seeing those three options side by side takes the weight off a 48-hour deadline: you do not have to force a bulky physical object into two days, and you already have a natural message ready to send.
 
-### Step 2: fold every gift direction into one 4x3 universe
+### Situation 2: Early dating, trying not to overstep
 
-Splitting everyday ideas from custom lead-time charts sounds tidy on paper, yet in practice it forces you to jump back and forth whenever you compare a handmade piece against a store-bought gift. Instead, `gift-waymark` puts consumables, durable objects, custom keepsakes, and experiences into one mutually exclusive, collectively exhaustive **4x3 (12-cell, 114 deduplicated items) Gift Universe** (`?tab=universe`), with 7 to 14 items per cell:
+Another common bind is someone you met recently and have gone out with two or three times for dinner or a walk, before any formal commitment. Here the mistake is rarely spending too little. It is handing over skin-contact perfume, a ring, sleepwear, or a manufactured "keepsake," leaving them opening the bag and immediately wondering how expensive a return gift they owe you.
 
-| Row | Column 1 | Column 2 | Column 3 |
-| --- | --- | --- | --- |
-| **1. Consumables, Scent & Personal Care (32)** | **Food, Tea & Drinks (12)**: curated snacks, single-origin dark chocolate, fine loose-leaf tea, herbal tea, single-origin coffee, seasonal fruit, low-sugar tea cakes, regional specialties, cold-pressed olive oil, sparkling wine, craft whisky/sake, non-alcoholic sparkling tea | **Blooms, Plants & Scent (8)**: fresh bouquets, preserved/dried flowers, easy desk plants, reed diffusers, scented candles/warmers, verified/discovery perfume, car scent, solid balm/linen mist | **Beauty & Wellness (12)**: hand cream/lip balm, shower oil, verified lipstick shade, foundation/eyeshadow (never guess), skincare actives (never guess), electric toothbrush/water flosser, high-speed hair dryer/curler, neck massager, mini massage gun, foot bath, steam eye masks/moxa patches, supplements/fish oil (never blind-gift) |
-| **2. Durable Objects, Wear & Gear (33)** | **Home & Kitchen (9)**: everyday mug, insulated tumbler, pour-over kettle/grinder, health pot/air fryer/55°C warmer, silk pillowcase/throw, compartmentalized jewelry box, ambient lamp/white-noise machine, car neck/lumbar cushion, walnut tray/tableware | **Apparel, Bags & Jewelry (10)**: cashmere scarf/hat/gloves, cashmere socks/house slippers, silk loungewear, minimalist gold/silver necklace or bracelet, pearl studs/pendant, silk square scarf/brooch, wristwatch, rings (never guess), cardholder/belt/sunglasses, shopping together for bags/shoes/clothes (never guess) | **Tech, Hobbies, Pets & Kids (14)**: ANC headphones/speakers (never guess), mechanical keyboards/mice (never guess), e-reader, instant/pocket printer, magnetic charger/power bank, smartwatch/band, camera lenses (never guess), paperback + bookmark, museum merch/vinyl, Jellycat/licensed figures, outdoor/fitness gear, pet-owner picks, kids' puzzles (skip noisy toys), new-parent relief |
-| **3. Custom Keepsakes & Co-Creation (25)** | **Handwritten & Date Anchors (8)**: handwritten letter, travel postcards, ticket-stub folio, birth-date vintage newspaper, custom star/moon print, anniversary desk calendar, card + small consumable (48h fallback), Open When sealed letters | **Photo, Place & Engraved Objects (10)**: 12 to 24 photo mini album, place/pet magnets, shared travel map, city map puzzle, custom photo puzzle/no-nail photo wall, photo night lamp/film roll/figurine, custom oil painting (3+ weeks), pet portrait/needle felt, bespoke motif jewelry (3+ weeks), subtle cup/leather/pen engraving | **Co-Created Works & Rituals (7)**: low-sugar birthday cake, AI-composed melody + personal lyrics, vibe-coded mini site for two, voice podcast/memory reel, custom playlist vinyl/cassette, light themed room setup (with cleanup), handwritten family recipe box |
-| **4. Experiences, Services & Vouchers (24)** | **Shows & Culture (7)**: cinema/IMAX, theater/musical/opera, concert/livehouse, stand-up/comedy, museum/gallery/aquarium half-day, indie bookstore salon/tea or wine tasting, symphony/jazz bar | **Spa, Sports & Workshops (7)**: hot springs/private bath, spa/neck massage (zero-upsell venue), pottery/silver/leather/perfume workshop, baking/pour-over class, skiing/climbing/diving/cycling, doing their makeup once/film photo walk, sound bath/private Pilates | **Dining, Chore-Relief & Gift Cards (10)**: thoughtful dinner, 20-minute coffee catch-up, unhurried short trip/staycation, home cleaning/closet organization card, busy-week hot meal delivery card, annual checkup/dental cleaning/car care card, Costco/streaming/bookstore/cloud annual pass, Apple/Steam/cafe gift card, wedding/housewarming cash or registry, charity/stray animal sponsorship in their name |
+Selecting **Early Stage / Ambiguous (`early_ambiguous`)** turns off "shared intimate memories" by default and flags rings, perfume, and gifts starting at `¥600` or higher as overstepping risks. What remains on the desk stays light, easy to accept, and easy to decline without awkwardness:
 
-The filter bar ties together **Recipient Group** (All, Partner, Friend, Parents & Elders, Colleagues & Mentors, and Parents, Kids & Pets), Budget, Blind-Buy Risk, Deadline, Scenario, and keyword search. Every card displays the same four decision metrics: **Budget Range** (both RMB and USD), **Latest Lead Time** (Same day, 2 days, 5 days, or 2+ weeks), **Effort Level** (Low, Medium, or High), and **Blind-Buy Risk** (`Safe Blind` for 45 items, `Ask First` for 58 items, and `Never Guess` for 11 items).
+> **Option A | Discussed Paperback Book + Metal Bookmark (`¥50-¥160` / `$8-$26`, same day, risk: Safe Blind)**
+>
+> - **Natural check script**: "Loved our chat on that topic last week; do you already have a paperback copy on your nightstand, just so I don't double up?"
+> - **Plan B pivot**: If they read only on an e-reader or already own the book, switch to a bookstore credit and a casual coffee meet-up.
+> - **Card note draft**: "Reminded me of our conversation last week. Zero homework, read it whenever you feel like it."
+>
+> **Option B | Handwritten Travel Postcard (`¥10-¥50` / `$2-$8`, same day, risk: Safe Blind)**
+>
+> - **Natural check script**: "Stopping by an old post office on this trip; is your mailing address still the best spot for a postcard?"
+> - **Plan B pivot**: If mail transit is slow or you are meeting soon, stamp it and hand it over in person.
+> - **Card note draft**: "Passed this corner in the sun/rain today and wanted to send a quick hello on paper."
+>
+> **Option C | Museum Half-Day or 20-Minute Coffee Catch-Up (`¥60-¥400` / `$10-$65`, same day)**
+>
+> - **Natural check script**: "There is a quiet exhibit this weekend if you are up for a look, or happy to grab a 20-minute coffee downstairs next week when your schedule is clear."
+> - **Plan B pivot**: If their week is packed or they would rather stay local, drop off a small bag of drip coffee and a postcard with zero pressure.
+> - **Card note draft**: "No rush on timing; whenever an afternoon feels light, and zero trouble if this week is busy."
 
-Categories with tight personal fit, including foundation, skincare actives, perfume, rings, mechanical keyboard switches, headphones, camera lenses, unverified supplements, and fitted apparel, carry the red `Never Guess` badge. Keep the surprise in the card, wrapping, and timing instead of turning a guessed shade or size into a relationship test.
+The point of this shortlist is that every option leaves an easy exit ("I am swamped this week") so a kind gesture does not turn into a test.
 
-## The shortlist desk and people archive: turning guesswork into one natural question
+### Situation 3: First visit to a partner's parents
 
-After toggling candidates into your shortlist (if you have not picked any, the desk pre-fills three sensible defaults for your Step 1 context), you move to `03 · Shortlist Desk` (`?tab=shortlist`).
+Before a first meal with a partner's parents, nerves usually push people into two classic mistakes: bringing pricey imported multivitamins, fish oil, or bird's nest without checking medications and doctor advice, or grabbing an overly sweet box of trendy pastries only to learn one of them watches blood sugar.
+
+Choosing **Partner's Parents / Elders (`partner_parents`)** and toggling the low-sugar redline filters out unprescribed supplements and sweet cakes, reminds you to check dietary limits with your partner first, and keeps practical, respectful picks on the desk:
+
+> **Option A | High-Grade Loose-Leaf Tea: High-Mountain Oolong or Aged White Tea (`¥200-¥500` / `$30-$80`, 2 days ahead, risk: Safe Blind)**
+>
+> - **Natural check script**: "Noticed they brew tea at home; do they prefer crisp floral oolong or gentle aged white tea?"
+> - **Plan B pivot**: If evening caffeine disrupts their sleep, switch immediately to herbal/floral infusions or a seasonal fruit box.
+> - **Card note draft**: "Picked a small tin of clean loose-leaf tea for quiet afternoons at home."
+>
+> **Option B | Seasonal Premium Fruit Box (`¥160-¥420` / `$25-$65`, same day, risk: Safe Blind)**
+>
+> - **Natural check script**: (Check with your partner first) "Do your parents prefer cherries, citrus, or less sweet fruit, and are there high-sugar fruits they avoid?"
+> - **Plan B pivot**: If they are strictly low-sugar or a heavy fruit box is awkward to carry, switch to aged white tea or a lightweight heated shoulder wrap.
+> - **Card note draft**: "Brought a box of peak-season fruit; wishing everyone an easy, restful week."
+>
+> **Option C | Lightweight Heated Neck & Shoulder Massager (`¥220-¥500` / `$35-$80`, 2 days ahead, risk: Safe Blind)**
+>
+> - **Natural check script**: "When they sit on the couch watching TV at night, do they prefer a corded heater or a light cordless wrap they can walk around in?"
+> - **Plan B pivot**: If they already have massagers at home, switch to a neutral cashmere scarf or book a single session at a no-upsell massage clinic.
+> - **Card note draft**: "Something light with simple buttons for evening shoulder relief, no manual needed."
+
+Older relatives tend to appreciate gifts that do not require decoding instructions and do not sit untouched until they expire. One or two habits confirmed through your partner beat the most expensive box on the shelf.
+
+## How the 4x3 universe and shortlist desk fit together
+
+The layout behind those three scenarios took a couple of wrong turns to settle. In an earlier version I split "everyday gift ideas" and the "custom lead-time chart" onto separate tabs, which made comparing a hand-engraved mug against a store-bought gift annoying because you had to jump back and forth to check budgets and days needed.
+
+In `v2.2.0`, every everyday direction lives inside one mutually exclusive, collectively exhaustive **4x3 (12-cell, 114-item) Gift Universe**. Four rows divide gifts by nature: **Consumables, Scent & Personal Care** (32 items across food/tea/drinks, blooms/scent, and beauty/wellness), **Durable Objects, Wear & Gear** (33 items across home/kitchen, apparel/jewelry, and tech/hobbies plus dedicated picks for pet owners, quiet kids' puzzles, and new-parent relief), **Custom Keepsakes & Co-Creation** (25 items from a one-hour handwritten letter or ticket-stub folio to mini photo books, custom-lyric songs, and three-week oil paintings), and **Experiences, Services & Vouchers** (24 items covering shows, workshops, home deep cleaning, hot meal delivery cards, dental/checkup vouchers, and charity sponsorships).
+
+A top bar filters by **Recipient Group** (All, Partner, Friend, Parents & Elders, Colleagues & Mentors, and Parents, Kids & Pets), budget, risk, days left, and keywords. Every card uses the same four metrics: dual RMB/USD budget range, latest lead time (same day, 2 days, 5 days, or 2+ weeks), personal effort, and blind-buy risk. Out of 114 items, `45` are `Safe Blind`, `58` are `Ask First`, and `11` high-miss categories (foundation, skincare actives, perfume, rings, mechanical keyboard switches, headphones, camera lenses, unverified supplements, and fitted apparel) are locked with a red `Never Guess` tag.
+
+Once you add two or three picks to the shortlist (or let Step 1 pre-fill three sensible defaults), **03 · Shortlist Desk** lays them out side by side:
 
 ![The Shortlist Desk in Gift Waymark, showing a side-by-side comparison table across budget, deadline, effort, blind-buy risk, and missing info above, and detailed cards with confirmation scripts, Plan B pivots, and card drafts below](/images/projects/gift-waymark/shortlist-desk.webp)
-*The Shortlist Desk places candidates side by side to flag budget caps, tight deadlines, copyable check scripts, and Plan B pivots.*
+*The Shortlist Desk checks budget caps, tight deadlines, and redline conflicts at the top, then gives each candidate a copyable check script, Plan B pivot, and short card draft below.*
 
-At the top sits a side-by-side comparison table across budget fit, deadline feasibility, personal effort, blind-buy risk, and missing info. Below it, each candidate card gives you four concrete tools:
+Finally, **04 · Delivery & Archive** runs through a 6-item pre-delivery check (remove price tags while keeping a gift receipt, leave room to reschedule experiences, check subway carry weight and summer melt risk, include a 1-to-3-sentence plain note, clarify no return gift is needed for elders or colleagues) and saves the chosen gift into your browser's `localStorage` archive. Underneath, the Python core sorts clues into five tiers (`ConfirmedLiked`, `ObservedInUse`, `MentionedWish`, `HardConstraint`, `UnverifiedGuess`). When you add a memo later, it checks in plain words for zodiac or gender stereotyping and past misses (such as a rose hand cream from 2024 that felt too strong) without throwing modal warnings in your face.
 
-1. **Missing info and redline warnings**: Points out the exact gap before you buy, such as checking whether someone has pierced ears before buying studs, confirming they are comfortable with a cleaner entering their home, or leaving 21 days for an oil painting to dry.
-2. **A copyable one-line natural confirmation script**: Phrased like ordinary conversation rather than an interrogation or spoiler. For instance, instead of asking "What do you want?", you ask "I noticed you usually wear thin gold pieces; do you reach for studs or delicate necklaces more?" or offer two specific weekend showtimes.
-3. **An automatic Plan B pivot**: Every card specifies what to switch to immediately if they already own it, turn it down, or the deadline shrinks. If three weeks for a painting is no longer realistic, pivot to ten local square photo prints with notes on the back or a shared painting workshop.
-4. **A plainspoken card draft**: Pulls in the recipient's name and occasion from Step 1 into two or three honest sentences without forced sentiment.
+## Where it differs from personal CRMs and wishlist apps
 
-Once you lock in a final pick, `04 · Delivery & Archive` (`?tab=archive`) gives you a 1-minute, 6-item delivery check (strip price tags while keeping a gift receipt, leave room to reschedule or decline experiences, check subway carry weight and warm-weather melt risk, attach 1 to 3 plain sentences, state clearly that no return gift is needed for workplace or elder gifts, and log it afterward). One click saves the gift to your local People Archive in browser `localStorage`, with JSON export for backups.
+Before building this, I looked through the main open-source trackers and commercial gift sites. On the open-source side, **Monica** has strong self-hosted privacy, detailed allergy and diet fields, and a full MCP server; **Wishlist** (`cmintey/wishlist`) solves anonymous multi-person claiming when recipients maintain a list; **Giftmanager** (`icbestCA/giftmanager`) lets givers log ideas and past gifts in Python so nothing repeats next year. Yet all three store gift ideas as flat text, links, and prices without separating observed habits from guesses, gating custom lead times, or helping you phrase a natural question before buying.
 
-Underneath the stationery layout, the Python core classifies clues into five epistemic tiers: `ConfirmedLiked`, `ObservedInUse`, `MentionedWish`, `HardConstraint`, and `UnverifiedGuess`. When you add notes later, it quietly flags zodiac or gender stereotyping and past misses in plain language rather than burying the screen under engineering jargon.
+Commercial tools pull in the opposite direction. **Elfster** is hard to beat for group Secret Santa or White Elephant draws and exclusion rules, though its pages lean heavily on zodiac and gendered shopping guides. **DreamGift** needs no signup and returns Amazon links immediately, at the cost of locking into one store catalog and treating casual guesses as confirmed facts for blind SKU purchases. If I were running a 20-person office swap, sharing a wedding registry, or syncing thousands of work contacts, I would still use **Elfster**, **Wishlist**, or **Monica**. `gift-waymark` is built strictly for one person choosing a thoughtful gift for one other person.
 
-## Comparing existing open-source and commercial tools
+## Try it before the next occasion
 
-Before building this workbench, I compared the most widely used open-source personal CRMs, wishlist apps, and commercial gift finders:
+Two days before the next anniversary, birthday, or dinner with your partner's parents, open the [live bilingual workbench](https://liyuk.github.io/gift-waymark/?tab=universe&lang=en) in your browser and step through the four tabs. It ships as a single static page with no external CDN fonts or scripts; everything you enter stays in your browser's `localStorage` and exports to JSON anytime.
 
-| Tool | License & Model | Core Data Model | Real Strength | Where Single-Giver Decisions Stall |
-| --- | --- | --- | --- | --- |
-| **Monica** | AGPL-3.0 OSS (26k+ stars) + hosted paid plans | Personal life CRM (`gift_ideas`, `outing_ideas`, and full MCP server) | Strong self-hosted privacy and structured records for allergies, diets, and contacts | Gift ideas are flat text plus links with no epistemic grading, blind-buy gates, or lead-time comparisons |
-| **Wishlist** (`cmintey/wishlist`) | MIT OSS self-hosted (720+ stars) | Recipient-authored wishlist with anonymous claim locks | Clean family group isolation and duplicate prevention when claiming items | Assumes the recipient will write a wishlist; breaks down for partners, elders, or mentors who "need nothing" |
-| **Giftmanager** (`icbestCA/giftmanager`) | MIT OSS self-hosted (250+ stars, Python/Flask) | Giver-authored gift ideas and past gift log | Pure Python self-hosting; genuinely tracks ideas for others and prevents next-year repeats | Still a flat `description + link + price` CRUD list without natural check scripts, lead times, or redlines |
-| **Elfster** | Closed-source free SaaS (ads + affiliate links) | Group gift exchange draws (Secret Santa / White Elephant) | Unmatched for group exclusions, draws, and anonymous group Q&A | Heavy zodiac and gendered merchandising ("Sagittarius Gifts", "Gifts for Him"), opposite to person-first picking |
-| **DreamGift** | Closed-source free SaaS (100% Amazon affiliate) | Zero-signup chat shopper | Zero friction; spits out Amazon links immediately by holiday and role | Locked to one store catalog with no persistent clue memory, treating casual guesses as truth for blind SKU buys |
-| **`gift-waymark`** | MIT OSS (Python 3.12 stdlib + strict TypeScript offline bundle) | Set context -> 4x3 universe -> shortlist desk -> delivery archive | Zero ads/affiliates, 114 MECE directions, clue grading, 4-metric comparison, check scripts, and Plan B pivots | Single-giver workbench only; deliberately omits group draws and live retail price scraping |
-
-That comparison makes the choice of tool straightforward:
-
-- **Running a Secret Santa or White Elephant draw for a team or large family**: Use **Elfster** or self-hosted **Wishlist (`cmintey/wishlist`)**.
-- **Building a public wedding or baby registry for guests to claim**: Use **Wishlist**, **GiftList**, or **MyRegistry**.
-- **Syncing thousands of LinkedIn, email, and WhatsApp contacts**: Use **Monica** or **Dex**.
-- **Wanting an instant retail link for "25-year-old guy under \$30"**: Use **DreamGift**, since `gift-waymark` refuses to invent shopping links or encourage blind guessing.
-
-## How to use it, and what stays intentionally thin
-
-To try it for a real gift in 30 seconds, open the [live bilingual workbench](https://liyuk.github.io/gift-waymark/) (`?tab=universe&lang=en` for English or `?tab=universe&lang=zh` for Chinese). It ships as a zero-CDN static page with no login wall; everything you enter stays in your browser's `localStorage` and can be exported to JSON anytime. Set your recipient, scenario, budget cap, and redlines in Step 1, shortlist two or three candidates in Step 2, grab the confirmation script and Plan B in Step 3, and log the final pick in Step 4.
-
-If you want to run the CLI locally, hook clues up to a coding assistant, or customize the catalog, clone the repository. The backend uses only the Python 3.12 standard library (zero third-party `pip` dependencies), and the frontend uses `typescript` as its sole devDependency:
+If you want to run the CLI locally, edit the 4x3 catalog, or connect clues to a local coding assistant, clone the repository. The Python side uses only the Python 3.12 standard library, and the frontend build relies solely on `typescript` during development:
 
 ```bash
 git clone https://github.com/Liyuk/gift-waymark.git
 cd gift-waymark
 
-# Run Python unit/integration tests and domain invariant checks
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m gift_waymark verify
-
-# Query the 4x3 catalog, special recipient groups, or high-pain scenarios
 PYTHONPATH=src python3 -m gift_waymark catalog --col food_tea_drink --scenario 48h_emergency
-PYTHONPATH=src python3 -m gift_waymark catalog --who special
 PYTHONPATH=src python3 -m gift_waymark match --who friend --scenario early_ambiguous
-
-# Start the scoped Read + Proposal-Only local MCP stdio server
-PYTHONPATH=src python3 -m gift_waymark mcp
 ```
 
-To edit the strict TypeScript UI under `web/src/` and rebuild the standalone offline page, run `npm ci && npm run typecheck && npm run build:demo`.
+To rebuild the standalone page after editing `web/src/`, run `npm ci && npm run typecheck && npm run build:demo`.
 
-One technical boundary is enforced on purpose: `mcp_server.py` only gives external AI agents read access plus a restricted proposal tool (`propose_clue_from_chat`). Any clue an agent extracts from chat is clamped to `UnverifiedGuess` or `MentionedWish` and tagged `PENDING_HUMAN_CONFIRMATION` until a person approves it, and offline rules block any fabricated retail URLs, prices, or SKUs. A workbench can narrow 114 options down to three and hand you a natural question to ask, yet it still cannot guess well if you never watch what someone uses and never ask once.
+The boundaries are deliberate: `gift-waymark` does not run group Secret Santa draws or public registries, carries no affiliate links, and offline rules forbid fabricating retail URLs, prices, or SKUs. For AI agents, `mcp_server.py` exposes only read queries plus a proposal tool (`propose_clue_from_chat`) that clamps extracted clues to `PENDING_HUMAN_CONFIRMATION` until a person approves them. A workbench can narrow 114 directions down to three and give you an easy line to ask, yet if you never notice what someone reaches for and never ask once, no funnel can guess for you.

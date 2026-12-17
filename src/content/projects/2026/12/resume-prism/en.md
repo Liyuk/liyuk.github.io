@@ -1,7 +1,7 @@
 ---
-title: "resume-prism: A Zero-Upload Five-Lens Resume Diagnostic Bench and Probe Lab"
+title: "resume-prism: No Composite Score, No Ghostwriting—Five Lenses and Three-Tier Probes to Ground Your Resume"
 seoTitle: "resume-prism: Zero-Upload Five-Lens Resume Diagnostics"
-description: "A zero-upload, browser-local resume diagnostic bench shaped by reviewing 3,000-4,000 resumes: parses PDF, Markdown, and JSON locally, splits drafts across HR and four interviewer lenses, flags ungrounded claims, and bridges to Interview Compass."
+description: "A zero-upload, browser-local resume diagnostic bench built from reviewing 3,000–4,000 resumes: parses PDF, Markdown, and JSON locally, splits drafts across HR and four interviewer lenses, catches denominator-free percentages and AI filler, generates three-tier probes, and links to Interview Compass."
 primaryQuery: "zero-upload local resume diagnostic tool"
 searchIntent: project
 relatedQueries: ["why AI rewritten resumes fail interviews", "HR vs interviewer resume screening criteria", "browser-local PDF resume analyzer privacy", "resume-prism vs interview-compass"]
@@ -13,103 +13,82 @@ repositoryUrl: https://github.com/Liyuk/resume-prism
 hero:
   src: /images/projects/resume-prism/hero.webp
   alt: "The resume-prism browser workbench with local PDF, Markdown, TXT, and JSON drop-zone input on the left and five parallel reader spectra from HR to Skip-Level Leader on the right"
-  caption: "The Five Reader Spectra workbench (v1.2.0). All parsing and rule scans run locally in the browser with no 0-100 composite score and no one-click bullet ghostwriting."
+  caption: "The Five Reader Spectra workbench (v1.2.0). All parsing and rule scans run locally in the browser with no 0–100 composite score and no one-click AI ghostwriting."
 draft: true
 tags: [interview, hiring, career-development, campus-recruitment, engineering-management, open-source, typescript, judgment]
 translationKey: 2026/12/resume-prism
 ---
 
-After writing [How to Revise Your Resume: What HR and Interviewers Actually Look For](/en/consulting/2026/12/how-to-revise-your-resume/), I noticed a sticking point even more common than not knowing how to write a resume at all. People often bring a draft that AI tools have already polished into tidy prose, packed with lines like "spearheaded 0-to-1 architecture" and "boosted team efficiency by 50%," and scoring well on popular resume-rating sites. Then they walk into an interview, get two follow-up questions on a bullet saying "built a web video player" (codecs, multi-tab memory limits, garbage collection), and fall apart on the spot.
+Countless AI-polished resumes carry almost the exact same line:
 
-First, it helps to draw the line between this project and [Interview Compass](/en/projects/2026/10/interview-compass/). **Interview Compass covers the downstream half once you enter interviews or promotion reviews**: defining what a role needs to solve, mapping question intent, and organizing evidence against four calibration levels. [`resume-prism`](https://github.com/Liyuk/resume-prism) (`v1.2.0`, MIT license) is the **upstream 15-minute pre-flight red-pen desk** before you send an application or promo packet. It runs 100% locally in your browser with zero file uploads, accepts `.pdf`, `.md`, `.txt`, and `.json` (JSON Resume) drafts, refuses to output an arbitrary 0-100 score or rewrite bullets for you, and separates one resume across HR, a direct hiring manager, and three interviewer lenses so fragile claims get tightened before they hit a live room, then links surviving stories straight into Interview Compass.
+> "Spearheaded end-to-end architecture of the Web video player from scratch across the core platform, improving playback performance by 50%."
 
-## Why split a resume into five spectra instead of computing one score
+Drop that sentence into a typical resume grader and it scores well—every keyword and percentage is in place. Sit down in a live interview, though, and watch what happens on the second follow-up question: how did you fall back between hardware and software decoding across multiple browser tabs, how did your sliding-window GC cap memory spikes, and what sample set gave you that 50%? Anyone who dressed up a third-party player SDK as "from-scratch architecture" stalls right there.
 
-Generic resume tools backfire because both sides picture one blurry "employer." In real hiring, a resume passes through five distinct readers: an HR screener, a fundamentals interviewer, a cross-check interviewer, a direct hiring manager, and a skip-level leader. The same line ("owned component development, improved performance by 50%") may look tidy to an HR keyword pass while raising immediate red flags for a cross-check interviewer because it lacks a personal slice and a baseline. Collapsing opposite signals into a single 0-100 score erases the exact warning you need and pushes applicants to stuff even more unverified numbers onto the page.
+It helps to draw the boundary with this site's companion tool first: [Interview Compass](/en/projects/2026/10/interview-compass/) handles the downstream half once you reach interviews or promotion packets, helping you define the problem a role exists to solve and structure spoken evidence against four calibration levels. [`resume-prism`](https://github.com/Liyuk/resume-prism) (`v1.2.0`, MIT license)—paired with a browser-only [local workbench](https://liyuk.github.io/resume-prism/)—turns the review criteria from [How to Revise Your Resume](/en/consulting/2026/12/how-to-revise-your-resume/) into an upstream red-pen check before you send an application. It parses `.pdf`, `.md`, `.txt`, and `.json` drafts on your machine, refuses to hand out a 0–100 composite score or rewrite bullets for you, and passes each claim in front of five distinct readers so shaky wording gets tightened before it enters the room.
 
-```mermaid
-flowchart LR
-    Input["Local PDF (pdfjs-dist) / MD / TXT / JSON + JD"] --> PdfHelper["(y, x) Reading-Order & Bullet Reconstruction"]
-    PdfHelper --> Parser["Deterministic Parser & Metric Tokenizer"]
-    Parser --> Scanner["Anti-AI-Bloat, Attribution & Ceiling Scanner"]
-    Scanner --> Triage["Keep / Narrow / Cut Triage"]
-    Parser --> Lenses["Five Reader Spectra (Zero Composite Score)"]
-    Scanner --> Lenses
-    Triage --> Probes["3-Tier Cascading Probes (L1 -> L2 -> L3)"]
-    Probes --> Inline["Red-Pen Bullet Drill & Live Inline Revision"]
-    Inline --> Exports["revised-resume.md + interview-defense-cheatsheet.md"]
-    Scanner --> Bridge["Interview Compass Bridge (Domains A-H)"]
-    Bridge --> Packet["Sanitized 1v1 Diagnostic Packet"]
-```
+## How Five Readers Dissect One "Video Player" Bullet
 
-The pure-TypeScript engine runs across four connected pieces:
+A real resume has to clear at least five different readers: an HR screener, a fundamentals interviewer, a cross-check interviewer, a direct hiring manager, and a skip-level leader. Averaging five conflicting signals into a single 0–100 score blurs away the exact lines you need to fix.
 
-**1. Browser-local PDF reconstruction and stage-calibrated Five Reader Spectra (`src/pdf.ts`, `src/engine/lenses.ts`).** When you drop a PDF into the workbench, a self-hosted `pdfjs-dist` worker (`docs/vendor/pdfjs/`, with zero external CDNs) reconstructs reading order, section headers, and wrapped bullets from `(y, x)` coordinates locally. You pick a target career stage (`Intern`, `Campus / New Grad`, `Mid-Senior IC`, or `Engineering Manager`) alongside two recurring real-world switches: **Non-Linear / Gap History** (checking for plain context around shutdowns or lateral moves instead of forced upward spin) and **Hobby-to-Pro Crossover** (adding checks for business model, stakeholder work, KPIs, and passion-versus-role boundaries). Stack keywords earn credit at intern or campus levels to prove fundamentals, whereas at senior or management levels a page full of API integration and slow-SQL fixes flags a stage mismatch.
+Take the repository's built-in campus frontend fixture (`campus-new-grad`) to see what `resume-prism` actually outputs across the five lenses, three-tier probes, and tightened rewrite:
 
-**2. Anti-AI-bloat, attribution, and 20%-30% editing-ceiling scanner (`src/engine/scanner.ts`).** Deterministic bilingual rules catch five common interview traps: **attribution inflation** (claiming solo 0-to-1 leadership on multi-team work without team size or personal scope), **denominator-free metrics** (isolated `+50%` or `3x` claims with no baseline, sample window, or counter-metric; when business data is unavailable, rules steer toward reproducible stability baselines rather than invented percentages), **execution logs**, **AI clichés**, and the **20%-30% editing ceiling** (`ai-veneer-ceiling`, reminding users how much leverage wording alone actually has). Every bullet is then triaged into `Keep`, `Narrow`, or `Cut` to protect the top three proof points per role.
+<details open>
+<summary>Open the dissection log: five-lens scan, L1–L3 Video Player probes, and the tightened rewrite</summary>
 
-**3. "Video Player Test" 3-tier probes and live inline revision (`src/engine/probes.ts`, `src/workbench.ts`).** For flagged or load-bearing bullets, domain-specific probe packs generate cascading drill questions (`L1 Ownership & Baseline` for cross-check, `L2 Constraints & Alternatives Rejected` for fundamentals, `L3 Failure Modes & Metric Causality` for managers), paired with an explicit reminder at the bottom of every card: **keep trade-offs and rejected options for your 90-second spoken answer rather than cramming them onto the page**. You can edit any red-pen bullet inline (`Drill & Revise Bullet`), watch the deterministic rules re-score live until the line turns forest green (`within-ceiling`), and export `revised-resume.md` plus `interview-defense-cheatsheet.md` in one click.
+**Draft under inspection (stage: `Campus / New Grad` · `Frontend`):**
+- `Spearheaded end-to-end architecture of the Web video player from scratch across the core platform, improving playback performance by 50%.`
+- Sibling bullets in the same internship block: `Responsible for developing live comment UI widgets, integrating APIs, and fixing bugs, significantly improved team efficiency.` / `Built from scratch a holistic component build workflow that delivered 3x developer productivity.`
+
+**Layer 1: Rule scan and what lights up across the five lenses**
+- **Attribution inflation (`attribution-inflation` · critical)**: `"Spearheaded"` and `"from scratch across the core platform"` turn a team player into solo ownership with no team headcount or personal module slice; the cross-check interviewer (Lens 3) exposes that on the first question about teammate boundaries.
+- **Denominator-free metrics (`denominator-free-metric` · critical)**: `"50%"` and `"3x"` lack a pre-change baseline, sample window, and counter-metric; when real business numbers are unavailable, rules tell you to fall back to reproducible stability baselines rather than making up percentages.
+- **Stage mismatch and AI clichés (`stage-mismatch` / `ai-veneer-ceiling`)**: An internship bullet wears five-year architecture slogans (`"holistic"`, `"significantly improved"`); the draft triggers `3` critical flags (`4` in the EN fixture, `3` in ZH) and `9` total flags, landing in `exceeds-defensible-depth`.
+- **Triage**: The video player line has real technical footing, so it is marked `Narrow`; pure filler lines are marked `Cut`.
+
+**Layer 2: The "Video Player Test" three-tier probe tree (`L1 → L2 → L3`)**
+- **L1 · Context & Ownership (Cross-Check · Lens 3)**: What state was the playback pipeline in before you touched it? How many engineers were on the team, what did teammates own, and which exact decision or module was yours? For `"50%"`, what were the baseline, denominator, sample window, and industry norm?
+- **L2 · Constraints & Alternatives (Fundamentals · Lens 2)**: Which codecs did you choose (H.264, H.265, hardware vs. software fallback)? How did you cap CPU and memory across multiple tabs or app instances, virtualize or decouple the container, and trigger sliding-window GC?
+- **L3 · Failure Modes & Causality (HM & Skip-Level · Lens 4 / 5)**: What broke in production (black first frame, seek deadlock, multi-tab OOM crash)? Without final retention attribution, how did you isolate startup latency and peak memory against comparable products, and which higher-complexity decoding option did you reject?
+- *The Video Player Rule*: **Keep those rejected alternatives and implementation trade-offs off the resume page**—plant a clean, verifiable outcome hook on paper and hold the three-layer defense for a 90-second spoken answer.
+
+**Layer 3: Inline narrowing (`within-ceiling` · critical flags `4 → 0`, total flags `9 → 0`)**
+- State team context: `Frontend Intern @ Nebula Media (6-person playback squad, 2025.07 - 2025.11)`
+- Tightened bullet 1: `To reduce playback drop-off caused by peak-hour lag and multi-tab crashes, I personally owned container decoupling and sliding-window GC reclamation, bringing startup latency and peak client memory within the stability baseline of comparable products (verified across 120 1080p test sessions, 0 OOM crashes at 4 concurrent tabs).`
+- Tightened bullet 2: `Added abort tokens for HLS/MSE prefetching and structured playback trace logs so black-first-frame defects shifted from irreproducible to deterministically replayable.`
+
+</details>
+
+You never need to memorize rule IDs in the workbench. Open a `Keep / Narrow / Cut` card, edit the flagged line directly, and the rule scanner re-runs on every keystroke until the inflated phrasing drops back into the green `within-ceiling` band.
 
 ![resume-prism triage cards and 3-tier cascading probe trees after local PDF parsing showing Keep, Narrow, and Cut cards alongside Video Player Test follow-up layers](/images/projects/resume-prism/probes-and-triage.webp)
-*Triage and 3-tier probe view after local PDF parsing, breaking each load-bearing bullet into L1 ownership, L2 constraints, and L3 causality checks.*
+*Triage and three-tier probe view after local PDF parsing, splitting each load-bearing bullet into L1 ownership, L2 constraints, and L3 causality checks.*
 
-**4. Bilingual Before/After benchmarks and Interview Compass bridge (`src/bridge/interview-compass.ts`).** To test that strict rules do not punish grounded writing, the repository locks four bilingual synthetic studies (campus frontend, mid-senior frontend with an involuntary team shutdown, senior commerce backend, and engineering manager) in paired over-packaged (`Before`) and evidence-grounded (`After`) versions. Running `npm test` drops all critical flags to zero (for example, campus frontend drops from `4` to `0` critical flags in English and `3` to `0` in Chinese, with total flags falling from `9` to `0` in both; senior frontend total flags drop from `11` to `0` in English and `12` to `0` in Chinese), moving every case into `within-ceiling`. Remaining gaps map directly to `A-H` domains in [Interview Compass](/en/projects/2026/10/interview-compass/) (centering on Domain `C` metrics causality and Domain `H` attribution and integrity) with stage-matched bilingual deep links.
+The repository locks four bilingual case studies (campus frontend, mid-senior frontend after a business-line shutdown, senior commerce backend, and engineering manager). Running `npm test` confirms that every `After` revision drives critical and total flags to zero (`9 → 0` in both EN and ZH for campus frontend; `11 → 0` EN and `12 → 0` ZH for senior frontend)—strict rules block empty inflation without punishing grounded work.
 
 ![resume-prism Before vs After diff view comparing an over-packaged campus frontend draft with 9 red-pen flags against an evidence-grounded version with 0 flags](/images/projects/resume-prism/before-after-diff.webp)
-*Before vs. After diff: narrowing "spearheaded company-wide video player, +50% performance" into personal module ownership, test concurrency, and comparable stability baselines.*
+*Before vs. After diff: narrowing "Spearheaded... video player... 50%" into personal module scope inside a 6-person squad, 120 test sessions, and replayable trace logs.*
 
-## Comparing open-source tools and commercial ATS scanners
+## Local Parsing, the 20%–30% Ceiling, and Where Other Resume Tools Diverge
 
-Before building this, I checked where existing open-source tools and commercial scanners focus. They largely solve a different job:
+When you drop a PDF into the workbench, a self-hosted `pdfjs-dist` worker (`docs/vendor/pdfjs/`, with no external CDN) reconstructs reading order, section headings, and wrapped bullets from `(y, x)` coordinates locally in your browser; pasting Markdown, plain text, or JSON Resume skips PDF extraction altogether. One format limit up front: **`.docx` files are not parsed directly** because Word text boxes and nested tables scramble multi-column reading order. Export to a PDF with a selectable text layer or paste plain text instead; image-only scanned PDFs are also rejected with a clear prompt.
 
-- **Reactive Resume** (MIT): A strong open-source visual builder and PDF renderer (18 templates) whose browser `/ats-checker` checks formatting readability and text extraction rather than five-interviewer separation or cascading follow-up probes.
-- **OpenResume** (AGPL-3.0): A single-column US-style resume builder and `pdf.js` parser that checks whether English fields (name, email, phone, sections) extract cleanly; it deliberately stops at structural ATS parsing rather than stage calibration, attribution checks, or bilingual interview probes.
-- **Resume-Matcher** (Apache-2.0): A local FastAPI, Next.js, and Ollama harness designed to tailor a master resume to a target JD around a composite ATS match score and LLM rewrites, taking the opposite stance from `resume-prism`'s zero-ghostwriting, zero-score design.
-- **Commercial ATS scanners and AI writers** (`Jobscan`, `Resume Worded`, `Teal HQ`, `Kickresume`, paid tiers roughly \$24 to \$49.95/month): Optimize around chasing an opaque 80%+ match rate or 90+ score with cloud AI rewrites. Real ATS systems do not rank applicants by those third-party percentages, and hosted scanners send resume drafts through vendor clouds and third-party AI subprocessors.
+Alongside the four career stages (`Intern`, `Campus / New Grad`, `Mid-Senior IC`, `Engineering Manager`), the engine includes two switches drawn from consulting sessions: **Non-Linear / Gap History** (checking that shutdowns or lateral moves have a plain factual line rather than a forced upward arc) and **Hobby-to-Pro Crossover** (injecting four reality checks into the Skip-Level lens: commercial model, people-facing execution, KPI accountability, and job-versus-passion boundaries). Behind the whole scanner sits one hard rule: **resume editing only unlocks roughly 20%–30% upside** (`ai-veneer-ceiling`). It can clarify real work you explained poorly, not manufacture depth you never built. Once your bullets are grounded, `src/bridge/interview-compass.ts` deep-links weak spots straight into [Interview Compass](/en/projects/2026/10/interview-compass/) domains `A–H`, centered on Domain `C` (metrics causality) and Domain `H` (attribution and integrity).
 
-If you want layout templates and PDF typesetting, use **Reactive Resume** or **RenderCV**. Use `resume-prism` when you already have a working draft and want a pre-application stress test against live interview probing.
+That stance puts `resume-prism` in a different category from other tools. **Reactive Resume** (MIT) and **RenderCV** focus on visual layout and clean PDF typesetting; **OpenResume** (AGPL-3.0) focuses on US single-column formatting and `pdf.js` field extraction; **Resume-Matcher** (Apache-2.0) pairs local Ollama models with a composite ATS match score to rewrite drafts; and commercial scanners and AI writers like **Jobscan**, **Resume Worded**, **Teal HQ**, and **Kickresume** (paid plans around \$24–\$49.95/month) revolve around chasing an 80%+ match rate or 90+ score with cloud rewrites. Use Reactive Resume or RenderCV when you want layout and PDF export; use `resume-prism` right before submitting to put your draft in front of five skeptical readers and cut out every line that crumbles under probing.
 
-## Privacy guarantees, current status, and honest boundaries
+## Run Your Own Draft Through the Five Lenses
 
-**Privacy model:** All `.pdf`, `.md`, `.txt`, and `.json` parsing and five-lens rule checks execute locally in your browser or local Node process. **Nothing is uploaded to a server, and no remote LLM calls are made.** Resume text only leaves your browser if you explicitly copy the **Oral-Drill Prompt** or **Defense Brief** to paste into an external model yourself, or click **Copy Sanitized Diagnostic Packet** (which strips names, emails, phones, URLs, and company names) to share with a human mentor for 1-on-1 calibration.
+Open the [browser workbench](https://liyuk.github.io/resume-prism/) (`?lang=en` or `?lang=zh`), drop in a local `.pdf`, `.md`, `.txt`, or `.json` file—or start with `Quick 1–3 Bullet Check` or the `4 Before / After` studies—and edit flagged lines until they turn green, then export `revised-resume.md` and `interview-defense-cheatsheet.md`. If you want human calibration from a mentor, **Copy Sanitized Diagnostic Packet** strips names, emails, phones, URLs, and company names first; only that deliberate copy action (or exporting the Oral-Drill Prompt yourself) sends text outside the browser tab.
 
-**Current status and limits:** At `v1.2.0` (`active`), strict typechecking and `18/18` Node 24 tests pass across `(y, x)` PDF coordinate reconstruction, JSON Resume parsing, bilingual scanning, inline re-scoring, CLI commands, and the read-only stdio MCP server. The boundaries are just as explicit:
-
-- **Input format limits:** Local PDF parsing requires a selectable text layer, so image-only scanned PDFs cannot be extracted directly, and **`.docx` files are not parsed directly** (export to a text-layer PDF or paste Markdown or plain text instead). Complex multi-column layouts are still worth a quick glance in the left-hand text box for line wrapping.
-- **Rule limits:** Deterministic rules catch common fluff patterns, missing denominators, and stage mismatches, not subtle fabricated details buried in domain jargon. Only speaking through the three-tier probes out loud verifies real depth.
-- **Explicit non-goals:** No visual typesetting or PDF export, no one-click AI rewriting or outline generation, no 0-100 composite score or hire/reject verdict, and no bulk HR screening or job-application autofill.
-
-## How to use it
-
-**30-second browser demo:** Open the [resume-prism workbench](https://liyuk.github.io/resume-prism/) (`?lang=en` or `?lang=zh`), drop a local `.pdf`, `.md`, `.txt`, or `.json` file (or start with `Quick 1-3 Bullet Check` or `4 Before / After Case Studies`), inspect the five reader lenses for your target career stage, edit red-pen bullets inline in `Keep / Narrow / Cut` and the 3-tier probes until they turn green, and export `revised-resume.md` and `interview-defense-cheatsheet.md`.
-
-**Local CLI and read-only MCP server (Node >= 24):**
+In a terminal or local coding assistant on Node 24+, you can run the CLI or read-only stdio MCP server directly:
 
 ```sh
-git clone https://github.com/Liyuk/resume-prism.git
-cd resume-prism
-npm ci
-npm test
-```
-
-Run diagnostics, generate probe trees, or attach the read-only stdio MCP tools to a local coding assistant:
-
-```sh
-# Analyze a local PDF or Markdown resume (with an optional target JD file)
-node ./bin/resume-prism.mjs analyze \
-  --file ./tests/fixtures/sample-resume.pdf \
-  --stage mid-senior \
-  --role frontend \
-  --lang en
-
-# Generate 3-tier "Video Player Test" probes
-node ./bin/resume-prism.mjs probes --preset campus-new-grad --lang zh-CN
-
-# Compare Before vs. After calibration changes
-node ./bin/resume-prism.mjs compare --preset senior-frontend-fullstack --lang en
-
-# Start the read-only stdio MCP server (analyze_resume, generate_probes, compare_revisions, bridge_interview_compass)
+git clone https://github.com/Liyuk/resume-prism.git && cd resume-prism
+npm ci && npm test
+node ./bin/resume-prism.mjs analyze --file ./tests/fixtures/sample-resume.pdf --stage mid-senior --role frontend --lang en
+node ./bin/resume-prism.mjs probes --preset campus-new-grad --lang en
 node ./bin/resume-prism.mjs mcp
 ```
 
-If you encounter a false-positive rule or a PDF reading-order edge case on a real draft, feel free to share an anonymized sample as an issue in the [GitHub repository](https://github.com/Liyuk/resume-prism).
+A few clear limits keep expectations honest: **it cannot prove authorship or truthfulness**—deterministic rules catch common phrasing inflation, missing denominators, and stage mismatches, not plausible benchmark numbers fabricated in domain jargon; **and it cannot replace a domain mock interview**—only answering L1–L3 aloud without notes, or letting a peer in your field press you through all three layers, tests live depth. It also **does not typeset or export PDFs, ghostwrite bullets, emit 0–100 scores, or parse `.docx` files and image scans**. Anonymized false-positive bullets or tricky multi-column PDF samples are welcome via issues in the [GitHub repository](https://github.com/Liyuk/resume-prism).

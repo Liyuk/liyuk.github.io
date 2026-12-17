@@ -1,5 +1,5 @@
 ---
-title: "resume-prism：不打总分也不代写，按五类审阅视角和三层追问自检简历"
+title: "resume-prism：不打总分也不代写，用五面镜子和三层追问把简历拆实"
 seoTitle: "resume-prism：零上传五视角简历诊断与追问校准"
 description: "基于十年三四千份简历审阅经验做的零上传开源诊断台：本地解析 PDF/Markdown/JSON 简历，按 HR 与四类面试官五束视角拆解，拦住无分母百分比与 AI 套话，生成三层追问并直连 Interview Compass。"
 primaryQuery: "本地简历诊断与面试追问校准工具"
@@ -13,103 +13,82 @@ repositoryUrl: https://github.com/Liyuk/resume-prism
 hero:
   src: /images/projects/resume-prism/hero.webp
   alt: "resume-prism 浏览器本地工作台，左侧支持拖入 PDF、MD、TXT 或 JSON 简历，右侧按 HR 初筛与四类面试官五束视角并列展示校准线索"
-  caption: "五束审阅光谱工作台（v1.2.0）。全部解析与规则扫描均在浏览器本地执行，不给 0–100 总分，也不提供一键 AI 代写。"
+  caption: "五束审阅光谱工作台（v1.2.0）。所有解析与规则扫描均在浏览器本地执行，不给 0–100 总分，也不做一键 AI 代写。"
 draft: true
 tags: [interview, hiring, career-development, campus-recruitment, engineering-management, open-source, typescript, judgment]
 translationKey: 2026/12/resume-prism
 ---
 
-写完[《简历怎么改：看过三四千份简历后，从 HR 到面试官都在看什么》](/consulting/2026/12/how-to-revise-your-resume/)之后，我注意到一个比“不会写”更常见的卡点：很多人手里已经拿着一份被 AI 润色得非常工整的简历，满篇都是“主导从 0 到 1 架构”“赋能团队效率提升 50%”，丢进常见简历打分网站也能拿到高分；结果真坐进面试间，对方顺着其中一句“负责开发 Web 视频播放器”连问两句编解码、多开内存控制或垃圾回收机制，自己当场就接不住了。
+很多拿过 AI 改稿的简历，都写过几乎一模一样的一句：
 
-先把它和站里另一个项目 [Interview Compass](/projects/2026/10/interview-compass/) 的分工划清楚：**Interview Compass 管的是进到面试与晋升评审之后的“下游对齐”**——先看清岗位要解决什么问题，再按题目意图和 1–4 档证据标准组织口头回答与晋升述职材料；而 [`resume-prism`](https://github.com/Liyuk/resume-prism)（`v1.2.0`，MIT 协议）则是**投递或述职前 15 分钟的“上游红笔体检台”**——一个 100% 在浏览器本地运行的零上传诊断工具，支持直接拖入 `.pdf`、`.md`、`.txt` 或 `.json`（JSON Resume）草稿，不给模糊的 0–100 综合分，也坚决不替人代写改稿，只把一份简历拆给 HR、直接招聘主管和三类面试官分别审视，把脆弱表达在出门前提前拆实，再把留下的真经历直接桥接进 Interview Compass 继续演练。
+> “主导 Web 端视频播放器从 0 到 1 架构设计，负责编码流接入、预加载及多开内存优化，性能提升 50%。”
 
-## 为什么把简历拆成五束光谱，而不是算一个总分
+丢进简历打分站，这行字通常能拿高分——关键词和数字全齐。可真坐进面试间，面试官顺着它问到第二句——“多开标签页时硬件与软解怎么兜底、滑动窗口 GC 怎么压内存峰值、50% 相对哪组样本测出来的”——把三方播放器 SDK 包装成“从 0 到 1 架构”的候选人，当场就会接不住。
 
-通用改简历工具容易帮倒忙，原因在于两边都在把收件人想象成一个模糊的“招聘方”。而在真实招聘里，一份简历至少要过五类完全不同的审阅者：HR 初筛官、基础面面试官、交叉验证面试官、直接招聘主管（Direct HM）和跨级领导（Skip-Level）。同一句“负责组件开发、性能提升 50%”，在 HR 关键词初筛眼里看着很工整，到了交叉验证面试官眼里却因为缺个人切片和原始基线直接亮红灯。如果用一个 0–100 综合分把相反的信号平均掉，不仅丢失了具体动作提示，还会诱导人继续往简历里硬塞数字。
+先划清它和站里另一项目的分工：[Interview Compass](/projects/2026/10/interview-compass/) 负责进面与晋升评审后的下游准备，按题目意图和 1–4 档证据标准组织口头作答；而我把[《简历怎么改》](/consulting/2026/12/how-to-revise-your-resume/)里的审阅标尺做成了开源的 [`resume-prism`](https://github.com/Liyuk/resume-prism)（`v1.2.0`，MIT 协议），配了纯前端运行的[本地工作台](https://liyuk.github.io/resume-prism/)。它是投递前的上游红笔体检台：本地解析 `.pdf`、`.md`、`.txt` 或 `.json`，不打 0–100 总分也不代写，只把经历拆给五类审阅者照一遍，把经不起追问的表达在出门前改实。
 
-```mermaid
-flowchart LR
-    Input["Local PDF (pdfjs-dist) / MD / TXT / JSON + JD"] --> PdfHelper["(y, x) Reading-Order & Bullet Reconstruction"]
-    PdfHelper --> Parser["Deterministic Parser & Metric Tokenizer"]
-    Parser --> Scanner["Anti-AI-Bloat, Attribution & Ceiling Scanner"]
-    Scanner --> Triage["Keep / Narrow / Cut Triage"]
-    Parser --> Lenses["Five Reader Spectra (Zero Composite Score)"]
-    Scanner --> Lenses
-    Triage --> Probes["3-Tier Cascading Probes (L1 -> L2 -> L3)"]
-    Probes --> Inline["Red-Pen Bullet Drill & Live Inline Revision"]
-    Inline --> Exports["revised-resume.md + interview-defense-cheatsheet.md"]
-    Scanner --> Bridge["Interview Compass Bridge (Domains A-H)"]
-    Bridge --> Packet["Sanitized 1v1 Diagnostic Packet"]
-```
+## 一句“视频播放器”经历，五类审阅者各自怎么拆
 
-整套纯 TypeScript 引擎按四块协同工作：
+一份简历至少要过五类人：HR 初筛官、基础面面试官、交叉验证面试官、直接招聘主管（Direct HM）和跨级领导（Skip-Level）。把五双眼睛看到的不同风险揉成一个 0–100 综合分，只会抹平真正该改的地方。
 
-**1. 浏览器本地 PDF 坐标还原与分阶段“五束光谱”（`src/pdf.ts`、`src/engine/lenses.ts`）。** 本地拖入 PDF 时，由仓库内静态自托管的 `pdfjs-dist`（`docs/vendor/pdfjs/`，无外部 CDN）按 `(y, x)` 坐标还原阅读顺序、章节标题和折行要点。引擎要求先选定目标阶段（`Intern`、`Campus / New Grad`、`Mid-Senior IC`、`Engineering Manager`），以及两个在咨询中反复遇到的开关——**非连续/被动转岗经历**（检查是否客观交代了业务关停或平调，而不是硬拗虚假向上曲线）和**圈内爱好跨界**（注入商业模式、人的协作、KPI 考核与热爱边界四问）。同样写技术栈名词，校招保留准确底层机制能帮助确认基本盘，到了中高级或管理岗如果通篇还是“接口联调、写 SQL 慢查询”，就会被直接标成阶段错位。
+拿仓库自带的校招前端样本（`campus-new-grad`）做一次实录解剖，看那句“视频播放器”跑完五束光谱、三层追问并收窄改实后的真实输出：
 
-**2. 反 AI 套话、归因膨胀与“20%–30% 改写上限”扫描（`src/engine/scanner.ts`）。** 规则库专门拦五类最容易在面试现场露馅的写法：**归因膨胀**（把团队或公司级结果写成个人“从 0 到 1 主导”却不交代人数与个人切片）、**无分母百分比**（写“提升 50% / 3 倍”却没有原基线、样本窗口或反指标护栏；没法拿到业务数据时，规则会提示落回可复现或稳定性基线，绝不怂恿现编数字）、**执行流水账**、**AI 空话套话**，以及提醒**改简历只能释放约 20% 到 30% 的表达空间**（`ai-veneer-ceiling`）。每条经历随后按 `Keep / Narrow / Cut` 分诊，优先保住能证明判断的 Top 3 亮点。
+<details open>
+<summary>展开解剖实录：五束视角诊断、L1–L3 视频播放器追问树与改实结果</summary>
 
-**3. “视频播放器测试”三层追问树与就地改实（`src/engine/probes.ts`、`src/workbench.ts`）。** 针对筛选出的高风险或核心经历，按领域机制包生成逐层加深的口头演练问题：`L1 个人归属与基线（交叉面） -> L2 约束条件与放弃的方案（基础面） -> L3 故障模式与指标因果（主管与跨级面）`，同时在每张卡片底部提醒读者：**这些选型代价和折中留在 90 秒口头回答里展开，不要硬塞满简历纸面**。工作台支持直接点击红笔标记的句子就地修改（`Drill & Revise Bullet`），每改一字规则扫描器都会实时重算，把过满的包装收窄后能直接看到标志转绿（`within-ceiling`），并一键导出修订后的 `revised-resume.md` 和上场前核对的 `interview-defense-cheatsheet.md`。
+**送检原稿（阶段设定：`Campus / New Grad` · `Frontend`）：**
+- `主导 Web 端视频播放器从 0 到 1 架构设计，负责编码流接入、预加载及多开内存优化，性能提升 50%。`
+- 同段其余两条：`负责直播间弹幕与评论组件日常开发、接口联调及线上 Bug 修复，显著提升了团队效能与系统稳定性。` / `全面重构组件库构建流程，实现研发效率提升 3 倍，形成完整闭环。`
+
+**第一层：规则扫描与五束视角各自亮什么灯**
+- **归因膨胀（`attribution-inflation` · critical）**：`主导`、`从 0 到 1` 把团队播放器写成了个人独揽，缺少团队人数与个人切片，交叉验证面（Lens 3）一问分工就会穿帮。
+- **无分母百分比（`denominator-free-metric` · critical）**：`50%` 和 `3 倍` 均无改造前原值、样本窗口与反指标护栏；规则提示拿不到业务口径时落回稳定性基线，绝不现编数字。
+- **阶段错位与 AI 套话（`stage-mismatch` / `ai-veneer-ceiling`）**：应届履历套用“从 0 到 1 架构设计”“形成完整闭环”等套话；草稿触发 `3` 项高危警报、共 `9` 项警报，处于 `exceeds-defensible-depth`。
+- **分诊动作**：播放器条目标为 `Narrow`（收窄保留）；空泛套话条目标 `Cut`。
+
+**第二层：“视频播放器测试”三层追问树（`L1 → L2 → L3`）**
+- **L1 · 归属与基线（交叉验证面 · Lens 3）**：接手前系统什么状态？团队几人、各自负责哪块，哪一刀是你独立承担？`50%` 的原值、分母、统计窗口与行业正常基线各是多少？
+- **L2 · 机制与约束（基础面 · Lens 2）**：底层用什么编解码格式（H.264 / H.265 / 硬软解码兜底）？多标签页下 CPU 与内存峰值怎么硬控？容器如何虚拟化或解耦，有没有滑动窗口与 GC 回收策略？
+- **L3 · 故障与因果（主管 & 跨级面 · Lens 4 / 5）**：线上出过什么播控故障（首帧黑屏、Seek 卡死、多开 OOM 崩溃）？拿不到最终留存归因时，怎么把起播耗时与内存峰值对齐到同类产品稳定基线，又放弃了哪套更复杂的解码方案？
+- *视频播放器原则*：**这些选型细节与替代方案不要硬塞满纸面**，简历只留可核验的结果钩子，把三层拆解留到 90 秒口头作答。
+
+**第三层：就地收窄改实（`within-ceiling` · 高危 `3 → 0`，总警报 `9 → 0`）**
+- 补全团队背景：`前端开发实习生 @ 星云互动（6 人媒体播放小组，2025.07 - 2025.11）`
+- 收窄后一：`针对高峰期卡顿和多标签页崩溃导致的播放流失，个人承担前端播放容器解耦与滑动窗口资源回收模块，将起播耗时与客户端内存峰值压到同类产品的线上稳定水准（压测样本 120 组 1080p 会话，多开 4 标签页无 OOM 崩溃）。`
+- 收窄后二：`围绕 H.264/MSE 编码流接入中的首帧黑屏异常，补齐预加载取消令牌与错误回放日志，使该问题从偶发不可复现变为可回放、可定位。`
+
+</details>
+
+实际使用时不必背规则 ID。点开 `Keep / Narrow / Cut` 卡片直接改原句，右侧扫描器会跟着每改一字实时重算，直到收进绿色安全区（`within-ceiling`）。
 
 ![resume-prism 分诊卡片与三层递进追问树视图：本地解析样本 PDF 后给出 Keep/Narrow/Cut 分诊和视频播放器测试三层追问](/images/projects/resume-prism/probes-and-triage.webp)
 *本地解析 PDF 后进入分诊与三层追问视图，把每条核心经历拆成 L1 归属、L2 约束与 L3 因果三层考题。*
 
-**4. 四组双语合成样本对照与直连 Interview Compass（`src/bridge/interview-compass.ts`）。** 为了验证规则不会误伤扎实经历，仓库用四组中英双语样本（校招前端、含业务关停平调的资深前端、资深电商交易后端、工程管理者）各自编写了过度包装版（`Before`）与证据落地版（`After`）：运行 `npm test` 实测高危警报全数清零（例如校招前端 EN/ZH 分别为 `4 → 0` 和 `3 → 0`，总警报均从 `9` 降为 `0`；资深前端 EN/ZH 总警报分别从 `11 → 0` 和 `12 → 0`），全部转入 `within-ceiling`。发现的弱项会直接映射回 [Interview Compass](/projects/2026/10/interview-compass/) 的 `A–H` 能力域（重点落在 `C` 指标因果与 `H` 归属诚信），提供带阶段参数的双语直达链接。
+仓库锁定了四组中英双语样本（校招前端、含业务线关停平调的资深前端、资深电商交易后端、工程经理）。实测四组 `After` 版在 `npm test` 里将高危与总警报全部清零（校招前端中英均为 `9 → 0`，资深前端中文 `12 → 0`、英文 `11 → 0`）——严格规则只拦空洞加戏，不惩罚扎实经历。
 
 ![resume-prism Before 与 After 校准对照视图：展示校招前端样本从 9 个红笔警报收敛到 0 个警报的原文对比](/images/projects/resume-prism/before-after-diff.webp)
-*Before vs After 对照视图：将“主导全公司视频播放器、性能提升 50%”收敛为个人切片、并发测试条件与同类产品稳定性基线。*
+*Before vs After 对照视图：把“主导视频播放器、性能提升 50%”收窄为 6 人小组个人边界、120 组压测样本与可回放日志。*
 
-## 和现有开源工具、商业 ATS 扫描器怎么选
+## 本地解析、20%–30% 上限，以及它与常见简历工具的差别
 
-动手前我对照过几类主流简历工具的实际定位，它们和 `resume-prism` 基本不在同一条赛道上：
+拖入 PDF 时，由静态自托管的 `pdfjs-dist`（`docs/vendor/pdfjs/`，无外部 CDN）在浏览器本地按 `(y, x)` 坐标还原阅读顺序、章节与折行；贴 Markdown、纯文本或 JSON Resume 则跳过 PDF 抽取。需提前说明：**目前不支持直接解析 `.docx`**（文本框和表格嵌套易打乱多栏顺序），请先导出带文字层的 PDF 或贴纯文本；纯图片扫描件也会被直接拦下提示。
 
-- **Reactive Resume**（MIT）：优秀的开源可视化排版器与 PDF 导出工具（自带 18 套模板），浏览器端 `/ats-checker` 侧重版式可读性与文本抽取检验，不涉及五视角面试分离或追问演练。
-- **OpenResume**（AGPL-3.0）：专注北美单栏模板生成与基于 `pdf.js` 的英文简历字段抽取校验（检查姓名、邮箱、电话与分段识别率），刻意停留在英文 ATS 结构解析，不处理阶段校准、归因审计或双语面试追问。
-- **Resume-Matcher**（Apache-2.0）：本地部署的 FastAPI + Next.js + Ollama 工具，核心思路是用单一 ATS 匹配分对齐目标 JD 并让本地大模型重写简历，和 `resume-prism`“不打总分、不代写”的设计原则正好相反。
-- **商业 ATS 扫描器与 AI 改写站**（如 `Jobscan`、`Resume Worded`、`Teal HQ`、`Kickresume`，付费档约每月 \$24–\$49.95）：围绕“80%+ JD 匹配率”或“冲刺 90+ 分”驱动用户反复堆关键词和一键润色，一方面真实 ATS 并不按这类第三方百分比排淘汰序，另一方面上传简历文本也会经由厂商云端或第三方模型子处理商。
+除了四类目标阶段（`Intern`、`Campus / New Grad`、`Mid-Senior IC`、`Engineering Manager`），引擎内置了两个高频开关：**非连续 / 被动转岗经历**（检查业务关停或平调有无平实交代，不硬拗上升曲线）和**圈内爱好跨界**（在跨级视角注入商业合作、与人协作、KPI 考核与热爱边界四问）。背后守着一条硬尺度：**改简历只能释放约 20%–30% 的表达空间**（`ai-veneer-ceiling`）。它能理顺本来做过但写糊涂的经验，却蒸馏不出从未建过的深度；改实后可通过 `src/bridge/interview-compass.ts` 跳到 [Interview Compass](/projects/2026/10/interview-compass/) 的 `A–H` 能力域（重点落在 `C` 指标因果与 `H` 归属诚信）。
 
-如果想做漂亮的版式和导出 PDF，用 **Reactive Resume** 或 **RenderCV**；想把写实的草稿拿去做投前防露馅体检，再用 `resume-prism`。
+这也决定了它和常见工具不在一条赛道：**Reactive Resume**（MIT）和 **RenderCV** 专注排版与 PDF 导出；**OpenResume**（AGPL-3.0）停在北美单栏模板与 `pdf.js` 英文字段校验；**Resume-Matcher**（Apache-2.0）围绕本地 Ollama 与单一 ATS 匹配分重写简历；**Jobscan**、**Resume Worded**、**Teal HQ**、**Kickresume** 等商业站（付费档约每月 \$24–\$49.95）则围绕“冲刺 80%+ 匹配率或 90+ 总分”和云端润色转。要排版用 Reactive Resume 或 RenderCV；`resume-prism` 只管投递前用五面镜子照一遍，把虚胖句子打回原形。
 
-## 隐私保证、当前状态与诚实边界
+## 拿自己的简历过一遍五面镜子
 
-**隐私模型：** 所有 `.pdf`、`.md`、`.txt` 和 `.json` 解析以及五视角规则扫描全部在用户本地浏览器或本地 Node 进程内完成，**没有任何服务端上传，也不发起任何远程 LLM API 调用**。文本离开本地浏览器的唯一路径，是用户自己主动点击导出 **Oral-Drill Prompt** / **Defense Brief** 去贴进外部 AI 工具，或者点击 **复制脱敏诊断摘要**（自动掩码姓名、邮箱、电话、链接和公司名）发给导师做 1v1 人工校准。
+打开[浏览器本地工作台](https://liyuk.github.io/resume-prism/)（支持 `?lang=zh` / `?lang=en`），拖入本地 `.pdf`、`.md`、`.txt` 或 `.json`（也可点 `单条经历速检` 或看 `4 Before / After` 样本）。逐条改实标红句子直到转绿，即可导出 `revised-resume.md` 与 `interview-defense-cheatsheet.md`。找导师校准时，点 **复制脱敏诊断摘要** 会自动掩码姓名、邮箱、电话、链接和公司名——只有这个主动复制动作（或自行导出 Oral-Drill Prompt）才会让文本离开当前标签页。
 
-**当前状态与局限：** 仓库处于 `v1.2.0` 可运行状态（`active`），严格类型检查与 `18/18` 项 Node 24 测试（覆盖本地 PDF 坐标还原、JSON Resume、双语规则扫描、逐条修改重算、CLI 与只读 stdio MCP 接口）全部通过。局限也同样明确：
-
-- **文件格式限制：** 浏览器本地 PDF 解析要求文件自带可选中文字层，纯图片扫描版 PDF 无法直接抽取；**也不支持直接解析 `.docx`**（需先导出为带文字层的 PDF，或直接粘贴 Markdown/纯文本）。复杂多栏排版的简历在左侧文本框里仍建议目视扫一眼换行顺序。
-- **规则边界：** 确定性中英规则只能抓出常见包装句式、无分母百分比和阶段错位，抓不到行业黑话里更隐蔽的虚构细节，真正决定真假的还是自己对照三层追问开口讲一遍。
-- **明确不做：** 不做排版设计与 PDF 导出，不做一键 AI 润色或自动写大纲，不给出 0–100 综合分或录用/淘汰结论，也不做 HR 批量筛人工具。
-
-## 怎么上手用
-
-**30 秒浏览器本地体验：** 打开 [resume-prism 在线工作台](https://liyuk.github.io/resume-prism/)（支持 `?lang=zh` / `?lang=en`），直接拖入本地的 `.pdf`、`.md`、`.txt` 或 `.json` 简历（也可以先点 `单条经历速检` 或查看 `4 Before / After Case Studies`），按选定的目标阶段查看五束审阅视角，在 `Keep / Narrow / Cut` 与三层追问里把标红的条目就地改实到转绿，最后一键导出 `revised-resume.md` 和 `interview-defense-cheatsheet.md`。
-
-**本地命令行与只读 MCP 服务（Node >= 24）：**
+终端或编程助手用户可用 Node 24+ 跑 CLI 与只读 stdio MCP：
 
 ```sh
-git clone https://github.com/Liyuk/resume-prism.git
-cd resume-prism
-npm ci
-npm test
-```
-
-用 CLI 诊断本地简历文件、生成追问树，或以只读 stdio MCP 接入本地编程助手：
-
-```sh
-# 诊断本地 PDF 或 Markdown 简历（可附带目标 JD 文件）
-node ./bin/resume-prism.mjs analyze \
-  --file ./tests/fixtures/sample-resume.pdf \
-  --stage mid-senior \
-  --role frontend \
-  --lang zh-CN
-
-# 按样本生成三层“视频播放器测试”追问
+git clone https://github.com/Liyuk/resume-prism.git && cd resume-prism
+npm ci && npm test
+node ./bin/resume-prism.mjs analyze --file ./tests/fixtures/sample-resume.pdf --stage mid-senior --role frontend --lang zh-CN
 node ./bin/resume-prism.mjs probes --preset campus-new-grad --lang zh-CN
-
-# 对比 Before / After 校准差异
-node ./bin/resume-prism.mjs compare --preset senior-frontend-fullstack --lang en
-
-# 启动只读 stdio MCP 服务（analyze_resume / generate_probes / compare_revisions / bridge_interview_compass）
 node ./bin/resume-prism.mjs mcp
 ```
 
-如果在真实求职或内推审阅里碰到误报句式或 PDF 坐标还原问题，欢迎到 [GitHub 仓库](https://github.com/Liyuk/resume-prism) 提交脱敏后的样例和 issue。
+最后明确边界：**它证明不了经历真伪**——规则抓的是常见包装句式、无分母数字与阶段错位，抓不到行话里精密编造的假压测数据；**它也替代不了领域模拟面**——唯有不看稿把 L1–L3 追问顺下来，或找同行按这三层实操一轮，才测得出真深度；同时它**不做排版导出、不做代写、不打 0–100 总分、也不解析 `.docx` 或扫描件**。欢迎到 [GitHub 仓库](https://github.com/Liyuk/resume-prism) 提交脱敏误报样例。

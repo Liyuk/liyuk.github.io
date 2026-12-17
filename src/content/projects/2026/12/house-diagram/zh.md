@@ -1,7 +1,7 @@
 ---
-title: "house-diagram：目标驱动的能力屋架构图编译器与独立 SVG 校验器"
-seoTitle: "house-diagram：能力屋架构图编译与 SVG 视觉校验"
-description: "把能力屋 YAML 规范确定性地编译为不依赖外链字体的桌面端与 375px 移动端 SVG 及 Mermaid 源码，并附带零浏览器依赖的独立 SVG 视觉校验器，拦截文字溢出、中英文混排错位、盒体碰撞与移动端缩微问题。"
+title: "house-diagram：能力屋架构图编译器与独立 SVG 视觉校验器"
+seoTitle: "house-diagram：能力屋 SVG 编译与校验"
+description: "把能力屋 YAML 规范确定性地编译为不依赖外链字体的桌面端与 375px 移动端 SVG 及 Mermaid 源码，并附带无需浏览器即可运行的 SVG 视觉校验器，拦截文字溢出、中英文混排错位、盒体碰撞与移动端缩微问题。"
 primaryQuery: "能力屋架构图 SVG 校验"
 searchIntent: project
 relatedQueries: ["SVG 文字溢出检查工具", "中英文架构图排版", "375px 移动端 SVG 自适应", "AI 生成 SVG 自动修复"]
@@ -19,59 +19,64 @@ tags: [open-source, typescript, systems-design, developer-experience, ai]
 translationKey: 2026/12/house-diagram
 ---
 
-写技术文档和架构文章时，画图工具总在两头掉链子。我在[《让差异停留在配置层：多业务域平台的架构设计》](/writing/2026/08/configuration-driven-multi-domain-platform/)里用过一种“能力屋”画法：屋顶写设计目标和张力，中间分层放能力与分类，底部写架构不变量。拿 Mermaid 或 D2 来画，通用连线没问题，但屋顶写成了“System Architecture”这种空标题没人拦着，空侧栏为了对称硬塞占位块也没人管，中英文两套图的结构时间一长还会悄悄对不上。反过来，如果改用自己手写或让大模型直接吐 SVG 海报，上线后常常会冒出另一堆肉眼不易察觉的毛病：中英文混排加上 `—`、`→`、`□`、`「」` 这类字符把卡片撑破，CSS 类名少敲或敲错成 `class="node-name-name"` 导致居中静默失效，`<style>` 里的 Google Fonts `@import` 一放进 `<img>` 标签就被浏览器拦截，还有 `960px` 宽的桌面海报在 `375px` 手机屏上直接缩成 `3.5px` 的蚂蚁字。
+让大模型直接生成架构图 SVG 时，图刚出炉往往看着挺齐整，放进博客或文档站跑一轮真实渲染，四个具体的视觉毛病很快就会暴露出来。第一个是中英文混排和标点把卡片撑破：模型算文字宽度时经常把 `—`、`→`、`□`、`「」` 这类东亚模糊宽度符号当成普通拉丁字符，按 `0.55em` 去估，实际渲染接近 `0.98em`，整段话末尾几个字直接捅出卡片右边框。第二个是手写或生成的 CSS 类名拼错，比如把类名写成 `class="node-name-name"`，浏览器渲染 SVG 时对匹配不到的 CSS 选择器完全不报错，`text-anchor: middle` 却静默失效；于是原本按卡片中线 `x + width / 2` 定位的文字变成了左对齐起笔，整排模块标题一起偏出右半边甚至撞上边框。第三个是字体 `@import` 陷阱：不少 SVG 在 `<defs><style>` 里挂了 Google Fonts 外链，直接把 SVG 内联进 HTML 看着正常，一旦站点改用 `<img>` 标签加载 SVG 文件，浏览器出于安全隔离会拦截图片内部的外部网络请求，字体瞬间回退成未测算过的本地默认字体，原本刚刚好卡在边界的文本立刻换行撞框。第四个最常见也最难在桌面端预览时发现：一张 `960px` 或 `1080px` 宽的海报放到 `375px` 手机屏上等比缩完，图里原本 `9px` 到 `11px` 的说明文字会缩成 `3.5px` 左右的蚂蚁字，根本没法读。
 
-为了把这两件事一次收住，我写了 [house-diagram](https://github.com/Liyuk/house-diagram)（`v1.3.0`，MIT 开源），把[在线零服务端工作台](https://liyuk.github.io/house-diagram/)也一并放到了静态页面上。它一边把声明式的能力屋 YAML/JSON 确定性地编译成自包含桌面海报、`375px` 移动端重排 SVG 和标准 Mermaid `flowchart TB`；另一边提供一个不依赖浏览器的独立 SVG 视觉校验器，拿任何外部 SVG 都能直接查溢出、查碰撞、查移动端可读性，并一键抢救回可编辑的规范文件。
+我在[《让差异停留在配置层：多业务域平台的架构设计》](/writing/2026/08/configuration-driven-multi-domain-platform/)里画过一种“能力屋”结构图：屋顶放设计目标和张力，中间几层按职责排模块，底部放系统不变量。拿 Mermaid 或 D2 画这类图，通用连线能跑通，但屋顶写成一句空洞的 `"System Architecture"` 没人拦着，两侧本来没有内容却硬塞两个空块凑对称也没人管，中英文文章里的两张图改过几轮就会悄悄对不上。为了同时收住能力屋的语义约束和外部 SVG 的视觉缺陷，我写了 [house-diagram](https://github.com/Liyuk/house-diagram)（`v1.3.0`，MIT 开源），并在 GitHub Pages 上挂了一个纯静态的[在线工作台](https://liyuk.github.io/house-diagram/)：一边把声明式的 YAML/JSON 规范确定性地编译为桌面端海报、`375px` 移动端重排 SVG 和标准 Mermaid `flowchart TB`；另一边拆出一套不启动浏览器的独立 SVG 视觉校验器，拿任何外部 SVG 都能查溢出、查碰撞、查移动端可读性，并把坏掉的 SVG 抢救回可编辑规范。
 
-## 架构与设计取舍
+## 为什么在编译器里手写字宽表，而不是直接起 Chromium
 
-整套实现把语义校验、确定性盒体排版、双端编译和几何审计拆开，核心代码（`src/dsl/`、`src/compiler/`、`src/linter/`）零 Node 内置模块依赖，因此 CLI（Node 24）和浏览器里的静态工作台跑的是同一套逻辑：
+要算准 SVG 里的文字包围盒，最直觉的办法其实是在编译时起一个无头 Chromium，像 `eraser-diagrams` 那样直接调用 DOM 的 `text.getBBox()`。浏览器渲染引擎给出的像素宽度当然最准，但这条路很快会被两个现实条件卡死：一是 CI 和本地 CLI 每次执行都要背一个大约 `300 MB` 的浏览器二进制，二是我想做的 GitHub Pages 在线工作台完全没有服务端，不可能在用户浏览器里再套一层无头浏览器去跑编译。
 
-```mermaid
-flowchart TB
-  SPEC["YAML / JSON House Spec"] --> VAL["Semantic Validator & Parity Check"]
-  VAL --> LAYOUT["CJK + Ambiguous-Width Layout Engine"]
-  LAYOUT --> SVG_D["Desktop Poster SVG (1080px, img-safe)"]
-  LAYOUT --> SVG_M["Mobile Reflow SVG (375px, >=10.5px)"]
-  VAL --> MMD["Canonical Mermaid flowchart TB"]
-  EXT_SVG["Any External or Hand-Edited SVG"] --> LINT["Standalone Visual SVG Linter"]
-  EXT_SVG --> REPAIR["extractHouseSpecFromSvg / CLI repair"]
-  REPAIR --> SPEC
-  SVG_D --> LINT
-  SVG_M --> LINT
-  SPEC -.-> LINT
-  LINT --> REPORT["JSON Diagnostics + Repair Hints"]
-```
+因此 `house-diagram` 把核心模块（`src/dsl/`、`src/compiler/`、`src/linter/`）写成不调用 Node 内置文件系统或进程 API 的纯 TypeScript，让 Node 24 CLI 和浏览器里的静态工作台运行同一份排版与校验代码。编译器不让作者或模型手算任何 `x`、`y` 坐标，而是先由语义校验器检查屋顶是否重复标题、侧栏是否空置，再按固定顺序把能力屋拆成屋顶、可选左右侧栏（非空才渲染，绝不为了对称补占位块）、若干职责层和底部不变量条；每一层先算卡片内部折行后的高度，再把整层所有卡片拉到同一行高，最后才落成 SVG 节点。
 
-有三个地方当时完全可以走更常见的路线，最后之所以没这么选，是因为对应的约束卡得很死：
+文字宽度的测算全部靠校准过的 Unicode 字宽表完成。这套表在实战里踩过几次很具体的坑，才调到现在的样子：
 
-**用纯 TypeScript 字宽表，而不是起无头浏览器量 `getBBox()`。** 像 `eraser-diagrams` 那样用 Chromium 量字体确实准，代价是 CI 里要背一个约 `300 MB` 的浏览器二进制，而且完全没法跑在纯静态的 GitHub Pages 工作台里。`house-diagram` 改为自己维护分字符宽表：区分窄/宽拉丁字母、全角 CJK（`>= 1.02em`），以及按东亚模糊宽度（`UAX #11`）把 `—`、`→`、`□`、`「」`、`·` 定在 `0.98em` 附近，而不是按拉丁字符 `0.55em` 估算。在 Linux Chromium 上实际看截图时发现 `DejaVu Sans` 粗体比 macOS `SF Pro` 更宽，于是在 `text-metrics.ts` 与 `layout.ts` 里把粗体安全系数调高到 `>= 1.14x`，同时按整层统一决定用 `·` 紧凑短语还是 `•` 项目符号，防止同一层相邻卡片风格打架，并在 `wrapParagraphTokens` 里挡掉最后一行只剩一个汉字的孤字（`CJK_ORPHAN_LINE`）。
+- **区分窄/宽拉丁字母、全角 CJK 与东亚模糊宽度符号。** 中文全角字符按 `>= 1.02em` 计算，而 `UAX #11` 里划为东亚模糊宽度的 `—`、`→`、`□`、`「」`、`·` 不能按拉丁 `0.55em` 估算，而是统一按 `0.98em` 附近定价，避免混排句子末尾越界。
+- **针对 Linux 服务器与无头渲染字体调高粗体余量。** 早期在 macOS 上看着很稳的卡片，放到 Linux Chromium 下跑截图时出现了溢出，排查后发现是 Linux 常见的 `DejaVu Sans` 粗体字形明显比 macOS `SF Pro` 更宽。最后我在 `text-metrics.ts` 和 `layout.ts` 里把粗体安全系数统一提到了 `>= 1.14x`。
+- **同层符号风格锁定和防孤字换行。** 同一层里有的卡片用 `·` 串短语、旁边卡片用 `•` 列条目时，整张图会显得很乱，所以编译器按整层统一决策符号风格；`wrapParagraphTokens` 还会拦截最后一行只剩一个汉字的孤字换行（`CJK_ORPHAN_LINE`），宁可提前半步折行，也不留一个单字挂在尾行。
 
-**用自包含系统字体栈和内联属性，彻底禁掉 `@import` 外链字体。** 很多 SVG 生成器习惯在 `<defs><style>` 里塞 Google Fonts 的 `@import`。这种写法把 SVG 直接内联进 HTML 时看着没问题，一旦站点改成 `<img>` 标签引用 SVG，浏览器出于安全隔离会拦截图片里的外部网络请求，字体瞬间回退到未测算的本地默认字体。`house-diagram` 编译出的 SVG 不带任何外链，节点同时写出内联 `font-family="..."` 属性和样式表定义；独立校验器里一旦扫到 `@import` 或远程 `@font-face`，直接按 `IMG_EXTERNAL_FONT_IMPORT` 报错。
+不依赖无头浏览器做在线编译，不代表放弃真浏览器校验。我把浏览器检查放进了构建和测试流水线：仓库的 `25` 项 `node --test` 单元测试先测通 DSL 解析、校验器规则和逆向修复往返；在此之上，`npm run verify:bbox` 会把五套内置架构样例（`multi-domain-commerce`、`ai-gateway`、`comment-101`、`seo-geo-loop`、`incentive-ledger`）的中英文、桌面端和移动端共 `20` 份编译 SVG 扔进无头 Chromium，逐个读取 DOM `text.getBBox()` 复核有没有文字溢出、盒体碰撞、线条穿越卡片、汉字孤行或徽章未垂直居中，同时在 Chromium、WebKit 和 Firefox 里核对 `<img src="data:image/svg+xml...">` 和工作台页面的渲染结果。
 
-**桌面端与 `--mobile` 分开出图，不靠 CSS 硬缩一张宽图。** 四栏 `1080px` 宽的架构海报在 `375px` 手机屏上无论怎么调响应式容器，`11px` 的卡片字号都会被缩到 `3.47px` 左右，人眼根本没法看。`lintSvg` 默认按 `effectivePx = fontSize * (375 / viewBoxWidth)` 计算移动端有效字号（`< 7px` 报错、`< 9.5px` 警告），同时 `compile --mobile` 或 `--responsive` 会生成独立的 `375px` 垂直重排版本，把左右侧栏折叠成上下带状区、模块竖排堆叠，把最小有效字号保在 `10.5px` 以上。
+另外两个编译器决定也围绕真实渲染环境收紧。其一是彻底禁掉 `@import` 和远程 `@font-face`：编译器只输出系统字体栈，并同时把 `font-family="..."` 写进节点属性与 `<style>`，让 SVG 在 `<img>` 标签和独立文件预览里表现一致，独立校验器一旦扫到外链字体就直接报 `IMG_EXTERNAL_FONT_IMPORT`。其二是桌面端和 `--mobile` 分开出图，不指望 CSS 响应式容器去挽救一张 `1080px` 宽的四栏海报——`11px` 的卡片正文在 `375px` 屏上必然缩到约 `3.47px`，因此 `lintSvg` 默认按 `effectivePx = fontSize * (375 / viewBoxWidth)` 计算手机有效字号（`< 7px` 报错、`< 9.5px` 警告），而 `compile --mobile` 或 `--responsive` 会生成独立的 `375px` 垂直重排图，把左右侧栏折叠成上下带状区、模块竖排堆叠，确保最小有效字号留在 `10.5px` 以上。
 
-## 校验、一键修复与移动端重排
+## 拆一份 AI 坏图：23 个错误、11 条规则与抢救回 YAML
 
-拿一份拼合了常见 AI 画图缺陷的样例 `examples/broken-ai-sample.svg` 跑 `house-diagram lint`，一次就能抓出 **23 个错误和 2 个警告**，覆盖 **11 类规则码**：外链字体（`IMG_EXTERNAL_FONT_IMPORT`）、未定义渐变或裁剪引用（`UNDEFINED_URL_REF`）、CSS 选择器拼写错误（`CSS_SELECTOR_TYPO`）与冗余规则（`CSS_UNUSED_SELECTOR`）、卡片文字溢出（`TEXT_OVERFLOW_CARD`）、多行 `<tspan>` 行高坍缩（`TSPAN_LINE_COLLAPSE`）、盒体碰撞（`BOX_OVERLAP`）、文字重叠（`TEXT_OVERLAP`）、Alpha 合成后 WCAG 对比度不足（`LOW_CONTRAST`），以及 `960×540` 画布里 `9px` 注解在手机上缩成 `3.52px` 的可读性告警（`MOBILE_FONT_TOO_SMALL`、`MOBILE_FONT_SUBOPTIMAL`）。
+仓库里放了一份专门拼合常见 AI 画图缺陷的样例 `examples/broken-ai-sample.svg`。拿 `house-diagram lint` 跑一遍，一次能抓出 **23 个错误和 2 个警告**，覆盖 **11 类规则码**。除了前面提到的外链字体（`IMG_EXTERNAL_FONT_IMPORT`）和类名拼错（`CSS_SELECTOR_TYPO` 连带 `CSS_UNUSED_SELECTOR`），另外几类错误平时单靠人眼扫图很难一次看全：
+
+- **未定义引用与失效样式：** 渐变或裁剪路径引用了不存在的 ID（`UNDEFINED_URL_REF`），导致局部区域透明或整块消失。
+- **盒体与文字几何冲突：** 卡片内文字超出边界（`TEXT_OVERFLOW_CARD`）、多行 `<tspan>` 的 `dy` 行距算错导致行与行压叠在一起（`TSPAN_LINE_COLLAPSE`）、相邻矩形边框重叠（`BOX_OVERLAP`），以及跨模块文字互相遮挡（`TEXT_OVERLAP`）。
+- **合成后的对比度与手机缩微：** 检验半透明背景与前景色经过 Alpha 合成后的 WCAG 对比度（`LOW_CONTRAST`），再按 `375px` 视口折算有效字号，把 `960×540` 画布里 `9px` 小字在手机上缩成 `3.52px` 的问题标为 `MOBILE_FONT_TOO_SMALL` 与 `MOBILE_FONT_SUBOPTIMAL`。
 
 ![house-diagram 缺陷 SVG 对比面板：左侧以红框标出 AI 生成 SVG 的 23 处错误与碰撞，右侧展示编译后的洁净能力屋 SVG，底部给出 IMG_EXTERNAL_FONT_IMPORT 修复建议](/images/projects/house-diagram/linter-comparison.webp)
 
-*工作台的「Broken AI SVG vs Clean」对照视图：画布默认只保留溢出、碰撞和对比度高亮框，移动端小字提示收在下方点击定位，避免满屏红框盖住文字本身。*
+*工作台里的「Broken AI SVG vs Clean」对照视图：如果把 23 条错误全画成高亮框，整张图会被红框糊住看不清字，所以画布默认只标出溢出、碰撞和对比度问题，把移动端小字提示收在下方诊断卡片里按需点击定位。*
 
-如果不想对着一份烂掉的 SVG 逐行修坐标，直接跑 `house-diagram repair`（或点工作台里的 **一键转为可编译 House YAML**）：`extractHouseSpecFromSvg` 会解析原有 `<rect>`、`<text>`、`<tspan>`、字号和侧栏，抢救出标题、副标题、中英文混排字符串（例如 `同步→校验—归档与恢复「全链路」`）、卡片分组和底部不变量。遇到原本写着 `"System Architecture"` 这类空屋顶时，它会打上 `[ADD TENSION]` 提醒作者补上真实的设计张力，并生成一份通过严格校验、编译出来 `0 error / 0 warning` 的 `.house.yaml`。
+发现一份坏掉的 SVG 之后，真去手动改 XML 里的 `x`、`y`、`width` 和 `<tspan>` 坐标往往越改越乱。`house-diagram repair`（工作台里的 **一键转为可编译 House YAML**）走的是另一条路：`extractHouseSpecFromSvg` 会解析外部 SVG 里的 `<rect>` 几何边界，按纵向区间聚类出屋顶、中间层次、左右侧栏和底部横条，再把落在每个矩形内的 `<text>` 与 `<tspan>` 拼回卡片标题和条目，连同类似 `同步→校验—归档与恢复「全链路」` 这种中英文混排加模糊符号的字符串一起抢救出来。遇到屋顶原本写着 `"System Architecture"` 这类空标题的图，提取器会主动插上 `[ADD TENSION]` 占位标记，提醒作者补回真实的设计张力；导出的 `.house.yaml` 随后可直接交给编译器重新排版，输出 `0 error / 0 warning` 的双端 SVG。
 
-五套内置架构样例（`multi-domain-commerce`、`ai-gateway`、`comment-101`、`seo-geo-loop`、`incentive-ledger`）都配齐了中英文双语规范，通过 `house-diagram compare` 检查层次、模块与侧栏 ID 的一对一等价性。当前仓库的 **25 项** `node --test` 单元测试全部通过；在此之上，`npm run verify:bbox` 会在真正的无头 Chromium 里打开这 5 套样例的中英文、桌面与移动端共 **20 份**编译 SVG，用 DOM `text.getBBox()` 复核零文字溢出、零盒体与线条碰撞、零汉字孤行、同层图标样式一致以及徽章垂直居中，并在 Chromium、WebKit 和 Firefox 下验证静态工作台页面与 `<img src="data:image/svg+xml...">` 渲染一致。
+五套内置架构样例都配齐了中英文双语规范，通过 `house-diagram compare` 检查层次、模块与侧栏 ID 的一对一结构等价性。因为英文换行通常比中文多占行数，编译时两张图允许按各自字宽自然长高，但结构上哪一版多删了一个模块或少了一个侧栏，校验器在提交前就能拦下来。
 
 ![house-diagram 375px 移动端重排预览：AI 网关与配额路由以 blueprint-slate 主题在手机框中竖排渲染，最小有效字号 10.5px，零错误通过](/images/projects/house-diagram/mobile-preview.webp)
 
-*切换到 `Mobile 375px` 模式后，独立 `.phone-bezel` 容器按 `1.00x` 原比例展示重排结果，最小有效字号为 `10.5px`。*
+*切换到 `Mobile 375px` 模式时，工作台用 `.phone-bezel` 按 `1.00x` 原比例展示竖排重排图，最小有效字号保持在 `10.5px`，不用拿手指放大就能看清每一层卡片。*
 
-## 怎么上手用
+## 放进现有画图工具里看，各自卡在哪里
 
-最快体验是直接打开静态演示工作台 `https://liyuk.github.io/house-diagram/`：不连任何后端，30 秒内就能在浏览器里切换 5 套架构样例、中英文界面（`EN / ZH`）、`Desktop 1080px / Mobile 375px` 视图、`Fit Width / Fit Page / 100%` 缩放，或者把任意手头的 SVG 粘进「Standalone SVG Linter」直接出诊断。
+动手写这个编译器前，我对照过手头最常用来出架构图的几类工具。它们在各自擅长的方向上都很成熟，但在“能力屋语义约束 + 独立 SVG 视觉校验 + 移动端可读”这几条硬约束上，卡住的地方很具体：
 
-本地集成 CLI（需要 Node `22.18+` 或 Node 24）和 AI 编程助手 Skill 可以按下面这组命令跑通：
+| 工具 | 原本顺手的场景 | 在“SVG / CJK 混排 / 移动端可读”上卡在哪里 |
+| --- | --- | --- |
+| **`bybit-exchange/svg-diagram`** | Agent Skill 配合固定模板坐标画单张 SVG | 没有声明式编译器，仍要模型自己算像素坐标；不做盒体间重叠校验；把多行 `<tspan>` 拼成单行测宽度；东亚模糊宽度符号按拉丁宽度估算（实测低估约 `42%`）；缺少 `375px` 移动端字号门禁 |
+| **Mermaid** | 文档内嵌时序图、流程图和状态机 | `flowchart TB` 与 `block-beta` 无法拒绝空屋顶、裁剪空侧栏或对齐等高卡片网格；节点一多字号会整体缩到极小，没有 SVG 像素级碰撞与溢出校验 |
+| **D2** | 通用架构图自动布线与 TALA/ELK 排版 | `d2 validate` 只检查语法与通配符，不核对渲染后 SVG 溢出、CJK 字宽或移动端有效字号；浏览器端 WASM 包约 `8 MB`，也没有能力屋不变量语法 |
+| **Eraser / `eraser-diagrams`** | 带云厂商图标的协同架构文档与 PNG/HTML 输出 | 云端 SaaS 需要上传提示词或仓库内容；开源渲染器依赖本地 Chromium 测字，不提供可放进静态站或 CI 的轻量独立 SVG 校验器 |
+
+至于 `SVGO` 只做 XML 压缩与路径精简，项目本身明确把布局和语义校验划在范围外；`Excalidraw` 和 `Napkin AI` 适合脑暴草图或演讲配图，但拖拽出来的绝对坐标既不好做 Git diff，也无法在 CI 里跑双语结构一致性检查。
+
+## 接进文档仓库或 AI Agent
+
+如果只是想先看效果，静态工作台 `https://liyuk.github.io/house-diagram/` 打开就能用，全部逻辑都在本地浏览器跑：可以切换五套内置样例、`EN / ZH` 双语对照、`Desktop 1080px / Mobile 375px` 视图以及 `Fit Width / Fit Page / 100%` 缩放，也能把任何手头的 SVG 粘进「Standalone SVG Linter」直接看诊断。
+
+要在本地文档仓库（需要 Node `22.18+` 或 Node 24）里跑校验和编译，或者直接接给编程助手当 Skill，用下面这组命令就行：
 
 ```bash
 # 全局安装，或直接使用 npx house-diagram
@@ -106,31 +111,11 @@ house-diagram compare examples/ai-gateway.zh.house.yaml examples/ai-gateway.hous
 npx skills add Liyuk/house-diagram
 ```
 
-## 与同类工具的对比
+接进 AI Agent 之后，写作或改架构文档时不需要让模型凭空凑坐标，只要让它写 `.house.yaml` 再过一遍 `compile --lint --strict`，或者在它吐出裸 SVG 后强行过一道 `lint` 与 `repair`。网页发布时，把 `--responsive` 产出的桌面端与移动端 SVG 用 `<picture>` 标签配合 `<source media="(max-width: 640px)">` 挂进文章，就能在桌面端看四栏全景、在手机端看竖排大字。
 
-做这个工具前先对照过几类常见画图与校验工具，各自解决的问题和卡住我的约束很不一样：
+这套方案为了在终端和静态页面里保持轻量、不挂浏览器二进制，也留出了明确的技术边界和禁用场景：
 
-| 工具 | 原本更适合的场景 | 在“能力屋 + 独立 SVG 校验”里卡在哪里 |
-| --- | --- | --- |
-| **`bybit-exchange/svg-diagram`** | 用 Agent Skill 手工定位坐标画单张 SVG | 没有声明式编译器，仍需模型手算像素坐标；未检查盒体间重叠；把多行 `<tspan>` 拼成单行算宽度；东亚模糊宽度符号按拉丁宽度估算（实测低估约 `42%`）；缺少 `375px` 移动端字号门禁 |
-| **Mermaid** | 文档里的时序图、流程图、状态机 | `flowchart TB` / `block-beta` 无法约束屋顶是否重复标题、是否省略空侧栏或对齐等高模块卡片；复杂图容易缩成极小字号，没有 SVG 像素级校验 |
-| **D2** | 通用架构图自动布线与 TALA/ELK 排版 | `d2 validate` 只查语法和通配符，不检查渲染后 SVG 溢出、CJK 字符宽度或移动端有效字号；浏览器 WASM 包约 `8 MB`，且没有能力屋不变量语法 |
-| **LikeC4** | 基于代码或模型的 C4 多层级下钻视图 | 围绕 C4 元素和调用关系设计，依赖 Vite/React 运行时，而不是单篇文章里的静态海报与独立 SVG Linter |
-| **Eraser / `eraser-diagrams`** | 带云厂商图标的协同架构文档与 PNG/HTML 渲染 | 云端 SaaS 需上传提示词或仓库；开源渲染器依赖本地 Chromium 测字，不输出可移植的轻量独立 SVG 校验器 |
-
-像 `SVGO` 只做 XML 与路径压缩，社区明确将布局和语义检查排除在范围外；`Excalidraw` 和 `Napkin AI` 适合头脑风暴或幻灯片草图，但手工拖拽位置很难进 Git diff，也无法校验双语结构一致性。
-
-## 适用边界与已知局限
-
-`house-diagram` 目前处于 `v1.3.0`（MIT），定位很窄，也有几条明确由“零浏览器依赖”带来的技术边界：
-
-- 内置纯 TypeScript XML/CSS 解析器覆盖标准 `<svg>`、`<rect>`、`<circle>`、`<ellipse>`、`<line>`、`<path>`、`<text>`、`<tspan>`、`<g transform>`、`<defs>`、`<clipPath>` 与类/ID/后代选择器，不展开 `<use>` 影子 DOM，也不解析 `:nth-child` 或 `<textPath>` 曲线文字。
-- 字宽测算依赖校准过的 Unicode 宽表，而不是调用 HarfBuzz 直接读取具体字体文件；如果外部 SVG 用了特别宽的非标准展示字体，估算值和实际渲染仍可能有轻微偏差。
-- 单独拿编译出的 `1080px` 桌面海报去跑默认 `lint`，依然会因为 `375px` 屏幕下小字约 `3.47px` 而触发移动端告警；这是有意设的门禁，提醒作者用 `<picture>` 搭配 `--mobile` 版本发布，或者显式传入 `--viewport desktop`。
-
-什么时候不该用它同样很清楚：
-
-- **需要时序图、调用依赖图、决策树或状态机：** 用 **Mermaid**、**D2** 或 **PlantUML**。能力屋把因果时序压扁成职责层级，硬塞执行顺序只会越画越糊。
-- **需要从代码或 Terraform 同步活的 C4 与云拓扑：** 用 **LikeC4**、**Structurizr**、**Diagrams** 或 **Eraser**。
-- **需要手绘白板或非技术配图：** 用 **Excalidraw**、**Whimsical** 或 **Napkin AI**。
-- **需要挂接 CMDB 的 `40+` 项企业架构全景图，或者本身没有结构边界论证的随笔：** 前者用专业 EA 工具，后者只写文字就够了，没必要为了显得规范硬插一张图。
+- 内置纯 TypeScript XML/CSS 解析器只覆盖标准 `<svg>`、`<rect>`、`<circle>`、`<ellipse>`、`<line>`、`<path>`、`<text>`、`<tspan>`、`<g transform>`、`<defs>`、`<clipPath>` 以及类、ID、后代选择器，不展开 `<use>` 影子 DOM，也不解析 `:nth-child` 或 `<textPath>` 曲线文字。
+- 字宽测算靠校准后的 Unicode 宽表，不直接通过 HarfBuzz 读取具体字体文件；如果外部 SVG 用了特别宽的非标准艺术字或展示字体，估算结果仍可能和真实渲染有偏差。
+- 单独拿编译出来的 `1080px` 桌面海报去跑默认 `lint`，依然会因为 `375px` 屏上小字约 `3.47px` 而触发移动端告警——这是刻意设下的门禁，提醒出版时用 `<picture>` 配上 `--mobile` 版本，或者显式传入 `--viewport desktop`。
+- **不适合时序图、调用链、状态机和手绘白板：** 能力屋天生把因果时序压扁成职责层级，拿它硬塞执行顺序只会越画越糊；需要时序图或状态机老实用 **Mermaid**、**D2** 或 **PlantUML**，需要从代码同步活拓扑用 **LikeC4** 或 **Structurizr**，需要手绘白板和草图直接用 **Excalidraw**。如果文章本身并没有在论证结构边界，只用文字写清楚就好，没必要硬补一张架构图。

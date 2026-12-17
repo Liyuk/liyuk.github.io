@@ -1,7 +1,7 @@
 ---
-title: "comment-101-engine：把《评论101》的治理与五端撤回写成可复现故障实验室"
+title: "comment-101-engine：把《评论101》写成四场可复现的线上故障实验"
 seoTitle: "评论治理与五端撤回故障实验室：comment-101-engine"
-description: "《评论101》专栏的交互工程与教学实验仓：零运行时依赖的纯 TypeScript 内存内核，在浏览器和命令行对照复现非布尔状态机、双区词表、五端撤回、单飞防击穿与抗刷榜排序。"
+description: "《评论101》专栏的交互工程实验仓：纯 TypeScript 内存参考内核，在浏览器和命令行对照复现非布尔审核、双区词表、五端撤回、单飞防击穿与抗刷榜排序四场事故。"
 primaryQuery: "评论系统审核状态机与五端撤回架构"
 searchIntent: project
 relatedQueries: ["评论系统高并发防击穿", "评论删除后搜索与AI摘要撤回", "内容区与评论区双违禁词表", "d1-anon-comments 与 comment-101-engine 区别"]
@@ -13,106 +13,53 @@ repositoryUrl: https://github.com/Liyuk/comment-101-engine
 hero:
   src: /images/projects/comment-101-engine/hero.webp
   alt: "comment-101-engine 交互故障实验室工作台，顶部对照 d1-anon-comments 选型边界，下方列出四类生产评论故障演练"
-  caption: "4 大生产评论故障实验室（v1.3.0，Seed = 20261214）。工作台在浏览器端运行纯 TypeScript 内核，可直接切换朴素写法与完整架构的实时对照。"
+  caption: "4 大生产评论故障实验室（v1.3.0，Seed = 20261214）。纯 TypeScript 内核直接在浏览器端跑通，可切换朴素写法与完整架构的实时对照。"
 draft: true
 tags: [open-source, typescript, systems-design, governance, metrics, reproducibility]
 translationKey: 2026/12/comment-101-engine
 ---
 
-写完[《评论101》专栏](/writing/2026/10/comment-101/)之后，我一直觉得只靠文字和架构图还差一点手感。专栏里反复拆过“审核不能只有一个布尔值”“内容区和评论区不能共用一张违禁词表”“评论删改后搜索、通知和 AI 摘要必须同步撤回”，但读者如果真想亲自试一遍“十秒前发出去的旧版本机审回调怎么把刚删掉的评论重新放出来”，光看静态图很难直观感受到边界到底卡在哪里。
+**想花 10 分钟给静态博客挂一个能用的匿名评论框，直接用 [`d1-anon-comments`](https://github.com/Liyuk/d1-anon-comments)。** [`comment-101-engine`](https://github.com/Liyuk/comment-101-engine)（`v1.3.0`，MIT 协议）则是[《评论101》](/writing/2026/10/comment-101/)、[《评论101（4）：排序、审核与评论治理》](/writing/2026/10/comment-101-governance/)与[《评论101（5）：数据模型、清洗与算法接入》](/writing/2026/10/comment-101-architecture/)配套的交互故障实验室——一套不依赖第三方运行时包的 Node 24 + 纯 TypeScript 内存内核，配了中英切换的[在线实验室](https://liyuk.github.io/comment-101-engine/)，把评论系统放量后的四场事故做成了可点击对照（`💥 Watch Naive Break` vs `🛡️ Run Fixed Engine`）。
 
-先把两个伴生仓库的选型边界划清楚，免得读者拿错工具：**如果你只是想花 10 分钟给静态博客挂一个能用的匿名评论框，请直接用 [d1-anon-comments](https://github.com/Liyuk/d1-anon-comments)**；而 [`comment-101-engine`](https://github.com/Liyuk/comment-101-engine)（`v1.3.0`，MIT 协议）是《评论101》系列配套的**交互工程与教学实验仓**——一套零运行时依赖的 Node 24 + 纯 TypeScript 内存参考内核，配一个支持中英文切换的[在线故障实验室](https://liyuk.github.io/comment-101-engine/)，专门用来拆解和压测中大型评论系统在放量后会撞上的四类生产事故。
+## 四场线上事故实录
 
-## 四类规模化故障与对应的工程取舍
+第一天用一张宽表 `comments(id, target_id, body, approved, likes, reply_count)` 上线很省事，一旦接进并发、异步机审和下游消费，四件事会同时崩：
 
-很多项目第一天上线习惯建一张大宽表：`comments(id, target_id, body, approved, likes, reply_count)`。流量小的时候完全够用，但一旦并发、异步审核和下游消费接进来，四件事会同时缠在一起：延迟回调覆盖新状态、引用了诈骗话术的科普正文被误杀、评论删掉几天后还挂在搜索和 AI 摘要里、一条热门帖子的 `SELECT COUNT(*)` 把数据库锁死。
+**事故一：布尔删评加单正则，误杀科普又复活旧垃圾评。**
+朴素模式下，全局正则把反诈正文引用“加我微信 wx_refund99，私下给你办理退款”标成 `deleted = true` 整篇误删；食客“等了 50 分钟”的真实差评一遇投诉就置 `hidden = true`；作者改到 `v2` 或删除后，10 秒前发出的 `v1` 回调又写回 `is_deleted = 0`。引擎把元数据留在 `CommentObject`，回复关系拆入 `CommentRelation`（餐饮 POI 限 `depth <= 1` 并保留 `replyToUserId`），审核拆为四维 `ModerationCase`（`lifecycle × visibility × riskTier × appealStatus`）。写入校验 `expectedVersion`，词表拆成 `content_zone` 与 `comment_zone`（配过期白名单与混淆还原），`ModerationClassifier` 可插拔且不依赖 2026-12-31 停服的 Perspective API。结果正文 `0/3` 误杀、评论引流 `100%` 进 `author_only_shadow`、真实差评 `3/3` 保留（商家争议标 `merchant_disputed_visible`），`50/50` 次过期 `v1` 回调全数拒收。
 
-下面这张链路图画的是 `comment-101-engine` 如何在纯内存参考内核里把写面、治理面、热点运行面和五端撤回面拆开：
+**事故二：主库删改后，4/5 个下游读面还在吐幽灵旧文本。**
+只改主表 `is_deleted = true` 而不发事件时，“20分钟”等位评价在热榜缓存、通知预览、搜索索引与 AI 摘要里 `4/5` 仍在泄漏。修复模式下，编辑或删除都在事务内追加单调 `(objectVersion, seq)` Outbox 事件，同步驱动 **Read Cache**、**Sharded Counters**、**Notification Previews**、**Search / Vector Index** 与 **AI Summary & GEO Citations**。删评后搜“20分钟”返回 `0` 条，通知脱敏为 `[Comment retracted — content unavailable]`，AI 摘要剔除旧引用，`50` 次 `v1` 重放全拦下，`p95 < 0.05 ms`（`30` 次撤回 / `435` 次投递 `0` 泄漏）。
 
-```mermaid
-flowchart LR
-    Write["Write Plane: CommentObject / Relation / UserReaction"] -->|"expectedVersion + idempotencyKey"| Gov["Governance Plane: 12-State Machine"]
-    Lex["Dual-Zone Lexicon + Pluggable Classifier"] --> Gov
-    Anti["Anti-Manipulation: Brigading / SimHash / Vote-Ring"] --> Runtime["Hot-Thread Runtime: Single-Flight + 8 Shards + Breaker"]
-    Gov -->|"Atomic Commit"| Outbox["Transactional Outbox (objectVersion, seq)"]
-    Outbox --> P1["1. Read Cache"]
-    Outbox --> P2["2. Sharded Counters"]
-    Outbox --> P3["3. Notification Previews"]
-    Outbox --> P4["4. Search & Vector Index"]
-    Outbox --> P5["5. AI Summary & GEO Citations"]
-```
+![comment-101-engine Outage 2 五投影撤回事故实验视图：朴素写法在 4/5 下游读面泄漏旧文本，Outbox 实现 0/5 泄漏](/images/projects/comment-101-engine/outage-cascade.webp)
+*事故二对照：编辑并删除“20分钟”评价后，朴素删评在 4/5 个读面留下幽灵文本，Outbox 五端同步清零。*
 
-具体到四个核心事故模块，每一步都对应着和“Day-1 朴素写法”相反的设计决定：
+**事故三：爆帖 `500 → 1,200 QPS` 穿透行锁与计数漂移。**
+冷缓存突发下，朴素实现把 `500` 并发读打进 `SELECT COUNT(*)`，单行 `UPDATE likes = likes + 1` 抢锁把 `p99` 拖到 `1,840 ms`，重试丢写造成 `-37` 漂移，Offset 翻页重复漏条。引擎用 Single-Flight 将 `500` 并发读折成 `1` 次查询（`99.8%` 合并；仿真 `p99 54.3 ms`，Node 基准 `p95 < 10 ms`），`8` 分片加 `idempotencyKey` 承接 `120` 次写（含 `20` 次重试）做到 `0` 漂移，`(sortScore, commentId)` 复合游标消除错位；`MockMLClassifier` 超时熔断（`OPEN`）时，高风险外链进 `pending_manual`，核验低风险评论由规则放行并异步复审。
 
-**1. 非布尔状态机与内容/评论双区词表（`src/governance/state-machine.ts`、`src/governance/risk.ts`）。** 引擎把不可变修订历史和拆开表达的来源元数据留在 `CommentObject`（拒绝单一 `is_ai` 布尔值），把回复关系抽进 `CommentRelation`（服务端限制餐饮 POI 场景最大回复深度为 `1` 并通过 `replyToUserId` 保留对话对象），再把审核流程拆成独立的 `ModerationCase`（`lifecycle × visibility × riskTier × appealStatus`）。所有编辑与审核回调都必须带上 `expectedVersion`：当用户刚把评论改到 `v2` 或删除后，十秒前发出的 `v1` 延迟机审回调会被直接拒绝并记入 `rejectedCallbacks`（压测中 `50/50` 次竞态回调全部拦截，复活数为 `0`）。商家发起争议时，只将 `visibility` 标记为 `merchant_disputed_visible` 并挂起复核工单，真实差评在核查期间保持公开——这一约束直接来自[《评论101（4）：排序、审核与评论治理》](/writing/2026/10/comment-101-governance/)。
+![comment-101-engine Outage 3 热点并发防击穿与 8 分片计数视图：500 并发读合并为 1 次查询，计数漂移归零](/images/projects/comment-101-engine/hot-thread.webp)
+*事故三对照：Single-Flight 合并加 8 分片幂等写，把行锁阻塞与 `-37` 漂移压回零。*
 
-风控上把 `content_zone` 和 `comment_zone` 拆成两套规则表，并配合带过期时间的局部白名单与空格/混淆字符还原。同样一句“警惕骗局：加我微信 wx_refund99”，出现在反诈文章正文区（`content_zone`）会直接放行（`public`，误杀 `0/3`），出现在评论区（`comment_zone`）则命中 `comment.off_platform_solicitation` 并进入 `author_only_shadow`（捕获率 `100%`），而真实的带娃等位负面体验评价仍留在 `public`（`3/3` 保留）。分类器接口 `ModerationClassifier` 可插拔切换 `RuleBasedClassifier`、`MockMLClassifier` 和 `BYOKModerationAdapter`，刻意不依赖将于 2026 年 12 月 31 日停服的 Jigsaw Perspective API。
+**事故四：早鸟灌水与 180 次协同点踩把干货踩到 #9。**
+朴素净赞下，180 次协同点踩把带 `42` 个自然赞的核验回答打到 `#9`（`-138`），灌水短评 `"First! Looks ok"` 凭 `26` 个早鸟赞占住 `#1`，水军把天真 CES 拉高 `+281.5%`。引擎将 SimHash / 3-gram Jaccard 聚簇与互赞环（隔离 `6` 个刷榜账号、剥离 `18` 票）和毒性分开计分，再用 Wilson 置信下界、时间衰减与证据加权稳住 `#1`；非补偿门禁把 CES 虚高阻断在 `Stage 1/4`。
 
-**2. 五端事务型 Outbox 零泄漏撤回（`src/pipeline/propagation.ts`）。** 只改主表 `is_deleted = true` 而不发传播事件时，实验模拟里读缓存、通知摘要、检索索引和 AI 引用中有 `4/5` 个读面仍在继续展示旧内容。对应[《评论101（5）：数据模型、清洗与算法接入》](/writing/2026/10/comment-101-architecture/)里的契约，每次权威写入都会原子追加带单调水位 `(objectVersion, seq)` 的 Outbox 事件，同步驱动 **Read Cache**、**Sharded Counters**、**Notification Previews**、**Search / Vector Index** 与 **AI Summary & GEO Citations** 五个投影消费。删除或编辑后，搜索旧关键词返回 `0 hits`，通知预览脱敏为 `[Comment retracted — content unavailable]`，AI 摘要立即剔除失效引用，落后重放的 `50` 次 `v1` 事件全部被水位拦截，`p95` 传播延迟低于 `0.05 ms`。
+| 故障场景 | 朴素写法哪里崩 | 引擎里的修法 | 对应源码模块 |
+| --- | --- | --- | --- |
+| 布尔删评 + 单正则 | 误杀科普与差评；`v1` 复活已删评论 | 对象/关系/审核分离 + `expectedVersion` + 双区词表 | `src/governance/{state-machine,risk}.ts` |
+| 删改后五端残留 | 只改主表，缓存/通知/搜索/AI `4/5` 泄漏 | `(objectVersion, seq)` Outbox 原子撤回五端 | `src/pipeline/propagation.ts` |
+| 爆帖并发锁死 | `500` 并发直击 `COUNT(*)`，`p99 1,840 ms` / `-37` | Single-Flight（`500→1`）+ 8 分片 + 游标 + 熔断 | `src/runtime/hot-thread.ts` |
+| 协同点踩刷榜 | 180 次点踩将干货压至 `#9`，CES 虚高 `+281.5%` | 反操纵隔离 + Wilson 证据排序 + `Stage 1/4` 门禁 | `src/metrics/evaluation.ts` |
 
-![comment-101-engine Outage 2 五投影撤回事故实验视图：左侧朴素写法在 4/5 下游读面继续泄漏旧文本，右侧事务型 Outbox 实现 0/5 泄漏并拦截 5 次过期重放](/images/projects/comment-101-engine/outage-cascade.webp)
-*Outage 2 对照视图：将一条带“20分钟”等位信息的评价编辑并删除后，朴素写法在 4/5 个读面发生鬼影泄漏，Outbox 模式五端同步清零。*
+现有方案没直接拿来改，是因为 `Remark42`、`Artalk`、`Isso`、`Coral` 把审核压成布尔或整数且缺五端 Outbox（`Coral` 还绑在 2026 年底停服的 Perspective API 上），`Discourse` 和 `ROOST Osprey / Coop` 要么过重要么自带六套中间件且无评论深度原语，而 `FastComments`、`Hyvor Talk`、`Checkstep` 等托管层既不开放多投影撤回状态机，也没法用固定种子在本地确定性回放这四场事故。
 
-**3. 热点单飞防击穿与 8 分片计数（`src/runtime/hot-thread.ts`）。** 当热点帖子出现 `500–1,200 QPS` 冷缓存突刺时，朴素实现把 500 个并发读全部打向 `SELECT COUNT(*)`，单行 `UPDATE likes = likes + 1` 制造行锁争用（模拟 `p99 1,840 ms`，并发重试造成 `-37` 计数漂移）。引擎用请求合并器（Single-Flight）把 `500` 次并发读合并为 `1` 次底层查询（`99.8%` 合并率；在线仿真测量 `p99 54.3 ms`，Node 基准测试 `p95 < 10 ms`），把点赞写请求散列到 `8` 个分片并凭 `idempotencyKey` 对账（`120` 次并发写含 `20` 次重试最终漂移为 `0`），同时采用 `(sortScore, commentId)` 复合游标消除翻页重复与漏条。当模拟 ML 审核器超时触发熔断（`OPEN`）时，高风险未核验外链进入 `pending_manual` 闭锁，带到店核验的低风险评论由规则底座放行并进异步复检。
+## 在本地跑一遍压测，以及它不是什么
 
-![comment-101-engine Outage 3 热点并发防击穿与 8 分片计数视图：500 并发读合并为 1 次查询，计数漂移归零，50 次过期回调全部拦截](/images/projects/comment-101-engine/hot-thread.webp)
-*Outage 3 对照视图：单飞合并配合 8 分片幂等写后置，对比朴素行锁与计数漂移的实测差距。*
-
-**4. 抗刷榜 Wilson 排序与 CES 陷阱护栏（`src/metrics/evaluation.ts`）。** 排序把突发刷评、64 位 SimHash / 3-gram Jaccard 近重复聚簇和互赞互踩环（实验中自动隔离 `6` 个刷榜账号、剥离 `18` 次操纵投票）与内容毒性分开计算，再用 Wilson 置信下界、时间衰减与结构化证据加权。在 Outage 4 里，180 次协同点踩会把一条带真实证据的回答从 `#1` 踩到 `#9`，开启抗刷榜后仍稳居 `#1`。同时评估模块内置非补偿阶段门禁：当水军刷高互动把天真综合互动分（CES）拉高 `+281.5%` 时，实验门禁在 `Stage 1/4` 直接拦截，避免把垃圾流量误判为正向收益。
-
-## 为什么不直接拿现成评论组件或 T&S 套件来改
-
-2026 年 12 月核对过主流开源与商业方案后，我发现两头正好各自少了一块：
-
-| 方案类型 | 代表项目 / 产品 | 这次没直接采用的工程约束 |
-| --- | --- | --- |
-| **轻量自托管评论挂件** | `Remark42`、`Artalk`、`Isso`、`Coral` | 审核普遍压成布尔/整数标志位，计数挂在评论行上，缺乏五端撤回 Outbox；其中 `Coral` 的内置毒性识别绑在将于 2026-12-31 停服的 Perspective API 上，且缺乏内容/评论双词表隔离 |
-| **完整论坛单体** | `Discourse` | Rails + Postgres + Redis + Sidekiq 重型论坛架构，不适合作为嵌入文章、POI 或商品页的轻量数据与治理控制面 |
-| **开源 Trust & Safety 套件** | `ROOST Osprey` & `Coop` | 自带 Kafka、Druid、ClickHouse、Scylla 等六套以上中间件依赖，且没有评论线程深度、游标翻页与 POI 实体原语 |
-| **商业评论 SaaS / 外置 API** | `FastComments`、`Hyvor Talk`、`Deploy`、`Alice / Checkstep` | 闭源托管或纯无状态外置审核层，不托管宿主侧的多投影撤回与双区词表版本历史 |
-
-如果工程上退回“单张 Postgres 表 + `approved` 布尔列 + 夜间批量重建索引”，第一周上线确实省事，但跨不过两个硬约束：异步回调延迟到达时，布尔列无法区分“待审”“复审改判”和“用户已删”；而夜间全量重建意味着被投诉或撤回的错误信息会在通知预览、搜索和 AI 摘要里继续挂着几个小时。
-
-## 诚实边界与它不做什么
-
-为了把实验门槛压低到毫秒级本地复现，这套实现刻意守着几条边界：
-
-- **它是纯 TypeScript 内存参考内核与合成压测沙盒（`Seed = 20261214`），不是托管 SaaS，也不是生产 Postgres/Redis 数据库驱动。** 数据结构按分片与事务边界写死，真要跨多实例部署时，仍需把 `ShardedCounterStore` 和 `OutboxPropagator` 接到自己的 PostgreSQL 与 Redis。
-- **内置的 `MockMLClassifier` 是保证离线可复现的语义模拟器**，生产接入需要通过 `BYOKModerationAdapter` 接自己的推理接口或审核服务；搜索投影也是内存级双语倒排映射，规模化全文检索仍需外接专用搜索引擎。
-- **明确不做**：不提供给静态博客直接挂载的多皮肤前端评论插件（简单站点请用 [d1-anon-comments](https://github.com/Liyuk/d1-anon-comments)）；不做完整论坛门户、7×24 人工 BPO 审单平台，也不处理音视频帧抽取与 CSAM 媒体哈希比对。
-
-## 怎么上手用
-
-**30 秒浏览器演示：** 直接打开[在线交互故障实验室](https://liyuk.github.io/comment-101-engine/)（支持右上角切换 `EN / 中文`，或带 `?lang=zh` / `?lang=en` 直达），点选四个生产事故卡片，切换 `💥 Watch Naive Break` 和 `🛡️ Run Fixed Engine`，就能看到实时指标 diff 和对应的 `src/` 模块位置。
-
-**本地 CLI 与 TypeScript 接入（Node >= 24，零第三方运行时依赖）：**
+打开[在线故障实验室](https://liyuk.github.io/comment-101-engine/)（支持 `EN / 中文`）可直接对照四场事故的实时指标；本地 Node 24+ 可跑 `Seed = 20261214` 压测、词表检查或导入 `createSeededEngine()`：
 
 ```sh
-# 直接运行 Seed=20261214 确定性对抗基准与双区词表测试
 npx --yes comment-101-engine bench
 npx --yes comment-101-engine eval --surface comment_zone --text "加我微信 wx_refund99"
+git clone https://github.com/Liyuk/comment-101-engine.git && cd comment-101-engine && npm ci && npm run check
 ```
 
-如果要拉取仓库跑完整验证（包含类型检查、构建 `dist/`、`18/18` 项单元测试与基准压测）：
-
-```sh
-git clone https://github.com/Liyuk/comment-101-engine.git
-cd comment-101-engine
-npm ci
-npm run check
-npm run build:demo
-```
-
-工程里也可以直接引用导出的内核模块：
-
-```ts
-import { createSeededEngine } from 'comment-101-engine';
-
-const engine = await createSeededEngine();
-const verdict = engine.lexicon.evaluate({
-  body: '加我微信 wx_refund99',
-  surface: 'comment_zone',
-});
-```
-
-如果在自己的评论系统设计里遇到新的边界案例或词表误杀，欢迎到 [GitHub 仓库](https://github.com/Liyuk/comment-101-engine) 提 issue 一起补全对抗用例。
+需要明确边界：**它是纯 TypeScript 内存参考内核与压测沙盒，不是托管 SaaS，也不是生产 Postgres / Redis 驱动**——跨实例部署仍需把 `ShardedCounterStore` 和 `OutboxPropagator` 接到真实数据库、缓存与搜索引擎（内置搜索为内存倒排，`MockMLClassifier` 仅作离线模拟，生产需接 `BYOKModerationAdapter`）。它不提供给博客直接挂载的评论 UI（简单站点用 [d1-anon-comments](https://github.com/Liyuk/d1-anon-comments)），也不做论坛门户、人工审单平台或音视频 CSAM 哈希比对。欢迎到 [GitHub 仓库](https://github.com/Liyuk/comment-101-engine) 补充误杀或竞态用例。
