@@ -6,15 +6,18 @@ primaryQuery: "open source SEO GEO engineering ledger"
 searchIntent: project
 relatedQueries: ["static site technical SEO contract check", "local GSC Queries.csv analyzer", "AI crawler robots.txt vs CDN log check", "SEO experiment SRM chi-square gate"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/seo-geo-ledger
+websiteUrl: https://liyuk.github.io/seo-geo-ledger/
+highlight: "Open source · SEO/GEO evidence console"
 hero:
   src: /images/projects/seo-geo-ledger/hero.webp
   alt: "seo-geo-ledger Site Audit console showing the five-view sidebar, summary cards for 48 crawled URLs, severity-grouped issues, and a copyable hreflang fix snippet"
   caption: "Site Audit view: checking 44 real published pages alongside 3 labeled staging PR regression fixtures and generating copyable HTML fixes."
-draft: true
+draft: false
 tags: [seo, technical-seo, ai, observability, reliability, metrics, open-source, typescript]
 translationKey: 2026/12/seo-geo-ledger
 ---

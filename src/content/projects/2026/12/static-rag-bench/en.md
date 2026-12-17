@@ -6,15 +6,18 @@ primaryQuery: "static site RAG retrieval benchmark"
 searchIntent: project
 relatedQueries: ["BM25 vs hybrid search evaluation", "RAG cosine abstention threshold", "Cloudflare Vectorize free tier calculator", "bilingual CJK static search index"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/static-rag-bench
+websiteUrl: https://liyuk.github.io/static-rag-bench/
+highlight: "Open source · Zero-budget RAG benchmark"
 hero:
   src: /images/projects/static-rag-bench/hero.webp
   alt: "static-rag-bench live search comparison view showing Keyword Search, Vector Search, and Hybrid plus Abstention Cutoff side by side with six real reader question chips"
   caption: "Live Search Demo: pick one of the six reader question chips or enter a query to compare BM25, vector search, and hybrid abstention directly in the browser."
-draft: true
+draft: false
 tags: [ai, algorithms, reproducibility, static-site, typescript, open-source]
 translationKey: 2026/12/static-rag-bench
 ---

@@ -6,15 +6,18 @@ primaryQuery: "做菜视频收藏夹 冰箱现有食材配菜"
 searchIntent: project
 relatedQueries: ["独居下班低摩擦做饭系统", "B站YouTube做菜视频批量整理", "手机做菜防息屏灶台模式", "家庭冰箱库存与超市小票同步"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/low-friction-meals
+websiteUrl: https://liyuk.github.io/low-friction-meals/
+highlight: "开源 · 207 道实测做菜视频库"
 hero:
   src: /images/projects/low-friction-meals/hero.webp
   alt: "Low-Friction Home Kitchen 的今晚吃啥界面，展示冷冻救急余量、临期食材提醒、精力与洗锅上限开关，以及匹配出的 3 道家里全齐视频菜谱"
   caption: "「今晚吃啥」界面（演示版内置西雅图 4 周合成冰箱数据，点一下可切到空白自建厨房）。选完精力与洗锅上限后，页面最多只给出 3 道顺手菜谱。"
-draft: true
+draft: false
 tags: [open-source, coding-agent, python, typescript, cooking, everyday-life, systems, privacy]
 translationKey: 2026/12/low-friction-meals
 ---

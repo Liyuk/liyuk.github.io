@@ -6,15 +6,18 @@ primaryQuery: "match saved cooking videos to fridge ingredients"
 searchIntent: project
 relatedQueries: ["low friction weeknight cooking for one or two", "organize youtube bilibili cooking video bookmarks", "phone cooking mode with screen wake lock", "sync grocery receipts to home fridge inventory"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/low-friction-meals
+websiteUrl: https://liyuk.github.io/low-friction-meals/
+highlight: "Open source · 207 verified cooking videos"
 hero:
   src: /images/projects/low-friction-meals/hero.webp
   alt: "The Tonight's Pick view in Low-Friction Home Kitchen, showing freezer backup count, spoiling-soon alerts, energy and pan-limit selectors, and three all-ready video recipes"
   caption: "The Tonight's Pick view (preloaded with a four-week Seattle synthetic kitchen, switchable to a blank kitchen in one click). Picks are capped at three dishes once you set energy and pan tolerance."
-draft: true
+draft: false
 tags: [open-source, coding-agent, python, typescript, cooking, everyday-life, systems, privacy]
 translationKey: 2026/12/low-friction-meals
 ---

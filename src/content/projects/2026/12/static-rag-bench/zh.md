@@ -6,15 +6,18 @@ primaryQuery: "静态站 RAG 检索评测"
 searchIntent: project
 relatedQueries: ["BM25 与向量混合检索对比", "RAG 余弦拒答阈值", "Cloudflare Vectorize 免费额度", "中文双字词静态索引"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/static-rag-bench
+websiteUrl: https://liyuk.github.io/static-rag-bench/
+highlight: "开源 · 静态站零预算 RAG 评测台"
 hero:
   src: /images/projects/static-rag-bench/hero.webp
   alt: "static-rag-bench 实时搜索对比界面，左侧显示关键词搜索、中间显示向量搜索、右侧显示混合搜索与拒答结果，上方带有 6 个日常问题快捷按钮"
   caption: "在线演练场对比页面：点击 6 个真实问题或输入任意查询，即可在浏览器里同时查看 BM25、向量和混合拒答的结果差异。"
-draft: true
+draft: false
 tags: [ai, algorithms, reproducibility, static-site, typescript, open-source]
 translationKey: 2026/12/static-rag-bench
 ---

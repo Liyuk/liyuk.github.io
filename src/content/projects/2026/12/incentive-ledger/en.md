@@ -6,15 +6,18 @@ primaryQuery: "double-entry billing credits and promo subsidy ledger"
 searchIntent: project
 relatedQueries: ["proportional clawback on partial refund", "separating promo liability and budget ledgers", "tri-timestamp attribution reconciliation diff", "open-source promo engine vs financial ledger"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/incentive-ledger
+websiteUrl: https://liyuk.github.io/incentive-ledger/
+highlight: "Open source · Double-entry promo ledger"
 hero:
   src: /images/projects/incentive-ledger/hero.webp
   alt: "incentive-ledger v1.3.0 Overview console showing total credits granted, redeemed amount, outstanding liability, net reclaimed amount, live quick-action buttons, and user wallet breakdown"
   caption: "The Overview tab (?tab=overview): four live quick actions post balanced double-entry journal entries into the browser ledger while the header and sidebar verify a $0.00 trial balance."
-draft: true
+draft: false
 tags: [open-source, python, typescript, systems-design, settlement, auditability, risk-management]
 translationKey: 2026/12/incentive-ledger
 ---

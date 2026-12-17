@@ -6,15 +6,18 @@ primaryQuery: "开源 SEO GEO 工程台账"
 searchIntent: project
 relatedQueries: ["技术 SEO 页面合同检查", "GSC Queries.csv 本地分析", "AI 爬虫 robots.txt 日志对账", "SEO 实验 SRM 检验"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/seo-geo-ledger
+websiteUrl: https://liyuk.github.io/seo-geo-ledger/
+highlight: "开源 · SEO/GEO 证据台账控制台"
 hero:
   src: /images/projects/seo-geo-ledger/hero.webp
   alt: "seo-geo-ledger 的 Site Audit 控制台界面，左侧为 5 视图导航栏，右侧展示 48 个抓取 URL、错误与警告计数卡片及可直接复制的 hreflang 修复片段"
   caption: "Site Audit 主视图：用 44 个真实公开发布页面与 3 组标注的 Staging PR 回归夹具演示静态巡检与修复片段生成。"
-draft: true
+draft: false
 tags: [seo, technical-seo, ai, observability, reliability, metrics, open-source, typescript]
 translationKey: 2026/12/seo-geo-ledger
 ---

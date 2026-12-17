@@ -6,15 +6,18 @@ primaryQuery: "what to buy when stuck on a gift 48 hours"
 searchIntent: project
 relatedQueries: ["early dating gift without pressure", "first visit gift for partner parents", "how to ask gift preferences without spoiling surprise", "open source personal gift tracker comparison"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/gift-waymark
+websiteUrl: https://liyuk.github.io/gift-waymark/
+highlight: "Open source · 114-gift matrix & risk desk"
 hero:
   src: /images/projects/gift-waymark/hero.webp
   alt: "The 4x3 Gift Universe view in Gift Waymark, showing the four-step navigation bar, 12-cell matrix, recipient and budget filters, and gift cards with four decision metrics"
   caption: "The 4x3 Gift Universe view. Once recipient context, days left, and redlines are set in Step 1, 114 ideas across 12 cells display budget, latest lead time, effort, and blind-buy risk."
-draft: true
+draft: false
 tags: [relationships, gifts, decision-making, risk-management, python, typescript, open-source, agent-systems]
 translationKey: 2026/12/gift-waymark
 ---

@@ -6,15 +6,18 @@ primaryQuery: "四域逻辑耦合治理与多国家配置引擎"
 searchIntent: project
 relatedQueries: ["交易营销资金分佣耦合治理", "多国家配置继承与字段溯源", "CI 配置爆炸半径门禁", "防止配置系统变成影子交易引擎"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/domain-config-engine
+websiteUrl: https://liyuk.github.io/domain-config-engine/
+highlight: "开源 · 四域耦合护栏与演练台"
 hero:
   src: /images/projects/domain-config-engine/hero.webp
   alt: "domain-config-engine v2.0.0 四域逻辑耦合治理演练台：左侧切换英国 Web 端大促分佣场景与故障注入按钮，右侧展示交易、营销、资金、分佣四份不可变契约与单笔经济账"
   caption: "演练台总览视图（?tab=overview）：切换国家、渠道与场景后，四域契约流水线与平台单笔经济账会按整数分实时重算。"
-draft: true
+draft: false
 tags: [open-source, typescript, architecture, systems-design, governance, provenance, risk-management]
 translationKey: 2026/12/domain-config-engine
 ---

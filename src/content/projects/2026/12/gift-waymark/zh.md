@@ -6,15 +6,18 @@ primaryQuery: "送礼不知道送什么 48小时送礼"
 searchIntent: project
 relatedQueries: ["暧昧期刚认识送什么不越界", "第一次见伴侣父母送什么合适", "送礼前怎样自然确认对方喜好", "开源个人送礼记录工具对比"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/gift-waymark
+websiteUrl: https://liyuk.github.io/gift-waymark/
+highlight: "开源 · 114 类送礼矩阵与避雷工作台"
 hero:
   src: /images/projects/gift-waymark/hero.webp
   alt: "Gift Waymark 的 4×3 礼物宇宙界面，展示顶部四步导航、12 格分类矩阵、对象与预算筛选条，以及带四项决策指标的礼物卡片"
   caption: "4×3 礼物宇宙界面。先在第一步划清对象、剩余天数和红线，12 个格子里的 114 个方向会同步标出预算、最晚提前天数、耗费精力与盲买风险。"
-draft: true
+draft: false
 tags: [relationships, gifts, decision-making, risk-management, python, typescript, open-source, agent-systems]
 translationKey: 2026/12/gift-waymark
 ---

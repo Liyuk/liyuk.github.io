@@ -6,15 +6,18 @@ primaryQuery: "本地简历诊断与面试追问校准工具"
 searchIntent: project
 relatedQueries: ["AI 改简历为什么面试容易露馅", "HR 和四类面试官看简历的区别", "零上传浏览器本地 PDF 简历检查", "resume-prism 与 interview-compass 区别"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/resume-prism
+websiteUrl: https://liyuk.github.io/resume-prism/
+highlight: "开源 · 本地零上传五维简历诊断"
 hero:
   src: /images/projects/resume-prism/hero.webp
   alt: "resume-prism 浏览器本地工作台，左侧支持拖入 PDF、MD、TXT 或 JSON 简历，右侧按 HR 初筛与四类面试官五束视角并列展示校准线索"
   caption: "五束审阅光谱工作台（v1.2.0）。所有解析与规则扫描均在浏览器本地执行，不给 0–100 总分，也不做一键 AI 代写。"
-draft: true
+draft: false
 tags: [interview, hiring, career-development, campus-recruitment, engineering-management, open-source, typescript, judgment]
 translationKey: 2026/12/resume-prism
 ---

@@ -6,15 +6,18 @@ primaryQuery: "capability house diagram svg linter"
 searchIntent: project
 relatedQueries: ["svg text overflow linter", "cjk svg diagram layout", "mobile responsive svg diagram", "architecture capability map dsl"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/house-diagram
+websiteUrl: https://liyuk.github.io/house-diagram/
+highlight: "Open source · YAML compiler & SVG linter"
 hero:
   src: /images/projects/house-diagram/hero.webp
   alt: "house-diagram split-pane playground compiling the Multi-Domain Commerce YAML spec on the left into a 1080px capability house SVG on the right with zero lint errors"
   caption: "The zero-server playground (v1.3.0): declarative YAML on the left, live compiled capability-house SVG with lint and bilingual parity checks on the right."
-draft: true
+draft: false
 tags: [open-source, typescript, systems-design, developer-experience, ai]
 translationKey: 2026/12/house-diagram
 ---

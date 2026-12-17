@@ -6,15 +6,18 @@ primaryQuery: "营销赠金复式账本与退款追回系统"
 searchIntent: project
 relatedQueries: ["部分退款按比例追回赠金", "促销优惠券与营销预算账本分离", "三时间戳归因与延迟事件对账", "开源促销引擎与金融账本对比"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/incentive-ledger
+websiteUrl: https://liyuk.github.io/incentive-ledger/
+highlight: "开源 · 复式分录权益账本控制台"
 hero:
   src: /images/projects/incentive-ledger/hero.webp
   alt: "incentive-ledger v1.3.0 账本总览控制台：展示累计发放赠金、已核销金额、未核销负债、已追回风控金额、实时写入凭证据点按钮与用户钱包明细"
   caption: "总览页（?tab=overview）：四组实时快捷操作会向浏览器内复式账本写入借贷平衡凭证，顶栏与侧边栏同步校验 $0.00 试算平衡。"
-draft: true
+draft: false
 tags: [open-source, python, typescript, systems-design, settlement, auditability, risk-management]
 translationKey: 2026/12/incentive-ledger
 ---

@@ -6,15 +6,18 @@ primaryQuery: "comment system moderation state machine retraction"
 searchIntent: project
 relatedQueries: ["comment outbox retraction search AI summary", "hot thread single-flight sharded counters", "dual-zone moderation lexicon design", "comment-101-engine vs d1-anon-comments"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/comment-101-engine
+websiteUrl: https://liyuk.github.io/comment-101-engine/
+highlight: "Open source · 4-outage interactive lab"
 hero:
   src: /images/projects/comment-101-engine/hero.webp
   alt: "The comment-101-engine interactive outages lab showing the companion-pick contrast with d1-anon-comments at the top and four production comment outage drills below"
   caption: "The Four Production Comment Outages Lab (v1.3.0, Seed = 20261214). The pure-TypeScript kernel runs directly in the browser to contrast naive implementations against the full architecture."
-draft: true
+draft: false
 tags: [open-source, typescript, systems-design, governance, metrics, reproducibility]
 translationKey: 2026/12/comment-101-engine
 ---

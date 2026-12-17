@@ -6,15 +6,18 @@ primaryQuery: "评论系统审核状态机与五端撤回架构"
 searchIntent: project
 relatedQueries: ["评论系统高并发防击穿", "评论删除后搜索与AI摘要撤回", "内容区与评论区双违禁词表", "d1-anon-comments 与 comment-101-engine 区别"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/comment-101-engine
+websiteUrl: https://liyuk.github.io/comment-101-engine/
+highlight: "开源 · 4 类事故沙盒实验台"
 hero:
   src: /images/projects/comment-101-engine/hero.webp
   alt: "comment-101-engine 交互故障实验室工作台，顶部对照 d1-anon-comments 选型边界，下方列出四类生产评论故障演练"
   caption: "4 大生产评论故障实验室（v1.3.0，Seed = 20261214）。纯 TypeScript 内核直接在浏览器端跑通，可切换朴素写法与完整架构的实时对照。"
-draft: true
+draft: false
 tags: [open-source, typescript, systems-design, governance, metrics, reproducibility]
 translationKey: 2026/12/comment-101-engine
 ---

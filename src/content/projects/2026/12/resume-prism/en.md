@@ -6,15 +6,18 @@ primaryQuery: "zero-upload local resume diagnostic tool"
 searchIntent: project
 relatedQueries: ["why AI rewritten resumes fail interviews", "HR vs interviewer resume screening criteria", "browser-local PDF resume analyzer privacy", "resume-prism vs interview-compass"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/resume-prism
+websiteUrl: https://liyuk.github.io/resume-prism/
+highlight: "Open source · Zero-upload 5-lens audit"
 hero:
   src: /images/projects/resume-prism/hero.webp
   alt: "The resume-prism browser workbench with local PDF, Markdown, TXT, and JSON drop-zone input on the left and five parallel reader spectra from HR to Skip-Level Leader on the right"
   caption: "The Five Reader Spectra workbench (v1.2.0). All parsing and rule scans run locally in the browser with no 0–100 composite score and no one-click AI ghostwriting."
-draft: true
+draft: false
 tags: [interview, hiring, career-development, campus-recruitment, engineering-management, open-source, typescript, judgment]
 translationKey: 2026/12/resume-prism
 ---

@@ -6,15 +6,18 @@ primaryQuery: "Cloudflare D1 静态博客匿名评论"
 searchIntent: project
 relatedQueries: ["Giscus 替代方案 匿名评论", "Cusdis 归档替代方案", "Cloudflare Workers D1 评论系统", "静态站点评论点赞容量估算"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/d1-anon-comments
+websiteUrl: https://liyuk.github.io/d1-anon-comments/
+highlight: "开源 · Cloudflare Workers + D1 模板"
 hero:
   src: /images/projects/d1-anon-comments/hero.webp
   alt: "d1-anon-comments 在线 Cloudflare 边缘工作坊界面，左侧展示嵌入文章点赞按钮和匿名评论组件的静态博客预览，右侧展示部署指南入口、待审核队列和双语路径归一化检查"
   caption: "Cloudflare 边缘工作坊（v1.2.0）：在浏览器端用模拟 D1 跑通静态博客嵌入、双语规范键与审核通知流程。"
-draft: true
+draft: false
 tags: [open-source, typescript, static-site, privacy, community, capacity-planning, astro, architecture]
 translationKey: 2026/12/d1-anon-comments
 ---

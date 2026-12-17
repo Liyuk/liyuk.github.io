@@ -6,15 +6,18 @@ primaryQuery: "four-domain configuration governance and coupling guardrails"
 searchIntent: project
 relatedQueries: ["trade marketing funds commission coupling", "multi-country config inheritance provenance", "CI blast radius config guardrails", "preventing shadow transaction logic in config"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/domain-config-engine
+websiteUrl: https://liyuk.github.io/domain-config-engine/
+highlight: "Open source · 4-domain guardrail workbench"
 hero:
   src: /images/projects/domain-config-engine/hero.webp
   alt: "domain-config-engine v2.0.0 4-Domain Coupling Workbench showing UK Web promo-affiliate controls and fault triggers on the left, and immutable Trade, Marketing, Funds, and Commission contracts with unit economics on the right"
   caption: "The overview tab (?tab=overview): switching market, channel, or scenario recomputes the four-domain contract pipeline and platform unit economics in integer cents."
-draft: true
+draft: false
 tags: [open-source, typescript, architecture, systems-design, governance, provenance, risk-management]
 translationKey: 2026/12/domain-config-engine
 ---

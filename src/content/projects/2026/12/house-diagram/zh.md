@@ -6,15 +6,18 @@ primaryQuery: "能力屋架构图 SVG 校验"
 searchIntent: project
 relatedQueries: ["SVG 文字溢出检查工具", "中英文架构图排版", "375px 移动端 SVG 自适应", "AI 生成 SVG 自动修复"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
 status: active
 repositoryUrl: https://github.com/Liyuk/house-diagram
+websiteUrl: https://liyuk.github.io/house-diagram/
+highlight: "开源 · YAML 编译与 SVG 视觉校验"
 hero:
   src: /images/projects/house-diagram/hero.webp
   alt: "house-diagram 浏览器分栏工作台，左侧编辑多业务域商业平台 YAML 规范，右侧实时编译出 1080px 桌面端能力屋 SVG 并显示 0 错误通过状态"
   caption: "house-diagram 在线工作台（v1.3.0）：左侧写声明式规范，右侧实时编译桌面端能力屋 SVG 并运行双语结构与几何校验。"
-draft: true
+draft: false
 tags: [open-source, typescript, systems-design, developer-experience, ai]
 translationKey: 2026/12/house-diagram
 ---

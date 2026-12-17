@@ -6,15 +6,18 @@ primaryQuery: "cloudflare d1 static site comments"
 searchIntent: project
 relatedQueries: ["giscus alternative anonymous comments", "cusdis archived replacement", "cloudflare workers d1 comment system", "static blog comments free tier budget"]
 createdAt: 2026-12-17
+publishedAt: 2026-12-17
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/d1-anon-comments
+websiteUrl: https://liyuk.github.io/d1-anon-comments/
+highlight: "Open source · Cloudflare D1 comment kit"
 hero:
   src: /images/projects/d1-anon-comments/hero.webp
   alt: "d1-anon-comments Cloudflare Edge Workshop showing a static blog post embedded with the article like button and anonymous comment form on the left, and the deploy guide trigger, pending moderation queue, and bilingual route check on the right"
   caption: "The Cloudflare Edge Workshop (v1.2.0): an in-browser D1 simulation for static blog embeds, bilingual route normalization, and moderation flows."
-draft: true
+draft: false
 tags: [open-source, typescript, static-site, privacy, community, capacity-planning, astro, architecture]
 translationKey: 2026/12/d1-anon-comments
 ---
