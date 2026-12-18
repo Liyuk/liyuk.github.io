@@ -110,7 +110,17 @@ node bin/solosteward.ts status
 node bin/solosteward.ts chat "当前队列里有什么任务？"
 ```
 
-在目标仓库放入 `.solosteward.yml`（仓库 `docs/examples/` 下已提供 `solosteward-claude.yml`、`solosteward-codex.yml`、`solosteward-pi.yml` 开箱即用模板）。
+在目标仓库放入 `.solosteward.yml`（仓库 `docs/examples/` 下已提供 `solosteward-claude.yml`、`solosteward-codex.yml`、`solosteward-pi.yml` 开箱即用模板）；整个目标仓库只需这一份配置文件，运行态账本与 worktree 全部外置在 `~/.solosteward/`：
+
+```yaml
+# .solosteward.yml (目标仓库唯一需要的文件)
+repo: owner/repo
+defaultBranch: main
+harness: claude # 或 codex / pi / agy / grok / command
+maxLanes: 3
+localCheck: "npm test"
+pinAfterMerge: false
+```
 
 ## 与其他方案的定位对比
 
@@ -128,3 +138,4 @@ node bin/solosteward.ts chat "当前队列里有什么任务？"
 - **首个 SoloSteward 正式版**：[v0.3.0](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0)
 - **Roundtable 历史稳定版**：[roundtable-v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
 - **开源协议**：MIT License
+- **配套研究论文**：背后的控制面公理、22 款系统横评、517 PR Git 实证与 Steelman 反方压力测试，见页面下方关联的 Research 工作论文《个人 AI 软件工厂的五条工程公理》。

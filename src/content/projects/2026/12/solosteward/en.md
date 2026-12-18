@@ -110,7 +110,17 @@ node bin/solosteward.ts status
 node bin/solosteward.ts chat "What is currently in the queue?"
 ```
 
-Drop a `.solosteward.yml` into your target repository (ready-to-use templates `solosteward-claude.yml`, `solosteward-codex.yml`, and `solosteward-pi.yml` live under `docs/examples/`).
+Drop a `.solosteward.yml` into your target repository (ready-to-use templates `solosteward-claude.yml`, `solosteward-codex.yml`, and `solosteward-pi.yml` live under `docs/examples/`). It is the only file added to the target repo—all runtime state, ledgers, and worktrees stay externalized under `~/.solosteward/`:
+
+```yaml
+# .solosteward.yml (only file needed in the target repo)
+repo: owner/repo
+defaultBranch: main
+harness: claude # or codex / pi / agy / grok / command
+maxLanes: 3
+localCheck: "npm test"
+pinAfterMerge: false
+```
 
 ## Positioning Comparison
 
@@ -128,3 +138,4 @@ Drop a `.solosteward.yml` into your target repository (ready-to-use templates `s
 - **First SoloSteward Release**: [v0.3.0](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0)
 - **Legacy Roundtable Snapshot**: [roundtable-v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
 - **License**: MIT License
+- **Companion Research Paper**: For the five control-plane axioms, 22-system comparison, 517-PR git forensics, and Steelman boundary analysis, see the linked Research working paper below (*Five Engineering Axioms for Personal AI Software Factories*).
