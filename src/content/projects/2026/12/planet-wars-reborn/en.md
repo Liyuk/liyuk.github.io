@@ -13,6 +13,10 @@ status: active
 repositoryUrl: https://github.com/Liyuk/planet-wars-reborn
 websiteUrl: https://liyuk.github.io/planet-wars-reborn/
 highlight: "Open Source · 2010 Google AI Challenge Remake"
+hero:
+  src: /images/projects/planet-wars-reborn/hero.webp
+  alt: "Planet Wars Reborn WebGL tactical star map showing 3D lit planets, in-flight fleets, Go-style live win-rate bar, and multi-mode navigation"
+  caption: "Live gameplay in Planet Wars Reborn: symmetric star map rendered with PixiJS v8, fleets in flight, and real-time Go-style win-rate bar."
 draft: false
 tags: [ai, algorithms, open-source, typescript]
 translationKey: 2026/12/planet-wars-reborn

@@ -13,6 +13,10 @@ status: active
 repositoryUrl: https://github.com/Liyuk/planet-wars-reborn
 websiteUrl: https://liyuk.github.io/planet-wars-reborn/
 highlight: "开源 · 2010 Google AI Challenge 现代重构"
+hero:
+  src: /images/projects/planet-wars-reborn/hero.webp
+  alt: "Planet Wars Reborn WebGL 星际战术画布，展示 3D 光照星球、在途舰队轨迹、围棋式实时胜率条与多模式导航栏"
+  caption: "Planet Wars Reborn 实机对战画面：PixiJS v8 渲染的对称星图、实时舰队飞驰与顶部围棋式胜率条。"
 draft: false
 tags: [ai, algorithms, open-source, typescript]
 translationKey: 2026/12/planet-wars-reborn
