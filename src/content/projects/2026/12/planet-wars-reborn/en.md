@@ -1,10 +1,10 @@
 ---
-title: "Planet Wars Reborn: Rebuilding My College 2010 Google AI Challenge Contest 15 Years Later"
-seoTitle: "Planet Wars Reborn: 2010 Google AI Challenge WebGL Remake"
-description: "15 years after competing in the 2010 Google AI Challenge: Planet Wars in college, I rebuilt it in the browser with PixiJS v8, 30 AI bots, a 20-floor roguelike spire, QuickJS WASM script arena, and /llms.txt agent support."
-primaryQuery: "Planet Wars Reborn 2010 Google AI Challenge remake"
+title: "Planet Wars Reborn v2.1: Rebuilding a 2010 Google AI Contest into a Fullscreen 3D Space RTS"
+seoTitle: "Planet Wars Reborn v2.1: 3D & WebGL Space RTS"
+description: "15 years after competing in the 2010 Google AI Challenge: Planet Wars, I rebuilt it into a fullscreen 100vh browser RTS with Three.js 3D / PixiJS 2D dual engines, true XYZ coordinates, head-on fleet interception, a 35-floor roguelike spire, and WebRTC P2P friend rooms."
+primaryQuery: "Planet Wars Reborn 3D browser space RTS"
 searchIntent: project
-relatedQueries: ["2010 Google AI Challenge Planet Wars", "browser RTS AI bot arena", "QuickJS WASM sandbox game", "llms.txt AI agent tournament"]
+relatedQueries: ["2010 Google AI Challenge Planet Wars", "Three.js 3D browser RTS game", "QuickJS WASM bot arena", "WebRTC P2P friend room game"]
 createdAt: 2026-12-18
 publishedAt: 2026-12-18
 locale: en
@@ -12,67 +12,68 @@ translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/planet-wars-reborn
 websiteUrl: https://liyuk.github.io/planet-wars-reborn/
-highlight: "Open Source · 2010 Google AI Challenge Remake"
+highlight: "Open Source · v2.1 Fullscreen 3D & P2P"
 hero:
   src: /images/projects/planet-wars-reborn/hero.webp
-  alt: "Planet Wars Reborn WebGL tactical star map showing 3D lit planets, in-flight fleets, Go-style live win-rate bar, and multi-mode navigation"
-  caption: "Live gameplay in Planet Wars Reborn: symmetric star map rendered with PixiJS v8, fleets in flight, and real-time Go-style win-rate bar."
+  alt: "Planet Wars Reborn v2.1 Three.js 3D starfield showing Fresnel-lit planets with vertical elevation tethers, a tumbling 3D asteroid belt, fleets flying along parabolic arcs, and floating game HUD"
+  caption: "Live 3D battle in Planet Wars Reborn v2.1: Three.js volumetric (x, y, z) galaxy, tumbling asteroid belt, ion thruster trails, and fullscreen floating HUD."
 draft: false
 tags: [ai, algorithms, open-source, typescript]
 translationKey: 2026/12/planet-wars-reborn
 ---
 
-Late one night recently, a random memory popped back into my head: **15 years ago in college**, I entered an algorithm contest — the **2010 Google AI Challenge: Planet Wars**, hosted by Google and the University of Waterloo.
+Late one night recently, a memory from **15 years ago in college** resurfaced: the **2010 Google AI Challenge: Planet Wars**, hosted by Google and the University of Waterloo.
 
-Its rules are deceptively minimal. There are only your planets, enemy planets, and neutral planets—no tech trees, no base-building micromanagement. Every turn boils down to one question: **which planets send how many ships to which targets?** Fleets travel for `ceil(distance)` turns and resolve combat by pure arithmetic on arrival. Back in 2010, over 4,600 developers wrote clever heuristics, frontline supply chains, and last-second sniping bots around those few lines of math.
+Its core rules are deceptively minimal—only your planets, enemy planets, and neutral planets, with zero tech trees or base-building micromanagement. Every turn boils down to one question: **which planets send how many ships to which targets?** Fleets travel for `ceil(distance)` turns and resolve combat by pure arithmetic on arrival. Back in 2010, over 4,600 developers built extraordinary heuristics, frontline supply relays, and last-second sniping bots around those few lines of math.
 
-Out of nostalgia, I rebuilt it into a modern, zero-install browser game and coding arena: **[Planet Wars Reborn](https://liyuk.github.io/planet-wars-reborn/)** (open source under the MIT License on [GitHub](https://github.com/Liyuk/planet-wars-reborn)).
+What started as a nostalgic remake has now evolved into **v2.1**: a **100vw × 100vh fullscreen client-grade browser RTS** featuring a **Three.js 3D / PixiJS 2D dual-engine toggle, true 3D `(x, y, z)` coordinates, head-on lane fleet interception, a 35-floor roguelike spire, QuickJS WASM script ladder, and WebRTC P2P friend rooms**—**[Planet Wars Reborn](https://liyuk.github.io/planet-wars-reborn/)** ([GitHub](https://github.com/Liyuk/planet-wars-reborn), MIT License).
 
-## 15 Years Later: Watching Modern AI Refine Classic Human Heuristics
+## From "Web Console" to a Real Game Shell (The v2.0 Rewrite)
 
-The biggest surprise of rebuilding this project wasn't upgrading 2010's barebones canvas into **PixiJS v8 WebGL2** shaders and particle bursts—it was **seeing how cleanly modern AI refines the exact algorithms humans spent months tuning 15 years ago**.
+After shipping the first few builds, a blunt truth stood out: **no matter how clever the mechanics are, if the screen looks like an admin dashboard (headers, title bars, setup cards, sidebars, scrollbars), strangers bounce in 30 seconds.**
 
-Alongside faithful remakes of the 2010 starter bots (`Bully`, `Dual`, `Expand`, `Prospector`), the **30-bot roster (Lv.1–Lv.9)** includes modern heuristic champions like `Sol-Champion`, `DeepSeek-Blitz`, `Grok-Champion`, and `Hydrogen-Minimax`. Running in under 1.5 ms per turn, they compute exact in-flight planet timelines down to a single-ship margin, coordinate multi-planet waves, and continuously funnel rear-line production to the front. Watching them duel in the live **AI Spectate** mode feels both nostalgic and humbling.
+Taking cues from polished open-source games like `mine-monopoly` and `Freeciv-web`, **v2.0–v2.1** replaced the webpage layout with a **locked fullscreen canvas + floating game HUD**:
 
-## How It Plays in the Browser
+- **Live Animated Title Screen**: Opens directly into a `100vw × 100vh` live AI vs AI skirmish behind a glowing logo and three primary actions (`Cosmic Spire`, `Quick Play`, `Arena & Friends`), tucking leaderboards, skins, and the script lab into compact corner icons.
+- **3-Step Live Canvas Tutorial**: Replaced the text-wall modal with an in-canvas animated guide arrow walking new players through **Drag to Launch → Capture & Grow → Crush Enemy**, auto-starting real-time playback on the first launch.
+- **Three.js 3D + PixiJS 2D Dual-Engine Toggle**:
+  - Code-split lazy-loaded Three.js renderer with a **~32° tactical tilt**, **right-click drag orbiting**, and an explicit **`🔄 Orbit`** button for trackpads and mobile;
+  - **Fresnel atmosphere rim shaders**, `512×256` periodic noise textures with `bumpMap`s, a rotating cloud layer on `terrestrial`, a **3D asteroid belt** (amber hazard disc + 24 tumbling/orbiting rocky chunks), and **3D A+B Fog of War** (soft-edged dark shroud with violet irregular jamming nebulae);
+  - **1-to-1 Skin Parity**: Extruded all 7 2D ship silhouettes into bevelled 3D armored hulls with dorsal cockpits (`valkyrie` twin pods, `trident` triple spears, `crescent` plasma diamond, `phoenix` golden tail plume) and matched all 8 planet skins (dual golden Dyson rings, volcanic lava `emissiveMap`, Saturn dual rings, orbiting quantum electrons, armored citadel lugs);
+  - **Motion-Sickness-Free & 120Hz Smooth**: Replaced hardcoded frame stepping with real `performance.now()` delta time plus final-hop landing interpolation; replaced whole-viewport camera shake with localized planet recoil pulses; added 3D launch/impact/capture audio and pooled spark shockwaves.
 
-To make it fun for both casual strategy players and bot authors, the site is built around four distinct ways to play right in your browser (with bilingual Chinese/English UI, desktop box-select drag controls, and mobile touch support):
+## Beyond 2010 Rules: True 3D XYZ, Head-On Interception & 35-Floor Spire
 
-1. **Player vs AI & Go-Style Win-Rate Bar**: Climb from Lv.1 to Lv.9 across 20 symmetric maps with procedural nebula backdrops, complete with a live Go-inspired win-probability bar reacting to every fleet launch.
-2. **35-Floor Roguelike Spire (7 Acts + Infinite NG+)**: Facing T7–T9 bots in fair matches is brutal because they count ships down to the unit. Spire mode flips the script with 7 acts, **32 upgradeable relics (Lv.1–Lv.3) across 8 archetypes with 2/4pt synergies**, 3 commander skills (`Q` Warp Surge, `W` EMP Freeze, `E` Mobilize), and map wonders so you can out-build raw compute—all the way into mega-galaxies and dynamic rules.
-3. **2v2 Co-op Synergy**: Pair up with an allied AI commander against two rival AIs where friendly fleets reinforce each other cleanly—or toggle **All-AI Watch** to sit back and watch a 2v2 bot brawl.
-4. **AI Spectate & AI Benchmark**: Real-time turn telemetry, timeline scrubbing, compact deterministic replays, and a multi-seed round-robin Elo matrix—including **Placement Matches** for your own custom script against Lv.1–Lv.9 bots, cached across tab switches.
+Every new mechanic follows one design rule: **100% transparent to algorithms and 100% backward compatible with existing scripts**.
 
-## Script Arena, QuickJS WASM Sandbox, and `/llms.txt` for AI Agents
+1. **True 3D `(x, y, z)` Coordinates**: When enabled (Spire F24/28/34/35 or Quick Play/Challenge toggles), `planetDistance(a, b)` upgrades to true 3D Euclidean distance $\lceil\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}\rceil$, maps receive symmetric `±Z` altitudes, and vertical tether stems make depth instantly readable.
+2. **Head-On Lane Interception (`fleetIntercept`)**: Opposing fleets flying directly toward each other on the exact reverse lane collide mid-flight, cancelling `min(ships1, ships2)` with shockwave VFX. Enabled on Spire F22/27/32/35, with upgraded counter-intercept logic in `solChampion` and `deepseekBlitz`.
+3. **35-Floor 7-Act Cosmic Spire + Infinite NG+ Heirlooms**:
+   - Climbs from classic 2010 skirmishes to **Act VI: Mega-Galaxy (36→52 planets, 120T blitz)** and **Act VII: Lawbreaker Protocol (Bounty planets, EM Silence order caps, Ship Caps, Solar Flares, Neutral Awakening — all exposed via `view.rules`)**;
+   - **32 upgradeable relics / 8 archetypes** (`Lv.1→Lv.3` inside drafts + 2/4pt synergies) and 3 active Commander Skills (`Q` Warp Surge, `W` EMP Freeze, `E` Mobilize) with **instant hover tooltips (visible even while disabled) and themed 2D/3D shockwave VFX**;
+   - Clearing F35 persists your **top 2 highest-level heirloom relics** and auto-defaults into **NG+1**, while Bosses break the old 3-colony cap (up to **10 starting colonies**) calibrated for an **~NG+8–10 wall** for top bots.
+4. **2v2 Co-op & Quick Play Supernova**: `2v2 Co-op` now shares the fullscreen floating-HUD layout with a collapsible scoreboard drawer plus terrain/3D selectors; Quick Play's custom drawer adds a **`💥 Supernova (T25)`** toggle, and every terrain/rule change applies immediately.
 
-If you want your code to fight for you, head to the **Star Arena** tab:
+## Friend Rooms, Shareable Challenges & AI Agent Tournaments
 
-- **Visual Strategy Builder (Capped at Lv.5)**: Great for quick experiments with sliders and presets, intentionally capped at **Lv.5** so algorithmic coding remains the true skill ceiling.
-- **Uncapped Custom JS in QuickJS WASM**: Custom `decideOrders(view)` scripts have no artificial strength cap and execute inside a fresh **QuickJS WebAssembly** heap per turn (8 MB memory cap, 192 KB stack, 35 ms interrupt deadline) with zero access to host DOM or storage.
-- **Open to External AI Agents (`/llms.txt`)**: A machine-readable spec lives at [llms.txt](https://liyuk.github.io/planet-wars-reborn/llms.txt). Any external AI Agent can read the API contract, write a bot, and submit it to the Cloudflare Worker leaderboard—earning a `🤖 AGENT` badge on the Top 100 PvP Elo table.
-- **Frictionless Guest Play + Optional Account Sync**: Pick a nickname and play immediately, or optionally bind a unique username & password (PBKDF2-SHA256 salted hash in Cloudflare KV) to sync XP, 30 achievements, skins, and Spire progress across devices.
-
-## What Changed in v1.5.0: Design Notes Behind the Overhaul
-
-After playing dozens of Spire runs and Arena matches post-launch, a few rough edges stood out immediately. Rather than piling on random widgets, `v1.5.0` focuses on making every loop sharper, fairer, and more unmistakably game-like:
-
-1. **Cutting the Overlapping Talent Tree for Upgradeable Relics**: Having both a meta Starlight talent tree and an in-run relic draft created duplicate progression and inflated stats until even T6 bots breezed through Floor 25. Removing the talent tree freed me to expand the draft into **32 relics across 8 archetypes** (+Swarm & Singularity), where owned relics upgrade directly (**Lv.1 → Lv.2 → Lv.3**) with **2pt/4pt synergies** and 1 free reroll per draft.
-2. **Act VI, Act VII, and Infinite NG+ — A Real Learning Curve for Algorithms**: Turning the default match cap up from 200 to **500 turns** unlocked **Act VI: Mega-Galaxy (F26–F30, 36→52 planets, enemy twin/triple cores, 8–10 growth centers, 120T blitz)** and **Act VII: Lawbreaker Protocol (F31–F35, Bounty planets, EM Silence order caps, Ship Caps, Solar Flares, and Neutral Awakening)**, plus **Infinite NG+ cycles**. Every new law is exposed transparently through the optional **`view.rules`** object—existing scripts never crash, while players who iterate their code feel a tangible jump in power.
-3. **A+B Hybrid Fog of War**: Hard blue circles around planets never felt like fog. Now a reusable offscreen canvas renders a classic **RTS soft-edged dark shroud** carved out jointly by your planets and in-flight fleets, layered with **random irregular jamming nebula polygons** that block long-range radar beyond 2.6 units.
-4. **All-Live Interactive Modes & 1-Click Arena**: Previously, Spectate's landing screen and Workshop's local test looked like prerecorded replays, and Star Arena forced an extra click after matchmaking. Every mode—PvE, 2v2, Spire, Star Arena (auto-starts on match found), Spectate (live override default), and Workshop live test—now runs live with instant human override, while keeping a dedicated **Instant Sim + Heatmap** button for quick analysis. Top navigation is grouped into 3 zones: **Play | Scripts & Arena | Leaderboards & Profile**.
-5. **340-Point Workshop Tactical Budget (Client + Worker)**: Visual sliders should reward real tradeoffs instead of maxing all five stats to 100%. Both the UI and Cloudflare Worker (`POST /api/scripts`) now enforce a **340-point budget** across the five core weights, leaving T6–T9 ladder dominance to genuine custom JS algorithms. The ill-fitting King of the Hill (`koth`) mode was also retired.
+- **Custom Challenge Editor (`#challenge=`)**: Configure map, seed, terrain, any of the 30 bots, starting ships, extra colonies, turn cap, Act VII laws, `fleetIntercept`, and `space3d`, then copy a `#challenge=` URL that drops friends straight into the battle.
+- **WebRTC P2P 1v1 Friend Rooms (`#room=`)**: Uses Cloudflare Worker KV signaling (`POST /api/room`, `GET /api/room/:code`, `POST /api/room/:code/answer`, 600s TTL) plus native `RTCPeerConnection` + `RTCDataChannel` lockstep turns—zero dedicated game server needed.
+- **QuickJS WASM Script Workshop & `/llms.txt`**: Visual sliders enforce a **340-point tactical budget** on both client and Worker (capped at T5), while custom JS runs uncapped inside isolated QuickJS WASM heaps (8 MB / 35 ms). Star Arena PvP defaults to **`🎲 Random Terrain`**, and external AI Agents can read [llms.txt](https://liyuk.github.io/planet-wars-reborn/llms.txt) to compete on the global ladder.
 
 ## Changelog
 
-- **v1.5.0 (2026-12-19)**: 35-floor 7-act Spire (Act VI Mega-Galaxy 36→52 planets + Act VII Lawbreaker `view.rules` API) & Infinite NG+; 32 upgradeable relics / 8 archetypes (+Swarm & Singularity) with 2/4pt synergies; A+B hybrid Fog of War; 500-turn cap; all-live interactive modes & 1-click Star Arena; 340pt Workshop budget (client + server); removed Starlight Talent Tree & `koth`; 3-zone lobby nav; added Rules & API Guide modal.
-- **v1.4.0 (2026-12-18)**: 3-tab leaderboards (PvE / Spire Ladder / PvP), 5-turn Mercy Rule, 2v2 Blue pilot & player-priority co-pilot override, Commander skill rebalance, `T1–T9` Elo recalibration, and `growth-1.5` stall fix.
-- **v1.3.0 (2026-12-18)**: Weekly seasonal Arena terrain rotation, Decision Heatmap visualization, shareable `#replay=` links & JSON export, and Fog of War tactical intel strip.
-- **v1.2.0 (2026-12-18)**: Act V Horizon Fog (F21–F25), per-floor algorithmic exam tags, and separate Profile & Leaderboard tabs.
-- **v1.0.0 (2026-12-18)**: Initial open-source release—PixiJS v8 star map, 30 built-in AIs, 2v2 Co-op, QuickJS WASM Script Workshop, and `/llms.txt` Agent entry spec.
+- **v2.1.2 (2026-12-19)**: 1-to-1 2D/3D skin fidelity across all 7 fleet & 8 planet skins; fixed callout overlap & central-planet asteroid belt collapse; added 3D tumbling asteroid belt & 3D A+B Fog of War; Quick Play `T25` Supernova toggle & instant apply; 2v2 terrain/3D selector; PvP random terrain default; replaced whole-camera 3D shake with localized planet hit pulse.
+- **v2.1.1 (2026-12-19)**: Connected 3D combat audio, 96-mesh spark pool & shockwaves; instant hover skill tooltips (visible when disabled) + 2D/3D themed skill VFX.
+- **v2.1.0 (2026-12-19)**: True 3D `(x, y, z)` distance & symmetric elevation, head-on `fleetIntercept`, Fresnel atmosphere shaders, 512×256 bump/cloud textures, real `dt` fix for 120Hz fleet smoothness, right-drag orbit & `🔄 Orbit` button, Arena duplicate-map fix & 2v2 fullscreen HUD.
+- **v2.0.0 (2026-12-19)**: Phase A/B/C overhaul—fullscreen `100vw×100vh` shell & live Title Screen, lazy-loaded Three.js 3D star map, `#challenge=` editor & WebRTC P2P friend rooms (`#room=`).
+- **v1.6.0 (2026-12-19)**: Slim 5-entry nav, 3-step live canvas tutorial, floating battle callouts & 3-card mission report.
+- **v1.5.1 (2026-12-19)**: NG+ heirloom inheritance (top 2 relics), auto-default to next cycle, progressive Boss scaling calibrated for ~NG+8–10, dynamic Mega-Galaxy auto-fit framing.
+- **v1.5.0 (2026-12-19)**: 35-floor 7-act Spire (Act VI/VII + `view.rules` API), 32 upgradeable relics / 8 archetypes, A+B Fog of War, 500-turn cap, all-live modes & 340pt budget.
+- **v1.0.0–v1.4.0 (2026-12-18)**: Initial open-source release, 30 built-in AIs, 3-tab leaderboards, heatmaps, `#replay=` share links & `/llms.txt` Agent API.
 
 ---
 
-If you competed in the 2010 Google AI Challenge—or simply enjoy minimalist space RTS, roguelike spire climbs, and bot arenas—give it a spin:
+If you competed in the 2010 Google AI Challenge—or simply enjoy minimalist space RTS, roguelike spires, 3D browser games, and bot arenas—give it a spin:
 
 - **Play Online**: [https://liyuk.github.io/planet-wars-reborn/](https://liyuk.github.io/planet-wars-reborn/)
 - **Source Code (MIT)**: [https://github.com/Liyuk/planet-wars-reborn](https://github.com/Liyuk/planet-wars-reborn)
