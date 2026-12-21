@@ -48,7 +48,7 @@
     "astro": "^7.5.1",
     "katex": "^0.19.1",
     "pagefind": "^1.6.0",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "prettier": "^3.10.2",
     "qrcode": "^1.5.4",
     "rehype-katex": "^7.0.1",
