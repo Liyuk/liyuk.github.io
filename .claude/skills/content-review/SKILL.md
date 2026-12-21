@@ -5,7 +5,7 @@ description: Use as the final pre-publish gate for any src/content/ entry, right
 
 # Content review (pre-publish gate)
 
-`npm run publish:check` verifies what a script can verify: schema, bilingual metadata consistency, image references, column order, tests, build, SEO, and internal links. It also runs `audit:content`'s pattern-based checks (secret-shaped strings, `localhost` examples, tag registry, translation-status combinations). This skill covers everything that check deliberately leaves to human judgment — it does not replace `publish:check`, it runs alongside it, and both must be clean before publish.
+`npm run publish:check` verifies what a script can verify: schema, bilingual metadata consistency, image references, column order, tests, build, SEO, and internal links. It also runs `audit:content`'s pattern-based checks (secret-shaped strings, `localhost` examples, tag registry, translation-status combinations). Optionally run `npm run audit:editorial -- --slug <slug>` as an advisory pre-review check for Mermaid/KaTeX English labels, bilingual structural parity, length floors, and dimensional-wall phrases. This skill covers everything scripts deliberately leave to human judgment — it does not replace `publish:check`, it runs alongside it, and both must be clean before publish.
 
 ## Sequence
 
