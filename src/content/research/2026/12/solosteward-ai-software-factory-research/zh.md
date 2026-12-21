@@ -11,13 +11,7 @@ translationStatus: original
 translationKey: 2026/12/solosteward-ai-software-factory-research
 draft: false
 repositoryUrl: "https://github.com/Liyuk/solosteward"
-tags:
-  - AI Software Factory
-  - Autonomous Coding Agents
-  - Systems Architecture
-  - Light Factory
-  - Benchmark
-  - SoloSteward
+tags: [ai, agent-systems, coding-agent, software-engineering, architecture, governance, measurement, reproducibility]
 citationUrls:
   - "https://arxiv.org/html/2610.14224v1"
   - "https://arxiv.org/html/2611.21784v1"

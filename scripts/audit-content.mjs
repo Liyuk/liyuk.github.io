@@ -73,17 +73,33 @@ function boolOf(frontmatter, key, fallback = false) {
   return value === 'true';
 }
 
-function inlineList(value) {
-  if (!value || !value.startsWith('[') || !value.endsWith(']')) return [];
-  return value
-    .slice(1, -1)
-    .split(',')
-    .map((item) => unquote(item.trim()))
-    .filter(Boolean);
+function yamlListOf(frontmatter, key) {
+  const inline = valueOf(frontmatter, key);
+  if (inline && inline.startsWith('[') && inline.endsWith(']')) {
+    return inline
+      .slice(1, -1)
+      .split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/u)
+      .map((item) => unquote(item.trim()))
+      .filter(Boolean)
+      .sort();
+  }
+  const block = frontmatter.match(
+    new RegExp(`^${key}:[ \\t]*(?:#[^\\n]*)?\\n((?:[ \\t]+-[ \\t]+[^\\n]*\\n?)+)`, 'm'),
+  );
+  if (block) {
+    return block[1]
+      .split('\n')
+      .map((line) => line.replace(/^[ \t]+-[ \t]+/, '').trim())
+      .filter(Boolean)
+      .map((item) => unquote(item))
+      .filter(Boolean)
+      .sort();
+  }
+  return [];
 }
 
 function tagsOf(frontmatter) {
-  return [...inlineList(valueOf(frontmatter, 'tags'))].sort();
+  return yamlListOf(frontmatter, 'tags');
 }
 
 function columnOf(frontmatter) {
@@ -156,10 +172,25 @@ function reportSafetySignals(raw, relativePath, warnings) {
   }
 }
 
+const SHARED_SCALAR_KEYS = [
+  'createdAt',
+  'publishedAt',
+  'updatedAt',
+  'status',
+  'version',
+  'repositoryUrl',
+  'websiteUrl',
+  'paperUrl',
+  'workUrl',
+  'searchIntent',
+  'episode',
+  'parentProject',
+];
+
 function compareSharedMetadata(source, translation, errors) {
-  for (const key of ['createdAt', 'publishedAt']) {
-    const left = valueOf(source.frontmatter, key) ?? '';
-    const right = valueOf(translation.frontmatter, key) ?? '';
+  for (const key of SHARED_SCALAR_KEYS) {
+    const left = unquote(valueOf(source.frontmatter, key)) ?? '';
+    const right = unquote(valueOf(translation.frontmatter, key)) ?? '';
     if (left !== right) {
       errors.push(
         `${translation.relativePath}: ${key} 必须与中文源文件 ${source.relativePath} 一致。`,
@@ -167,27 +198,48 @@ function compareSharedMetadata(source, translation, errors) {
     }
   }
 
-  if (boolOf(source.frontmatter, 'draft') !== boolOf(translation.frontmatter, 'draft')) {
-    errors.push(
-      `${translation.relativePath}: draft 必须与中文源文件 ${source.relativePath} 一致。`,
-    );
+  for (const key of ['draft', 'featured']) {
+    if (boolOf(source.frontmatter, key) !== boolOf(translation.frontmatter, key)) {
+      errors.push(
+        `${translation.relativePath}: ${key} 必须与中文源文件 ${source.relativePath} 一致。`,
+      );
+    }
   }
 
-  if (tagsOf(source.frontmatter).join('|') !== tagsOf(translation.frontmatter).join('|')) {
-    errors.push(`${translation.relativePath}: tags 必须与中文源文件 ${source.relativePath} 一致。`);
+  if (source.collection === 'writing') {
+    const leftType = unquote(valueOf(source.frontmatter, 'type')) ?? 'essay';
+    const rightType = unquote(valueOf(translation.frontmatter, 'type')) ?? 'essay';
+    if (leftType !== rightType) {
+      errors.push(
+        `${translation.relativePath}: type 必须与中文源文件 ${source.relativePath} 一致。`,
+      );
+    }
+  }
+
+  if (source.collection === 'consulting') {
+    const leftFormat = unquote(valueOf(source.frontmatter, 'format')) ?? 'career-case';
+    const rightFormat = unquote(valueOf(translation.frontmatter, 'format')) ?? 'career-case';
+    if (leftFormat !== rightFormat) {
+      errors.push(
+        `${translation.relativePath}: format 必须与中文源文件 ${source.relativePath} 一致。`,
+      );
+    }
+  }
+
+  for (const key of ['tags', 'citationUrls']) {
+    if (
+      yamlListOf(source.frontmatter, key).join('|') !==
+      yamlListOf(translation.frontmatter, key).join('|')
+    ) {
+      errors.push(
+        `${translation.relativePath}: ${key} 必须与中文源文件 ${source.relativePath} 一致。`,
+      );
+    }
   }
 
   if (columnOf(source.frontmatter) !== columnOf(translation.frontmatter)) {
     errors.push(
       `${translation.relativePath}: column 必须与中文源文件 ${source.relativePath} 一致。`,
-    );
-  }
-
-  const leftParent = unquote(valueOf(source.frontmatter, 'parentProject')) ?? '';
-  const rightParent = unquote(valueOf(translation.frontmatter, 'parentProject')) ?? '';
-  if (leftParent !== rightParent) {
-    errors.push(
-      `${translation.relativePath}: parentProject 必须与中文源文件 ${source.relativePath} 一致。`,
     );
   }
 }

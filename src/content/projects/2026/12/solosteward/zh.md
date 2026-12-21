@@ -16,12 +16,7 @@ hero:
   src: /images/projects/solosteward/hero.webp
   alt: "SoloSteward 等轴测架构示意图：中央守护节点将任务分发至三条并行隔离轨道，经独立审查门禁汇入固定发布节点。"
   caption: "SoloSteward 控制面与并行交付流水线示意：独立 worktree 轨道、异会话盲审门禁与原子发布。"
-tags:
-  - AI Agents
-  - Autonomous Engineering
-  - GitHub Automation
-  - TypeScript
-  - Node.js
+tags: [open-source, agent-systems, coding-agent, workflow, delivery, typescript]
 relatedResearch:
   - 2026/12/solosteward-ai-software-factory-research
 seoTitle: "SoloSteward：7×24 个人自主工程管家"

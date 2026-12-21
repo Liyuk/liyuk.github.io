@@ -35,7 +35,7 @@ Choose the source state before creating or changing an English file:
 - **Published Chinese source with no English sibling:** do not create a formal `en.md` at `translationStatus: draft`, and do not change the Chinese source to make one fit. Prepare the candidate translation in a user-designated ignored local path. After the owner accepts the 信达雅 review, write the formal sibling with `translationStatus: reviewed` under explicit authorization.
 - **Existing published English sibling:** review it in place and report proposed differences. Do not downgrade its status to show that review is happening; if the Chinese source's claims, structure, or frontmatter changed, rerun the affected translation review before accepting an update.
 
-For an unpublished source, start from the `zh.md` frontmatter, then apply these transforms:
+For an unpublished source, run `npm run new:en -- <slug>` to mechanically scaffold the `en.md` frontmatter according to these rules (the script refuses to write a formal `translationStatus: draft` sibling for an already-published Chinese source unless `--out` points to an ignored staging path). Manually, start from the `zh.md` frontmatter, then apply these transforms:
 
 ### Quoting (critical)
 
@@ -75,7 +75,7 @@ around the whole value). Do **not** quote slugs, tags, dates, URLs, enums,
    - `column` (slug + order unchanged)
    - enums: top-level `status` (`active` / `working-paper` / …) and `version`
    - URLs: `repositoryUrl`, `paperUrl`, `workUrl`, `citationUrls`
-   - `hero.src`, image `src`, image `id`, image `width` / `height`
+   - `hero.src` (copy verbatim unless a dedicated localized English asset exists, such as `architecture.en.svg` or `home-en.webp`), image `src`, image `id`, image `width` / `height`
    - gallery `slug`, `cover`, and each image `id`
    - `episode` (consulting)
    - `searchIntent` (the intent classification is shared across locales)

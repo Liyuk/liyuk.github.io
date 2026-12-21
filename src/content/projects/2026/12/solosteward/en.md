@@ -16,12 +16,7 @@ hero:
   src: /images/projects/solosteward/hero.webp
   alt: "Isometric architecture diagram of SoloSteward: a central supervisor hub dispatching tasks across three parallel isolated tracks through an independent review gate into a pinned release node."
   caption: "SoloSteward control plane and parallel delivery pipeline: isolated worktree tracks, cross-session review gate, and atomic release pinning."
-tags:
-  - AI Agents
-  - Autonomous Engineering
-  - GitHub Automation
-  - TypeScript
-  - Node.js
+tags: [open-source, agent-systems, coding-agent, workflow, delivery, typescript]
 relatedResearch:
   - 2026/12/solosteward-ai-software-factory-research
 seoTitle: "SoloSteward: 7×24 Personal Autonomous Engineering Steward"

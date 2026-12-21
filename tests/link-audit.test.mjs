@@ -60,3 +60,27 @@ test('link audit reports a missing same-site route', async () => {
   assert.equal(result.errors.length, 1);
   assert.match(result.errors[0], /\/missing\//);
 });
+
+test('link audit requires /en/ prefix for consulting, columns, and tags links in en.md', async () => {
+  const dist = await makeDist();
+  const sourceRoot = await mkdtemp(path.join(os.tmpdir(), 'liyuk-link-source-'));
+  await writeFile(path.join(dist, 'index.html'), '<h1>Home</h1>');
+  await mkdir(path.join(sourceRoot, 'writing/2026/12/sample'), { recursive: true });
+  await writeFile(
+    path.join(sourceRoot, 'writing/2026/12/sample/en.md'),
+    [
+      '[Bad consulting](/consulting/)',
+      '[Bad column](/columns/one-on-one-conversations/)',
+      '[Bad tag](/tags/technology/)',
+      '[Good consulting](/en/consulting/)',
+      '[Good column](/en/columns/one-on-one-conversations/)',
+      '[Good tag](/en/tags/technology/)',
+    ].join('\n'),
+  );
+
+  const result = await auditLinks({ distDir: dist, sourceRoot });
+  assert.equal(result.errors.length, 3, result.errors.join('\n'));
+  assert.ok(result.errors.some((error) => error.includes('/consulting/')));
+  assert.ok(result.errors.some((error) => error.includes('/columns/one-on-one-conversations/')));
+  assert.ok(result.errors.some((error) => error.includes('/tags/technology/')));
+});
