@@ -3,8 +3,8 @@ title: "个人 AI 软件工厂的五条工程公理：2025–2026 生态反思�
 description: "围绕五条可证伪的工程论点（控制面动力学、去看板化、注意力信噪比、成本与规则下沉、安全自进化），结合 22 款系统横评、适用边界矩阵、517 PR Git 历史实证与 Steelman 反方压力测试，论证个人 7×24 工程管家的系统边界。"
 createdAt: 2026-12-17
 publishedAt: 2026-12-17
-updatedAt: 2026-12-18
-version: "0.2"
+updatedAt: 2026-12-22
+version: "0.3"
 status: working-paper
 locale: zh-CN
 translationStatus: original
@@ -215,17 +215,36 @@ flowchart LR
   - **能力启发式（Capability Layer）保持极薄且可删**：任务拆解方式、编码风格、调试路径全部留在轻量可替换层，并用 `prose-ablation` 定期做减法清理，确保新模型一上线就能直接释放红利；
   - **安全与隔离不变量（Safety-Invariant Layer）必须硬化**：异 `runId` 独立审查、Base 分支规则基线、密钥脱敏、配额熔断与 `pinAfterMerge` 自动回滚属于控制面物理边界——模型越强，越需要刚性的护栏防止高速失控。
 
-## 六、局限性与未来演进
+## 六、v0.4.0 实证更新：外层持久管家 × 内层按需蜂群与重校准 `U+D+Q` 跑分（2026-12-22）
 
-结合 §4.4 的效度威胁与当前系统边界，下一阶段重点聚焦三项工作：
+截至 **2026-12-22（`v0.4.0`）**，前文提出的跨 Harness 降级链、按复杂度路由、审查只读断言、预算熔断、记忆单行压缩与 MCP 互操作已全部在 `Liyuk/solosteward` 落地并完成自举验证（累计合并 **679 个 PR**，其中 **645 个**由自动化流水线交付）：
 
-1. **跨仓库外部泛化验证**：早期协议曾在 `openbars`、`equity-research-platform` 上验证过交付生产力，但 v2 重构后主要在自身仓库完成 574 PR 验证，仍需在完全独立的外部多语言真实业务仓库中跑通长周期对照（检验 `.solosteward.yml` 与内置 `claude` / `codex` / `pi` preset 的零配置迁移）。
-2. **跨 Harness 自动降级链与无状态 Supervisor 兜底**：将单 CLI 内切模型升级为跨 CLI 配额降级链（如主力 CLI 配额耗尽自动切到备用 CLI），并对不支持原生会话续接的轻量 CLI 自动降级为“新进程 + 结构化交接注入”。
-3. **三层记忆分离与防膨胀 Skill 闭环**：将 Supervisor 记忆切分为“只读老板宪章层 / 实时动态工作集 / 项目级情景记忆”，到达上下文阈值时执行结构化 Handoff 重置（参考 `CompAct-Bench` 保真原则）；同时让 Skill 沉淀完全由宿主机故障统计触发、按路径/角色限制 Top-2 按需注入，并引入 14 天无收益自动淘汰机制（GC），从机制上杜绝 Skill 注入爆炸。
+1. **外层持久管家 × 内层按需蜂群的清晰分层**
+   对照 Google Antigravity `/swarm`、Claude Code Agent Teams 与 OpenAI Codex CLI Subagents 后（详见仓库 Discussion `#1430`），本研究进一步确认：SoloSteward **不内置点对点自由群聊总线**（规避 ~15× Token 放大与错误共识），而是通过 `standard` / `deep` Profile 路由实现**“外层 7×24 持久治理 × 内层隔离 worktree 按需探索”**，并由 `.agents/skills/solosteward/SKILL.md` 固化“日常 1:1 工作区会话 ↔ 绑定 Supervisor”的协作边界。
+2. **模块化重构 + `pi` 执行器的受控效率对比（最近 300 个合并 PR）**
+   将 17 个遗留 `runtime/lib/*.mjs` 全部收敛至严格 TypeScript 并将 4 个巨石文件拆分为 `cli/`、`lanes/`、`pipeline/`、`supervisor-control/` 后，吞吐与周期出现量级跃迁：
+
+| 阶段 | 样本量 | 24h 折算吞吐 | PR→合并中位耗时 | P75 | 显式 Revert |
+|---|---:|---:|---:|---:|---:|
+| 旧 `agy` 大文件时期（≤ 2026-12-18） | 208 PRs | 20.3 PR/24h | 20.4 min | 57.6 min | 0.00% |
+| `pi` + 严格 TS 模块化（2026-12-21 – 12-22） | 92 PRs | **119.0 PR/24h** | **9.0 min** | **15.8 min** | 0.00% |
+
+3. **重校准 `rt-bench` 实测：从“0 分悖论”到真实可观测**
+   在 `#1495` 将 `overall` 口径收敛至 `U + D + Q`、排除历史无关 `D2` 等待并接通 `Q/I/C` 原始账本后，2026-12-22 实测结果为：
+   - **主分维度**：`U = 3/5`（`U1 MTBI 128.3 h`，`U3 0`，`U4 100.0%`）、`D = 4/5`（`D1 0`，`D2 0.0 h`，`D3 100.0%`，`D4 0.0%`，`D5 98.7%`）、`Q = 5/5`（`Q1` 返工/回滚 **1.3%**，`Q2` 14 天存活 **100.0%**）——**原始 `min(U, D, Q) = 3`**。
+   - **诊断面板**：`I = 4/5`（`I1 98.1%` PR-shipped，`I5 0.987` 一次通过）、`C = 4/5`（`C1 52,546` tokens/单）、`L = 0/5`（空闲待命不再一票拉零）。
+   - **安全否决保护**：当前 `overall = 0` **不再源于口径误伤**，而是因为过去 7 天内 `secret-leak` 门禁真实拦截了 **5 次不安全 diff**，触发了 7 天一票否决帽——从反面验证了刚性安全不变量正在按设计生效。
+
+## 七、局限性与未来演进
+
+结合 §4.4 的效度威胁与当前系统边界，下一阶段重点聚焦两项工作：
+
+1. **跨仓库外部泛化验证**：早期协议曾在 `openbars`、`equity-research-platform` 上验证过交付生产力，但 v0.4.0 重构后主要在自身仓库完成 679 PR 验证，仍需在完全独立的外部多语言真实业务仓库中跑通长周期对照。
+2. **Hunk 级 `Q2` 存活率与三层记忆 GC**：将 `Q2` 从文件级推进到 Hunk/AST 行级追踪，并为 Supervisor 记忆与按需 Skill 引入更细粒度的无收益自动淘汰机制（GC）。
 
 ## References（精选一手参考资料）
 
-- **SoloSteward**：[`Liyuk/solosteward`](https://github.com/Liyuk/solosteward) · [系统架构规范](https://liyuk.github.io/solosteward/) · [v0.3.0 Release](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0) · [Legacy Roundtable v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
+- **SoloSteward**：[`Liyuk/solosteward`](https://github.com/Liyuk/solosteward) · [系统架构规范](https://liyuk.github.io/solosteward/) · [v0.4.0 Release](https://github.com/Liyuk/solosteward/releases/tag/v0.4.0) · [v0.3.0 Release](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0) · [Legacy Roundtable v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
 - **学术论文与基准**：
   - `google-research/harness2` (*Harness²*): [arXiv:2610.14224](https://arxiv.org/html/2610.14224v1)
   - *Code Survival Multiverse Analysis*: [arXiv:2611.21784](https://arxiv.org/html/2611.21784v1)

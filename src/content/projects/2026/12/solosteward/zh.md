@@ -3,7 +3,7 @@ title: "SoloSteward — 7×24 个人自主工程管家"
 description: "把 GitHub Issues 当唯一任务队列、用并行 git worktree 与独立审查闭环实现 7×24 无人值守交付与自升级的个人工程管家。"
 createdAt: 2026-12-17
 publishedAt: 2026-12-17
-updatedAt: 2026-12-17
+updatedAt: 2026-12-22
 status: active
 locale: zh-CN
 translationStatus: original
@@ -11,7 +11,7 @@ translationKey: 2026/12/solosteward
 draft: false
 repositoryUrl: "https://github.com/Liyuk/solosteward"
 websiteUrl: "https://liyuk.github.io/solosteward/"
-highlight: "7×24 自主工程管家 · 574 PR 自举交付"
+highlight: "v0.4.0 · 679 PR 自举交付 · 零依赖 MCP"
 hero:
   src: /images/projects/solosteward/hero.webp
   alt: "SoloSteward 等轴测架构示意图：中央守护节点将任务分发至三条并行隔离轨道，经独立审查门禁汇入固定发布节点。"
@@ -62,28 +62,28 @@ flowchart LR
    每条 lane 按 `implement → local-check → pr → ci-wait → review → fix（最多 3 轮）→ squash merge` 推进；任何时候进程崩溃或重启，直接从 GitHub 已有分支/PR 状态断点续跑，不重复认领、不丢阶段。
 4. **强制独立审查与信息卫生门禁**
    代码硬性校验通过 `review` 的 `RoleResult` 必须来自与当前 `head` 作者/修复者不同的 `runId`，杜绝自写自审；模型输入与评论输出前自动剥离 HTML 注释并经脱敏（`redact.ts`）与泄露门禁（`check:leaks`）拦截。
-5. **配额自保与三段式模型升级**
-   开工前探测 CLI 5 小时/周配额，低于阈值自动挂起等待重置；可重试错误切 `fallbackModel`，同一 Issue 连续失败 2 轮自动升级至 `escalationModel`。
-6. **会话内自解优先 + 有界异步升级 + 双向对话**
-   持久化 Supervisor 保留跨唤醒记忆，遇阻先查日志尝试自解；不可逆或范围抉择才镜像为 `ss:ask`（带 `Options`、`Default` 与 `Timeout: 24h`）；日常可通过 `solosteward chat`、交互式 REPL 或 `inbox` / `outbox` 直接指挥管家。
-7. **原子自升级与启动失败回滚**
-   合入 `main` 后通过 `pinAfterMerge` 在空闲间隙原子切换 `releases/current` 并触发平滑重启；若新版本触发启动失败计数器，自动切回上一稳定版本并标记阻塞。
-8. **Harness 无关与跨平台 7×24 守护**
-   内置 `claude`、`codex`、`pi`、`agy`、`grok` 与通用 `command` 模板适配器（只要有 CLI 即可接入）；原生支持一键生成 macOS `launchd-plist` 与 Linux `systemd-unit`。
-9. **内建反刷分基准与盲评消融**
-   自带从原始账本与 GitHub 历史计算的 `rt-bench` 与提示词盲评工具 `prose-ablation`，用真实数据而不是感觉驱动架构演进。
+5. **跨 Harness `fallbackChain` 与自适应路由（`standard` / `deep`）**
+   支持有序跨 CLI/模型降级链（`pi`/`claude`/`codex`/`agy`/`grok`/`command`），配额耗尽或瞬时失败自动顺移；普通 `ss:go` 走 `standard`，`ss:complex` 或升级轮次自动路由至 `deep`（可在隔离 `ss/<N>` worktree 内启用子代理/蜂群）。
+6. **只读审查断言、预算熔断与 1:1 Agent Skill / MCP**
+   `reviewer` 执行前后强制校验 `git status` 与 `HEAD` 未被篡改；提供可配置的每 Lane 与每日预算熔断器（默认 `200` 次/天、`10M` tokens/天，可在 `.solosteward.yml` 覆盖）；新增 `.agents/skills/solosteward/SKILL.md` 与零依赖 `solosteward mcp` stdio 服务（`status`/`queue`/`inbox_send`/`chat`）。
+7. **记忆单行压缩、worktree 自动清理与 macOS TCC 优化**
+   持久化 Supervisor 自动将已关单压成单行索引以降低 `cache_read` 开销；完成/关单的 lane 自动删除旧 worktree 与已合并分支；`launchd-plist` 自动折叠 Homebrew Cellar 路径并预警 `~/Documents` 等 TCC 受保护目录。
+8. **严格 TypeScript 模块化与原子自升级**
+   17 个遗留 `runtime/lib/*.mjs` 全部收敛至严格 TS，4 个大文件拆分进 `cli/`、`lanes/`、`pipeline/`、`supervisor-control/`；合入后 `pinAfterMerge` 原子切换 `releases/current` 并在启动失败时自动回滚。
+9. **重校准 `rt-bench`（`U+D+Q`）与盲评消融**
+   总分收敛至 `U+D+Q`（`L`/`I`/`C` 作为独立诊断面板），直接从原始账本与 Git 历史计算真实交付质量、成本与效率。
 
-## 实证数据（自我托管现场快照）
+## 实证数据（v0.4.0 自我托管现场快照，2026-12-22）
 
-`SoloSteward` 从早期 `roundtable-work` 起就一直在自己开发自己，截至 **2026-12-17**：
+`SoloSteward` 截至 **2026-12-22（v0.4.0）** 已累计合并 **679 个 PR**，其中 **645 个**由自主流水线分支（`rt/*` / `ss/*`）交付（`ss/*` 168 个）。
 
-- **累计交付**：仓库已累计合并 **574 个 PR**，其中 **542 个**由自主流水线分支（`rt/*` / `ss/*`）自动完成交付与合并。
-- **实时 `rt-bench` 核心指标（2026-12-17）**：
-  - **平均无人工干预间隔（U1 MTBI）**：**120.1 h**（Level 5 目标 ≥72 h）
-  - **人工重启调度次数（U3）**：**0 次**（Level 5 目标 0）
-  - **冻结自恢复率（U4）**：**100.0%**（Level 4）
-  - **7 天内回滚率（D4）**：**0.0%**（Level 5 目标 ≤2%）
-  - **循环自主合并占比（D5）**：**100.0%**（Level 5 目标 100%）
+- **重校准 `rt-bench` 实测（2026-12-22）**：
+  - **U 无人值守稳定性（3 / 5）**：`U1 MTBI` **128.3 h**（L5）、`U3` 人工重启 **0**（L5）、`U4` 冻结自恢复 **100.0%**（L5）
+  - **D 自主决策（4 / 5）**：`D1` 介入 **0**（L5）、`D2` 最长等待 **0.0 h**（L5）、`D3` 自结算 **100.0%**（L5）、`D4` 回滚 **0.0%**（L5）、`D5` 循环合并 **98.7%**（L4）
+  - **Q 交付质量（5 / 5）**：`Q1` 返工/回滚 **1.3%**（L5）、`Q2` 14 天存活 **100.0%**（L5）
+  - **诊断面板**：`I = 4/5`（`I1 98.1%` PR-shipped、`I5 0.987` 一次通过）、`C = 4/5`（`C1 52,546` tokens/单）、`L = 0/5`（空闲待命不拉低主分）
+  - **原始 `min(U, D, Q) = 3`**，`overall = 0`（因最近 7 天有 5 次 `secret-leak` 门禁真实拦截了不安全 diff，触发了 7 天安全一票否决保护——说明门禁按设计生效）。
+- **效率跃迁（最近 300 个合并 PR 对比）**：从旧 `agy` 大文件时期（`20.3 PR/24h`，中位 PR→合并 **20.4 min**）切换至 **`pi` + 严格 TS 模块化架构** 后，吞吐提升至 **`119.0 PR/24h`（5.8×）**，中位 PR→合并降至 **9.0 min（快 2.3×）**，P75 降至 **15.8 min（快 3.6×）**，显式 Revert **0.00%**。
 
 *(注：旧版 `Roundtable Work` 的最终稳定快照仍保留在分支 [`release/roundtable-v0.2`](https://github.com/Liyuk/solosteward/tree/release/roundtable-v0.2) 与 Release [`roundtable-v0.2.3`](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)。)*
 
@@ -130,7 +130,7 @@ pinAfterMerge: false
 
 - **GitHub 仓库**：[Liyuk/solosteward](https://github.com/Liyuk/solosteward)
 - **系统架构规范（GitHub Pages）**：[liyuk.github.io/solosteward](https://liyuk.github.io/solosteward/)
-- **首个 SoloSteward 正式版**：[v0.3.0](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0)
+- **最新正式版**：[v0.4.0](https://github.com/Liyuk/solosteward/releases/tag/v0.4.0)（此前首个 SoloSteward 版：[v0.3.0](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0)）
 - **Roundtable 历史稳定版**：[roundtable-v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
 - **开源协议**：MIT License
 - **配套研究论文**：背后的控制面公理、22 款系统横评、517 PR Git 实证与 Steelman 反方压力测试，见页面下方关联的 Research 工作论文《个人 AI 软件工厂的五条工程公理》。

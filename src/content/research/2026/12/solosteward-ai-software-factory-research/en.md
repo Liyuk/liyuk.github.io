@@ -3,8 +3,8 @@ title: "Five Engineering Axioms for Personal AI Software Factories: 2025–2026 
 description: "Structured around five falsifiable axioms—control-plane dynamics, anti-board minimalism, attention SNR, cost and rule offloading, and safe self-evolution—combining a 22-system comparison, Regime Map, 517-PR git forensics, and Steelman stress-testing."
 createdAt: 2026-12-17
 publishedAt: 2026-12-17
-updatedAt: 2026-12-18
-version: "0.2"
+updatedAt: 2026-12-22
+version: "0.3"
 status: working-paper
 locale: en
 translationStatus: reviewed
@@ -207,15 +207,34 @@ To pressure-test these conclusions against the strongest critiques from systems 
 - **Strongest Counter-Argument**: Hardcoding hooks for every model mistake produces brittle scaffolding that holds back stronger future models.
 - **Boundary Response**: We separate **Thin Capability Layer vs. Hard Safety-Invariant Layer**: keep planning, decomposition, and coding heuristics thin and disposable (regularly pruned via `prose-ablation`) so frontier model upgrades yield immediate gains; harden only non-negotiable control-plane invariants (distinct-`runId` review, default-branch rules, leak redaction, quota fuse, atomic pin rollback) in deterministic code.
 
-## 6. Limitations and Future Work
+## 6. v0.4.0 Empirical Update: Outer Steward × Inner Swarm & Recalibrated `U+D+Q` (2026-12-22)
 
-1. **Cross-Repository External Generalization**: Earlier versions shipped on `openbars` and `equity-research-platform`, whereas v2's 574-PR validation is primarily self-hosted; long-horizon trials on independent external repositories are next.
-2. **Cross-Harness Fallback Chains**: Extending single-CLI model fallback to cross-CLI quota failover, plus structured handoff injection for stateless CLIs.
-3. **Three-Tier Memory & Bounded Skill Loop**: Splitting supervisor memory into read-only charter, live working set, and episodic memory with `CompAct-Bench`-style handoff compaction, alongside failure-triggered Top-2 skill injection and 14-day GC eviction.
+As of **2026-12-22 (`v0.4.0`)**, the cross-harness fallback chain, adaptive lane profiles, reviewer read-only assertions, budget circuit breakers, supervisor memory compaction, and stdio MCP server have all shipped and been self-hosted in `Liyuk/solosteward` (**679 merged PRs**, **645** delivered autonomously):
+
+1. **Outer Persistent Steward × Inner On-Demand Swarm**
+   Comparing SoloSteward against Google Antigravity `/swarm`, Claude Code Agent Teams, and OpenAI Codex CLI Subagents (Discussion `#1430`) reinforced keeping free-chat swarm buses out of the daemon (avoiding ~15× token inflation and false consensus). Instead, `standard`/`deep` profiles enable **outer 7×24 governance × inner isolated-worktree exploration**, paired with `.agents/skills/solosteward/SKILL.md` codifying the 1:1 workspace session ↔ supervisor boundary.
+2. **Modular Strict TS Refactor + `pi` Execution Efficiency (Last 300 Merged PRs)**
+   After migrating all 17 legacy `runtime/lib/*.mjs` modules to strict TypeScript and splitting the 4 oversized files into `cli/`, `lanes/`, `pipeline/`, and `supervisor-control/`:
+
+| Era | Sample | PRs / 24h | Median PR→Merge | P75 | Explicit Reverts |
+|---|---:|---:|---:|---:|---:|
+| Legacy `agy` monolith era (≤ 2026-12-18) | 208 PRs | 20.3 PRs/24h | 20.4 min | 57.6 min | 0.00% |
+| `pi` + modular strict TS (2026-12-21 – 12-22) | 92 PRs | **119.0 PRs/24h** | **9.0 min** | **15.8 min** | 0.00% |
+
+3. **Recalibrated `rt-bench`: Moving Past the Zero-Score Paradox**
+   After `#1495` switched `overall` to `U + D + Q`, scoped `D2` wait tracking, and wired `Q/I/C` ledgers, the live 2026-12-22 snapshot shows:
+   - **Scored dimensions**: `U = 3/5` (`U1 MTBI 128.3 h`, `U3 0`, `U4 100.0%`), `D = 4/5` (`D1 0`, `D2 0.0 h`, `D3 100.0%`, `D4 0.0%`, `D5 98.7%`), `Q = 5/5` (`Q1` rework/revert **1.3%**, `Q2` 14-day survival **100.0%**) — **raw `min(U, D, Q) = 3`**.
+   - **Diagnostics**: `I = 4/5` (`I1 98.1%` PR-shipped, `I5 0.987` first-pass), `C = 4/5` (`C1 52,546` tokens/issue), `L = 0/5` (idle time unpenalized).
+   - **Safety veto in action**: `overall = 0` is **no longer an artifact of unwired metrics**; it reflects 5 real `secret-leak` scan refusals in the last 7 days blocking unsafe diffs before merge—demonstrating the hard safety-invariant layer firing as designed.
+
+## 7. Limitations and Future Work
+
+1. **Cross-Repository External Generalization**: Earlier versions shipped on `openbars` and `equity-research-platform`, whereas v0.4.0's 679-PR validation is primarily self-hosted; long-horizon trials on independent multi-language repositories remain next.
+2. **Hunk-Level `Q2` Survival & Memory GC**: Advancing `Q2` from file-level to hunk/AST-level tracking and adding automated low-utility eviction (GC) for supervisor memory and on-demand skills.
 
 ## References
 
-- **SoloSteward**: [`Liyuk/solosteward`](https://github.com/Liyuk/solosteward) · [System Specification](https://liyuk.github.io/solosteward/) · [v0.3.0 Release](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0) · [Legacy Roundtable v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
+- **SoloSteward**: [`Liyuk/solosteward`](https://github.com/Liyuk/solosteward) · [System Specification](https://liyuk.github.io/solosteward/) · [v0.4.0 Release](https://github.com/Liyuk/solosteward/releases/tag/v0.4.0) · [v0.3.0 Release](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0) · [Legacy Roundtable v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
 - **Papers & Benchmarks**:
   - `google-research/harness2` (*Harness²*): [arXiv:2610.14224](https://arxiv.org/html/2610.14224v1)
   - *Code Survival Multiverse Analysis*: [arXiv:2611.21784](https://arxiv.org/html/2611.21784v1)
