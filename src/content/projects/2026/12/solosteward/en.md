@@ -71,7 +71,7 @@ flowchart LR
 8. **Strict TypeScript Modularity & Atomic Self-Upgrade**
    All 17 legacy `runtime/lib/*.mjs` modules converged to strict TypeScript across `cli/`, `lanes/`, `pipeline/`, and `supervisor-control/`; `pinAfterMerge` swaps `releases/current` atomically with boot-failure rollback.
 9. **Recalibrated `rt-bench` (`U+D+Q`) & Blind Ablation**
-   Focuses `overall` on `U+D+Q` (keeping `L`, `I`, and `C` as diagnostics), computed directly from raw ledgers and git history.
+   Focuses `overall` on `U+D+Q` (keeping `I` and `C` as diagnostics; legacy forced `L` Self-Loop has been retired), computed directly from raw ledgers and git history.
 
 ## Empirical Evidence (v0.4.0 Live Snapshot, 2026-12-22)
 
@@ -81,7 +81,7 @@ As of **2026-12-22 (v0.4.0)**, `Liyuk/solosteward` has merged **679 PRs**, with 
   - **U — Unsupervised (3 / 5)**: `U1 MTBI` **128.3 h** (L5), `U3` manual starts **0** (L5), `U4` freeze recovery **100.0%** (L5)
   - **D — Self-Decision (4 / 5)**: `D1` interventions **0** (L5), `D2` max wait **0.0 h** (L5), `D3` self-settled **100.0%** (L5), `D4` rollback **0.0%** (L5), `D5` loop-merged **98.7%** (L4)
   - **Q — Quality (5 / 5)**: `Q1` rework/revert **1.3%** (L5), `Q2` 14-day survival **100.0%** (L5)
-  - **Diagnostics**: `I = 4/5` (`I1 98.1%` PR-shipped, `I5 0.987` first-pass), `C = 4/5` (`C1 52,546` tokens/issue), `L = 0/5` (idle time unpenalized)
+  - **Diagnostics**: `I = 4/5` (`I1 98.1%` PR-shipped, `I5 0.987` first-pass), `C = 4/5` (`C1 52,546` tokens/issue); legacy forced `L (Self-Loop)` has been retired from default evaluation since `I` already tracks self-evolution health without penalizing idle time.
   - **Raw `min(U, D, Q) = 3`**, **`overall = 0`** *(capped by the 7-day safety veto after 5 real `secret-leak` scan refusals blocked unsafe diffs before merge — proving the guardrail works as designed)*.
 - **Efficiency Jump (Last 300 Merged PRs)**: Moving from the legacy `agy` monolith era (`20.3 PRs/24h`, median PR→merge **20.4 min**) to **`pi` + modular strict TS** lifted throughput to **`119.0 PRs/24h` (5.8×)**, cut median PR→merge to **9.0 min (2.3× faster)** and P75 to **15.8 min (3.6× faster)**, with **0.00%** reverts.
 

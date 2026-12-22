@@ -224,7 +224,7 @@ As of **2026-12-22 (`v0.4.0`)**, the cross-harness fallback chain, adaptive lane
 3. **Recalibrated `rt-bench`: Moving Past the Zero-Score Paradox**
    After `#1495` switched `overall` to `U + D + Q`, scoped `D2` wait tracking, and wired `Q/I/C` ledgers, the live 2026-12-22 snapshot shows:
    - **Scored dimensions**: `U = 3/5` (`U1 MTBI 128.3 h`, `U3 0`, `U4 100.0%`), `D = 4/5` (`D1 0`, `D2 0.0 h`, `D3 100.0%`, `D4 0.0%`, `D5 98.7%`), `Q = 5/5` (`Q1` rework/revert **1.3%**, `Q2` 14-day survival **100.0%**) — **raw `min(U, D, Q) = 3`**.
-   - **Diagnostics**: `I = 4/5` (`I1 98.1%` PR-shipped, `I5 0.987` first-pass), `C = 4/5` (`C1 52,546` tokens/issue), `L = 0/5` (idle time unpenalized).
+   - **Diagnostics**: `I = 4/5` (`I1 98.1%` PR-shipped, `I5 0.987` first-pass), `C = 4/5` (`C1 52,546` tokens/issue). Legacy forced `L (Self-Loop)` has been retired from default evaluation since Self-Iteration (`I`) already captures self-evolution health without penalizing idle time.
    - **Safety veto in action**: `overall = 0` is **no longer an artifact of unwired metrics**; it reflects 5 real `secret-leak` scan refusals in the last 7 days blocking unsafe diffs before merge—demonstrating the hard safety-invariant layer firing as designed.
 
 ## 7. Limitations and Future Work
