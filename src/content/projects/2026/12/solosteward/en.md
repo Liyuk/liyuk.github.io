@@ -3,7 +3,7 @@ title: "SoloSteward — 7×24 Personal Autonomous Engineering Steward"
 description: "A 7×24 local engineering steward that turns GitHub Issues into a self-upgrading delivery pipeline with parallel git worktrees and independent code review."
 createdAt: 2026-12-17
 publishedAt: 2026-12-17
-updatedAt: 2026-12-17
+updatedAt: 2026-12-22
 status: active
 locale: en
 translationStatus: reviewed
@@ -11,7 +11,7 @@ translationKey: 2026/12/solosteward
 draft: false
 repositoryUrl: "https://github.com/Liyuk/solosteward"
 websiteUrl: "https://liyuk.github.io/solosteward/"
-highlight: "7×24 Autonomous Steward · 574 Self-Hosted PRs"
+highlight: "v0.4.0 · 679 Self-Hosted PRs · Zero-Dep MCP"
 hero:
   src: /images/projects/solosteward/hero.webp
   alt: "Isometric architecture diagram of SoloSteward: a central supervisor hub dispatching tasks across three parallel isolated tracks through an independent review gate into a pinned release node."
@@ -62,28 +62,28 @@ flowchart LR
    Every lane progresses through `implement → local-check → pr → ci-wait → review → fix (≤3 rounds) → squash merge`. On crash or host restart, lanes resume directly from existing GitHub branch and PR state without duplicate claims or lost stages.
 4. **Enforced Independent Review & Hygiene Gates**
    Code-level guards verify that an approved `review` `RoleResult` comes from a strictly different `runId` than the `head` author or fixer—eliminating self-grading. Model inputs and outgoing comments strip HTML comments and pass through `redact.ts` and `check:leaks`.
-5. **Quota Protection & 3-Tier Model Escalation**
-   Probes 5-hour and weekly CLI quotas before dispatch and pauses cleanly below safety thresholds. Retryable errors switch to `fallbackModel`, while two consecutive failures on the same issue escalate to `escalationModel`.
-6. **Self-Unblock First + Bounded Async Escalation + Two-Way Chat**
-   The persistent supervisor carries memory across wakeups to inspect logs and unblock stuck lanes. Irreversible or scope decisions mirror to `ss:ask` (`Options`, `Default`, `Timeout: 24h`), while `solosteward chat`, interactive REPL, and `inbox`/`outbox` support direct two-way control.
-7. **Atomic Self-Upgrade & Boot-Failure Rollback**
-   After merging to `main`, `pinAfterMerge` waits for an idle window, atomically swaps `releases/current`, and triggers a graceful daemon restart. If the boot-failure counter trips, it rolls back to the previous pin and flags the offending issue.
-8. **Harness-Agnostic & Cross-Platform 7×24 Daemonization**
-   Built-in adapters for `claude`, `codex`, `pi`, `agy`, `grok`, plus a generic `command` template for any CLI. One-command generation for macOS `launchd-plist` and Linux `systemd-unit`.
-9. **Built-In Anti-Gaming Benchmark & Blind Ablation**
-   Ships `rt-bench` (computed directly from raw ledgers and GitHub history) and `prose-ablation` (blind judge evaluation of prompt edits) to drive architecture changes with empirical data.
+5. **Cross-Harness `fallbackChain` & Adaptive Routing (`standard` / `deep`)**
+   Ordered failover across `pi`, `claude`, `codex`, `agy`, `grok`, and custom `command` templates when quotas run dry or transient errors hit. Normal `ss:go` issues run on `standard`; `ss:complex` or escalated rounds route to `deep` (higher-effort or inner-swarm execution inside isolated `ss/<N>` worktrees).
+6. **Read-Only Review Assertion, Budget Circuit Breakers & 1:1 Agent Skill / MCP**
+   Enforces `git status` + `HEAD` immutability across `reviewer` runs, configurable per-lane and daily budget circuit breakers (defaults: `200`/day, `10M` tokens/day, overridable in `.solosteward.yml`), canonical `.agents/skills/solosteward/SKILL.md`, and zero-dependency `solosteward mcp` (`status`/`queue`/`inbox_send`/`chat`).
+7. **Memory Compaction, Worktree Pruning & macOS TCC Hardening**
+   Compacts closed issues/PRs into single-line index entries to cut `cache_read` tokens; removes merged worktrees and local branches automatically; collapses Homebrew Cellar node paths in `launchd-plist` and warns on `~/Documents` TCC directories.
+8. **Strict TypeScript Modularity & Atomic Self-Upgrade**
+   All 17 legacy `runtime/lib/*.mjs` modules converged to strict TypeScript across `cli/`, `lanes/`, `pipeline/`, and `supervisor-control/`; `pinAfterMerge` swaps `releases/current` atomically with boot-failure rollback.
+9. **Recalibrated `rt-bench` (`U+D+Q`) & Blind Ablation**
+   Focuses `overall` on `U+D+Q` (keeping `L`, `I`, and `C` as diagnostics), computed directly from raw ledgers and git history.
 
-## Empirical Evidence (Self-Hosted Live Snapshot)
+## Empirical Evidence (v0.4.0 Live Snapshot, 2026-12-22)
 
-`SoloSteward` has been developing itself continuously since its `roundtable-work` origins. As of **2026-12-17**:
+As of **2026-12-22 (v0.4.0)**, `Liyuk/solosteward` has merged **679 PRs**, with **645** delivered autonomously from pipeline branches (`rt/*` / `ss/*`; `168` on `ss/*`).
 
-- **Cumulative Delivery**: **574 merged PRs** in the repository, of which **542** were delivered and merged autonomously from pipeline branches (`rt/*` / `ss/*`).
-- **Live `rt-bench` Core Metrics (2026-12-17)**:
-  - **Mean Time Between Interventions (U1 MTBI)**: **120.1 h** (Level 5 target ≥72 h)
-  - **Manual Restart Dispatches (U3)**: **0** (Level 5 target 0)
-  - **Freeze Self-Recovery Rate (U4)**: **100.0%** (Level 4)
-  - **7-Day Rollback Rate (D4)**: **0.0%** (Level 5 target ≤2%)
-  - **Loop-Merged Share (D5)**: **100.0%** (Level 5 target 100%)
+- **Recalibrated `rt-bench` Readout (2026-12-22)**:
+  - **U — Unsupervised (3 / 5)**: `U1 MTBI` **128.3 h** (L5), `U3` manual starts **0** (L5), `U4` freeze recovery **100.0%** (L5)
+  - **D — Self-Decision (4 / 5)**: `D1` interventions **0** (L5), `D2` max wait **0.0 h** (L5), `D3` self-settled **100.0%** (L5), `D4` rollback **0.0%** (L5), `D5` loop-merged **98.7%** (L4)
+  - **Q — Quality (5 / 5)**: `Q1` rework/revert **1.3%** (L5), `Q2` 14-day survival **100.0%** (L5)
+  - **Diagnostics**: `I = 4/5` (`I1 98.1%` PR-shipped, `I5 0.987` first-pass), `C = 4/5` (`C1 52,546` tokens/issue), `L = 0/5` (idle time unpenalized)
+  - **Raw `min(U, D, Q) = 3`**, **`overall = 0`** *(capped by the 7-day safety veto after 5 real `secret-leak` scan refusals blocked unsafe diffs before merge — proving the guardrail works as designed)*.
+- **Efficiency Jump (Last 300 Merged PRs)**: Moving from the legacy `agy` monolith era (`20.3 PRs/24h`, median PR→merge **20.4 min**) to **`pi` + modular strict TS** lifted throughput to **`119.0 PRs/24h` (5.8×)**, cut median PR→merge to **9.0 min (2.3× faster)** and P75 to **15.8 min (3.6× faster)**, with **0.00%** reverts.
 
 *(Note: The final stable snapshot of legacy `Roundtable Work` remains preserved on branch [`release/roundtable-v0.2`](https://github.com/Liyuk/solosteward/tree/release/roundtable-v0.2) and release [`roundtable-v0.2.3`](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3).)*
 
@@ -130,7 +130,7 @@ pinAfterMerge: false
 
 - **GitHub Repository**: [Liyuk/solosteward](https://github.com/Liyuk/solosteward)
 - **System Specification (GitHub Pages)**: [liyuk.github.io/solosteward](https://liyuk.github.io/solosteward/)
-- **First SoloSteward Release**: [v0.3.0](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0)
+- **Latest Release**: [v0.4.0](https://github.com/Liyuk/solosteward/releases/tag/v0.4.0) (initial SoloSteward release: [v0.3.0](https://github.com/Liyuk/solosteward/releases/tag/v0.3.0))
 - **Legacy Roundtable Snapshot**: [roundtable-v0.2.3](https://github.com/Liyuk/solosteward/releases/tag/roundtable-v0.2.3)
 - **License**: MIT License
 - **Companion Research Paper**: For the five control-plane axioms, 22-system comparison, 517-PR git forensics, and Steelman boundary analysis, see the linked Research working paper below (*Five Engineering Axioms for Personal AI Software Factories*).
