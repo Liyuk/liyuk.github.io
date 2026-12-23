@@ -49,7 +49,7 @@ title: "Why Code Decays: From Local Convenience to Debt"
 description: "A command-driven workflow: the author drives with short commands."
 ```
 
-Quote these fields: `title`, `seoTitle`, `description`, `hero.alt`, `hero.caption`,
+Quote these fields: `title`, `seoTitle`, `description`, `takeaways`, `hero.alt`, `hero.caption`,
 `work.penName`, `work.platform`, `work.status`, and gallery `alt` / `caption`.
 If a value contains a double quote, escape it as `\"` (or use single quotes
 around the whole value). Do **not** quote slugs, tags, dates, URLs, enums,
@@ -89,6 +89,7 @@ around the whole value). Do **not** quote slugs, tags, dates, URLs, enums,
      `agent/category-guides/consulting.md` for de-identification rules)
    - gallery `title`, `description`, and each image `alt` and `caption`
    - `primaryQuery` and every `relatedQueries` item: write the natural query an English-speaking reader would actually use for the same need, not a literal translation. Keep the same intent and answerable scope as the Chinese source.
+   - `takeaways`: translate each item naturally per 信达雅, preserving the exact same item count and claim strength as `zh.md` (enforced by `audit:content`).
 
 7. **Strict schema (`writing` and `consulting` only).** Both collections use
    `.strict()`, so the `en.md` frontmatter must contain **only** the keys

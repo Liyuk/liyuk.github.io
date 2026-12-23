@@ -441,6 +441,14 @@ try {
   const enResearchDate = await page.locator('.article-dates time').first().textContent();
   check('en research date has day', /[A-Z][a-z]+ \d+, \d{4}/.test(enResearchDate ?? ''), enResearchDate);
 
+  // 9b. Takeaways card on analytical long-form (zh + en) and exemption on reflective essays
+  await page.goto(`${BASE}/writing/2026/12/dsh-plugin-v01-to-v03-migration/`, { waitUntil: 'networkidle' });
+  check('zh long-form renders 结论先看 takeaways card', (await page.locator('.article-takeaways').isVisible()) && (await page.locator('.article-takeaways-label').textContent())?.trim() === '结论先看' && (await page.locator('.article-takeaways li').count()) === 3);
+  await page.goto(`${BASE}/en/writing/2026/12/dsh-plugin-v01-to-v03-migration/`, { waitUntil: 'networkidle' });
+  check('en long-form renders Key takeaways card', (await page.locator('.article-takeaways').isVisible()) && (await page.locator('.article-takeaways-label').textContent())?.trim() === 'Key takeaways' && (await page.locator('.article-takeaways li').count()) === 3);
+  await page.goto(`${BASE}/writing/2026/11/seeing-yourself-and-others/`, { waitUntil: 'networkidle' });
+  check('reflective essay omits takeaways card', (await page.locator('.article-takeaways').count()) === 0);
+
   // 10. Tags index + detail
   await page.goto(`${BASE}/tags/`, { waitUntil: 'networkidle' });
   const tagCount = await page.locator('.topic-directory li').count();

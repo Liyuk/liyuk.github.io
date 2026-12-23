@@ -61,6 +61,10 @@ citationUrls:
 primaryQuery: "multi-agent orchestration"
 searchIntent: project
 relatedQueries: ["agent team coordination", "Grok Bot", "autonomous agent task loop"]
+takeaways:
+  - "Long single-goal runs differ fundamentally from multi-task queues, which require dependency ordering, concurrency caps, human decision gates, and reprioritization on feedback."
+  - "Multi-task loops stall across execution, judgment, and memory unless task cards, persistent state, verification artifacts, and permission boundaries live outside chat context, such as in GitHub workflows."
+  - "In engineering terms, continuous autonomy does not mean guessing past errors: it means advancing authorized steps each cycle while surfacing explicit blockers and letting independent branches keep moving."
 ---
 
 In my actual use, OpenMausBot’s scheduled jobs work well for fixed routines, and it can coordinate an individual workflow. The difficulty starts with a long queue. Imagine 30 open tasks: A is waiting for a human decision, B depends on A, C and D can proceed in parallel, and other tasks need reprioritization as feedback arrives. The scheduler has to manage concurrency limits, priority, dependencies, and decision points. OpenMausBot connects models to execution environments; managing this cross-dependent queue over time still needs a queue manager and a goal-state layer.

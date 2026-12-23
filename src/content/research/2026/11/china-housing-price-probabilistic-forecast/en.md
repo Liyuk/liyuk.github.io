@@ -31,6 +31,10 @@ primaryQuery: "China home price forecast accuracy"
 searchIntent: data
 relatedQueries: ["70-city home price forecast", "probabilistic house price forecasting", "house price forecast backtest"]
 relatedProjects: [2026/11/china-housing-price-analysis]
+takeaways:
+  - "In corrected 2011–2026 rolling backtests across 70 Chinese cities with future-leakage masking, 12-month forecasts beat the no-change baseline with near-nominal interval coverage, and 24-month results hold up well."
+  - "Five-year forecasts do not outperform the no-change baseline and should be treated as scenario analysis rather than point predictions."
+  - "The earlier v0.2 five-year baseline (-22.1%) relied on momentum extrapolation and contained a Beijing implementation bug; long-horizon rules still require independent prospective evidence on a frozen ledger."
 ---
 
 **Version:** 0.3 (working paper)

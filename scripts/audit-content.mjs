@@ -237,6 +237,14 @@ function compareSharedMetadata(source, translation, errors) {
     }
   }
 
+  const leftTakeaways = yamlListOf(source.frontmatter, 'takeaways');
+  const rightTakeaways = yamlListOf(translation.frontmatter, 'takeaways');
+  if (leftTakeaways.length !== rightTakeaways.length) {
+    errors.push(
+      `${translation.relativePath}: takeaways 条目数量（${rightTakeaways.length}）必须与中文源文件 ${source.relativePath}（${leftTakeaways.length}）一致。`,
+    );
+  }
+
   if (columnOf(source.frontmatter) !== columnOf(translation.frontmatter)) {
     errors.push(
       `${translation.relativePath}: column 必须与中文源文件 ${source.relativePath} 一致。`,

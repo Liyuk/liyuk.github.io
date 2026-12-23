@@ -14,6 +14,10 @@ translationKey: 2026/12/how-to-revise-your-resume
 primaryQuery: "how to revise your resume"
 searchIntent: howto
 relatedQueries: ["how to revise a software engineer resume", "difference between HR and interviewer resume screening", "what to highlight on a resume at different career levels", "problems with using AI to rewrite a resume"]
+takeaways:
+  - "Effective resume revision is less about forcing STAR syntax than shifting from an execution log to business outcomes: clarify context, personal ownership, and verifiable impact while saving trade-off details for interviews."
+  - "Keyword density loses value with seniority: interns and new grads need precise technical terms to prove execution, whereas experienced hires are judged by outcomes and problem scope."
+  - "Resume and interview prep typically add 20%–30% leverage rather than doubling real capability; the highest-leverage step is understanding the target role's business model, collaboration loops, and success metrics."
 ---
 
 > This piece draws on a decade of reading resumes and talking through them with colleagues and consulting clients, not a verbatim transcript of a single session. The project scenarios and job contexts have been abstracted and anonymized.

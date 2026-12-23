@@ -5,6 +5,7 @@ import ColumnCard from '../../components/ColumnCard.astro';
 import TagList from '../../components/TagList.astro';
 import TipCard from '../../components/TipCard.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
+import TakeawaysCard from '../../components/TakeawaysCard.astro';
 import ShareRow from '../../components/ShareRow.astro';
 import RssSubscribe from '../../components/RssSubscribe.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -84,6 +85,7 @@ const hasOutline = headings.filter((heading) => heading.depth === 2).length >= 2
   ) : (
   <article class="article shell">
     <header><div class="article-dates"><span>{ui.navigation.writing}</span><time datetime={isoDate(publishedDate(pageEntry))}>{ui.entry.publishedAt} {formatDate(publishedDate(pageEntry))}</time>{pageEntry.data.updatedAt && <time datetime={isoDate(pageEntry.data.updatedAt)}>{ui.entry.updatedAt} {formatDate(pageEntry.data.updatedAt)}</time>}<span>{ui.entry.readingMinutes(readingMinutes(pageEntry.body, locale))}</span>{pageEntry.data.column && columnIndex >= 0 && <span>{getColumn(pageEntry.data.column.slug, locale)?.label} {columnPosition}</span>}</div><h1>{pageEntry.data.title}</h1><p class="article-dek" data-pagefind-meta="description">{pageEntry.data.description}</p><AuthorByline locale={locale} /><TagList tags={pageEntry.data.tags} locale={locale} indexableTags={indexableTags} class="article-tags" pagefindFilter /></header>
+    {pageEntry.data.takeaways?.length && <TakeawaysCard takeaways={pageEntry.data.takeaways} locale={locale} />}
     {pageEntry.data.column && <ColumnCard entry={pageEntry} columnSlug={pageEntry.data.column.slug} locale={locale} allEntries={columnMembers} />}
     <div class="article-body">
       {hasOutline && <TableOfContents headings={headings} locale={locale} />}

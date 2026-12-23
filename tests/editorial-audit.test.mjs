@@ -99,3 +99,24 @@ test('auditEditorial enforces length floor on published writing/research and sup
   const all = await auditEditorial({ contentRoot: root });
   assert.equal(all.counts['length-floor'], 1);
 });
+
+test('auditEditorial flags long-form writing/research >= 4000 chars lacking takeaways', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'liyuk-editorial-long-'));
+  const longBody = '这是一段用于测试长文长度阈值的中文句子。'.repeat(230); // ~4600 chars
+  for (const [sub, fm] of [
+    ['writing/2026/12/long-missing', 'type: essay'],
+    ['writing/2026/12/long-with', 'type: essay\ntakeaways:\n  - "第一条结论"\n  - "第二条结论"'],
+    ['writing/2026/12/long-note', 'type: note'],
+  ]) {
+    const dir = path.join(root, sub);
+    await mkdir(dir, { recursive: true });
+    await writeFile(
+      path.join(dir, 'zh.md'),
+      `---\ntitle: 长文\ndescription: 描述\ncreatedAt: 2026-12-01\ndraft: false\n${fm}\ntags: [technology]\n---\n\n${longBody}\n`,
+    );
+  }
+
+  const result = await auditEditorial({ contentRoot: root });
+  assert.equal(result.counts['longform-no-takeaways'], 1, JSON.stringify(result.findings));
+  assert.equal(result.findings[0].file, 'writing/2026/12/long-missing/zh.md');
+});
