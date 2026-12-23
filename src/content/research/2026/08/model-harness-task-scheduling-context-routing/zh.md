@@ -39,6 +39,10 @@ citationUrls:
   - "https://arxiv.org/abs/2608.05263"
   - "https://openreview.net/pdf?id=nu3GPfkyJV"
 relatedProjects: [2026/08/quota-router, 2026/08/quota-router-engineering]
+takeaways:
+  - "把模型调度留到执行中临时切换往往太晚；任务开始阶段的拆解、子任务能力分级与验收定义，比中途换模型更决定上限。"
+  - "多模型与多 Harness 的核心差异不在名称，而在上下文与状态迁移边界；dsh-quota-router 应收缩为「已拆分子任务的能力路由与有界 fallback」，而非兼任 Planner。"
+  - "落地顺序应先做显式 taskClass、复杂度与精度约束及子任务级模型锁定，再补路由统计；上下文压缩与自动 replan 留给上层编排。"
 ---
 
 > **版本：工作稿 v0.6。** 这是一篇面向工程设计的研究综述，不报告新的受控用户实验。本文讨论完整的 Agent 调度问题，但明确区分“理论上的完整调度系统”和 `dsh-quota-router` 的工程边界：Planner 负责拆解，quota-router 负责为已拆分的 subtask 选择模型并执行有界 fallback，上层负责上下文回归、验收和 replan。上下文压缩只作为相关边界，完整方法另行展开。

@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagList from '../../components/TagList.astro';
 import ColumnCard from '../../components/ColumnCard.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
+import TakeawaysCard from '../../components/TakeawaysCard.astro';
 import ShareRow from '../../components/ShareRow.astro';
 import RssSubscribe from '../../components/RssSubscribe.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -42,6 +43,7 @@ const formatDate = (date: Date) => formatFullDate(date, locale);
   <ReadingProgress />
   <article class="article shell">
     <header><div class="article-dates"><span>{ui.navigation.consulting}{entry.data.episode ? ` · ${entry.data.episode}` : ''}</span><time datetime={isoDate(publishedDate(entry))}>{ui.entry.publishedAt} {formatDate(publishedDate(entry))}</time><span>{ui.entry.readingMinutes(readingMinutes(entry.body, locale))}</span></div><h1>{entry.data.title}</h1><p class="article-dek" data-pagefind-meta="description">{entry.data.description}</p><AuthorByline locale={locale} /><TagList tags={entry.data.tags} locale={locale} indexableTags={indexableTags} class="article-tags" pagefindFilter /></header>
+    {entry.data.takeaways?.length && <TakeawaysCard takeaways={entry.data.takeaways} locale={locale} />}
     {entry.data.column && <ColumnCard entry={entry} columnSlug={entry.data.column.slug} locale={locale} allEntries={columnEntries} />}
     <div class="article-body">{hasOutline && <TableOfContents headings={headings} locale={locale} />}<div class="prose" data-pagefind-body><Content /></div></div>
     <ShareRow locale={locale} title={entry.data.title} url={new URL(Astro.url.pathname, Astro.site).href} type="writing" />

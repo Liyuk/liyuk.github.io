@@ -304,6 +304,16 @@ export async function auditEditorial({
             detail: `${pair.collection}/${pair.collection === 'writing' ? type : 'paper'} length ${len} < ${floor}`,
           });
         }
+        const hasTakeaways =
+          /^takeaways:\s*$/m.test(zhDoc.frontmatter) || /^takeaways:\s*\[/m.test(zhDoc.frontmatter);
+        if (len >= 4000 && !(pair.collection === 'writing' && type === 'note') && !hasTakeaways) {
+          findings.push({
+            category: 'longform-no-takeaways',
+            file: pair['zh-CN'].relativePath,
+            line: null,
+            detail: `long-form (${len} chars) has no takeaways`,
+          });
+        }
       }
     }
 

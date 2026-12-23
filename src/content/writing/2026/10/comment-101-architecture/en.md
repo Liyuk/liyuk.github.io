@@ -26,6 +26,10 @@ citationUrls:
 primaryQuery: "comment system data model"
 searchIntent: howto
 relatedQueries: ["comment system architecture", "comment data cleaning", "comments in search and recommendations"]
+takeaways:
+  - "Comments are content entities with their own lifecycle, not generic interaction logs: separate comment records, reaction relations, moderation states, and downstream read views in the domain model."
+  - "Every edit, deletion, or appeal reversal must propagate retractions to caches, search indexes, vector stores, and generated AI summaries rather than stopping at the primary table."
+  - "Raw comment volume is not an SEO or GEO signal: only moderated firsthand experience tied to a clear entity, timestamp, version, and verifiable source earns retrieval and citation."
 ---
 A comment is both user-facing content and a data object that keeps changing. Consider the restaurant place listing (point of interest, or POI) in this series. The system needs to connect a specific experience to a place, time, author, and exposure context. Algorithms must then distinguish consumption interests, expressive behavior, and evidence in the content; raw interaction counts are not preferences.
 

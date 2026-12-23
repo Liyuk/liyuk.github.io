@@ -193,3 +193,34 @@ test('new-en CLI refuses writing formal sibling for published Chinese source wit
   const written = await readFile(staged, 'utf8');
   assert.match(written, /^translationStatus: draft$/m);
 });
+
+test('new-en formats takeaways as multiline quoted YAML and passes auditContent', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'liyuk-new-en-takeaways-'));
+  const zhPath = path.join(root, 'writing/2026/12/with-takeaways/zh.md');
+  const enPath = path.join(root, 'writing/2026/12/with-takeaways/en.md');
+  const zhRaw = [
+    '---',
+    'title: 带结论先看的长文',
+    'description: 测试 takeaways 脚手架。',
+    'createdAt: 2026-12-10',
+    'publishedAt: 2026-12-10',
+    'draft: true',
+    'tags: [technology]',
+    'takeaways:',
+    '  - "结论一: 边界先于速度。"',
+    '  - "结论二: 状态落盘。"',
+    '---',
+    '',
+    '正文。',
+  ].join('\n');
+
+  await mkdir(path.dirname(zhPath), { recursive: true });
+  await writeFile(zhPath, zhRaw);
+  const info = describeChineseSource(zhPath, root);
+  const { content, fieldsToTranslate } = buildEnglishFrontmatter(zhRaw, info);
+  assert.ok(fieldsToTranslate.includes('takeaways'));
+  assert.match(content, /^takeaways:\n  - "结论一: 边界先于速度。"\n  - "结论二: 状态落盘。"$/m);
+  await writeFile(enPath, content);
+  const audit = await auditContent({ contentRoot: root });
+  assert.deepEqual(audit.errors, []);
+});

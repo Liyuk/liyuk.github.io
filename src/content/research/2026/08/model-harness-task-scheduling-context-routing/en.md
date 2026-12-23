@@ -40,6 +40,10 @@ citationUrls:
   - "https://arxiv.org/abs/2608.05263"
   - "https://openreview.net/pdf?id=nu3GPfkyJV"
 relatedProjects: [2026/08/quota-router, 2026/08/quota-router-engineering]
+takeaways:
+  - "Deferring model routing to mid-run switching is usually too late; upfront task decomposition, subtask capability tiers, and acceptance criteria matter more than reactive swaps."
+  - "Across models and harnesses, the real boundary is state and context migration; dsh-quota-router should stay scoped to capability-constrained routing and bounded fallback for already-decomposed subtasks rather than acting as a planner."
+  - "Implementation should start with explicit taskClass, complexity, and precision constraints plus subtask model leases before adding route telemetry, leaving context compression and replanning to upper orchestration."
 ---
 
 > **Version: 0.6 (working paper).** This is an engineering theory and design review, not a report of a controlled user experiment. It distinguishes a complete theoretical Agent scheduler from the engineering boundary of `dsh-quota-router`: the Planner decomposes work, quota-router selects a model for an already-defined subtask and performs bounded fallback, and the upper layer handles context regression, acceptance, and replanning. Context compression is treated as a related boundary and will be developed separately.

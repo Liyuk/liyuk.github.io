@@ -147,9 +147,9 @@ Cap proposed lessons at the few with the highest leverage, quote the concrete fr
 
 Before calling a Chinese draft complete, verify the appropriate conditions rather than using length or polish as a proxy:
 
-- **essay** — a real observation or question, a clear but appropriately bounded judgment, concrete support, and an ending that matches the material;
-- **note** — a useful focused observation or unresolved question, with its uncertainty and scope visible;
-- **case-study** — a clearly separated account of what is observed/implemented, what is proposed, the relevant alternatives and trade-offs, and the remaining risks or decisions;
+- **essay** — a real observation or question, a clear but appropriately bounded judgment, concrete support, and an ending that matches the material; for analytical essays over ~4,000 字, decide whether 2–4 plain-voice `takeaways` help readers scan core judgments first;
+- **note** — a useful focused observation or unresolved question (~500–1,500 字), with its uncertainty and scope visible; use this form when an idea does not earn essay length;
+- **case-study** — a clearly separated account of what is observed/implemented, what is proposed, the relevant alternatives and trade-offs, and the remaining risks or decisions; include 2–4 frontmatter `takeaways` when over ~4,000 字;
 - **all types** — valid frontmatter, registered tags/column, citations for external claims, no invented personal material, and no publication-state changes made by this skill.
 
 If an English sibling is needed, do not translate a Chinese draft that is still changing. Handoff follows the repository sequence: `humanize-writing` → `agent/translation-spec.md` / `.claude/skills/xinda-ya-translation` → `.claude/skills/content-review`. This skill does not certify publication readiness and never flips `draft: true` to `false`.

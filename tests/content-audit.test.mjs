@@ -300,3 +300,63 @@ test('content audit rejects unregistered tags declared in multiline block YAML',
     errors.join('\n'),
   );
 });
+
+test('content audit enforces bilingual takeaways count parity', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'liyuk-content-audit-'));
+  await fixture(
+    root,
+    `writing/2026/12/takeaways-mismatch/zh.md`,
+    [shared, 'takeaways:', '  - "第一条足够长的中文结论。"', '  - "第二条足够长的中文结论。"'].join(
+      '\n',
+    ),
+  );
+  await fixture(
+    root,
+    `writing/2026/12/takeaways-mismatch/en.md`,
+    [
+      'title: Mismatch',
+      'description: Mismatch',
+      'locale: en',
+      'translationStatus: reviewed',
+      'translationKey: 2026/12/takeaways-mismatch',
+      'createdAt: 2026-08-19',
+      'publishedAt: 2026-08-19',
+      'draft: false',
+      'tags: [technology]',
+      'takeaways:',
+      '  - "Only one translated takeaway item."',
+    ].join('\n'),
+  );
+  await fixture(
+    root,
+    `writing/2026/12/takeaways-ok/zh.md`,
+    [shared, 'takeaways:', '  - "第一条足够长的中文结论。"', '  - "第二条足够长的中文结论。"'].join(
+      '\n',
+    ),
+  );
+  await fixture(
+    root,
+    `writing/2026/12/takeaways-ok/en.md`,
+    [
+      'title: Ok',
+      'description: Ok',
+      'locale: en',
+      'translationStatus: reviewed',
+      'translationKey: 2026/12/takeaways-ok',
+      'createdAt: 2026-08-19',
+      'publishedAt: 2026-08-19',
+      'draft: false',
+      'tags: [technology]',
+      'takeaways:',
+      '  - "First translated takeaway statement."',
+      '  - "Second translated takeaway statement."',
+    ].join('\n'),
+  );
+
+  const { errors } = await auditContent({ contentRoot: root });
+  assert.ok(
+    errors.some((error) => error.includes('takeaways 条目数量')),
+    errors.join('\n'),
+  );
+  assert.ok(!errors.some((error) => error.includes('takeaways-ok')), errors.join('\n'));
+});

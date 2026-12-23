@@ -18,6 +18,10 @@ relatedQueries:
   - "dsh-settings volatile 503 error"
   - "DSH ui-slots client dynamic bundle migration"
   - "DSH AgentLoop 0.3 plugin adaptation"
+takeaways:
+  - "The breaking changes from DSH 0.1 to 0.3 live in host runtime contracts (schemastery .volatile() filtering, explicit remote.llm injection, and Plugins-page flex layout), which green TypeScript builds and mocked unit tests miss."
+  - "SettingsForms.describe() only projects fields marked .volatile(), returning 503 when they are absent, and rawConfig arrives wrapped in reactive cells that must be unwrapped before reading."
+  - "Unit tests protect policy logic and state machines, but release readiness requires end-to-end verification in a live DSH host and real browser across standalone Settings, the Plugins drawer, and both light and dark themes."
 ---
 
 > This is a field record of migrating `@liyuk/dsh-quota-router` from DSH `0.1.0-rc.8` to `0.3.0-rc.2`, not an official DSH upgrade manual. For plugin architecture, host/client boundaries, and earlier stability lessons, see [From “It Runs” to Maintainable: Architecture and Stability Lessons from Building DSH Plugins](/en/writing/2026/08/dsh-plugin-architecture-stability/); for the plugin’s design and features, see [Quota Router v2](/en/projects/2026/12/quota-router-v2/).

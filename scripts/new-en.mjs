@@ -27,6 +27,7 @@ const STRICT_ALLOWED_KEYS = {
     'citationUrls',
     'column',
     'translationKey',
+    'takeaways',
     'seoTitle',
     'primaryQuery',
     'searchIntent',
@@ -49,6 +50,7 @@ const STRICT_ALLOWED_KEYS = {
     'citationUrls',
     'column',
     'translationKey',
+    'takeaways',
     'seoTitle',
     'primaryQuery',
     'searchIntent',
@@ -65,6 +67,7 @@ const QUOTED_SCALAR_KEYS = new Set([
   'primaryQuery',
 ]);
 const QUOTED_LIST_KEYS = new Set(['relatedQueries']);
+const BLOCK_QUOTED_LIST_KEYS = new Set(['takeaways']);
 const NESTED_QUOTED_KEYS = {
   hero: new Set(['alt', 'caption']),
   work: new Set(['penName', 'platform', 'status']),
@@ -293,6 +296,24 @@ export function buildEnglishFrontmatter(sourceRaw, { collection, translationKey 
       }
       if (items.length > 0) {
         outputLines.push(`${key}: [${items.map((item) => JSON.stringify(item)).join(', ')}]`);
+        fieldsToTranslate.add(key);
+      }
+      continue;
+    }
+
+    if (BLOCK_QUOTED_LIST_KEYS.has(key)) {
+      let items = [];
+      if (rawValue.startsWith('[') && rawValue.endsWith(']')) {
+        items = splitInlineItems(rawValue.slice(1, -1)).map((item) => unquoteYaml(item));
+      } else if (blockLines.length > 0) {
+        items = blockLines
+          .map((line) => line.replace(/^[ \t]+-[ \t]+/, '').trim())
+          .filter((line) => line && !line.startsWith('#'))
+          .map((item) => unquoteYaml(item));
+      }
+      if (items.length > 0) {
+        outputLines.push(`${key}:`);
+        for (const item of items) outputLines.push(`  - ${JSON.stringify(item)}`);
         fieldsToTranslate.add(key);
       }
       continue;

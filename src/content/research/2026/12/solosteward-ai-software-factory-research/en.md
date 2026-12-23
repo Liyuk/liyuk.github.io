@@ -27,6 +27,10 @@ relatedQueries:
   - "Light Factory engineering architecture"
   - "autonomous coding agent MTBI benchmark"
   - "SoloSteward 574 PR self-hosting study"
+takeaways:
+  - "Unreviewed dark factories and unbounded coding-agent loops degrade codebases or exhaust budgets within 3–4 months; a sustainable personal 24/7 software factory needs an explicit control plane."
+  - "For solo engineers, heavy multi-lane boards tax attention more than coding itself; anti-board minimalism, attention SNR discipline, and pushing deterministic checks into scripts and gates are prerequisites."
+  - "A 22-system comparison and 574-PR SoloSteward self-hosting history validate these boundaries locally, while multi-language cross-repo generalization and cross-harness fallback chains remain open."
 ---
 
 ## Abstract

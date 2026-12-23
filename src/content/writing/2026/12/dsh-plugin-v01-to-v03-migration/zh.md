@@ -18,6 +18,10 @@ relatedQueries:
   - "dsh-settings volatile 503 错误"
   - "DSH ui-slots client 动态包迁移"
   - "DSH AgentLoop 0.3 插件适配"
+takeaways:
+  - "DSH 0.1 到 0.3 的断代坑主要藏在宿主运行期契约（schemastery .volatile() 过滤、remote.llm 显式注入、Plugins 页 flex 容器），单靠 TypeScript 编译和 mock 单测抓不出来。"
+  - "SettingsForms.describe() 只投影显式标记 .volatile() 的字段，缺失时设置页直接报 503；宿主 rawConfig 也会包装响应式 cell，读取前必须先解包。"
+  - "单测负责锁住策略逻辑和状态机，但装上去能不能用，必须进真实 DSH 宿主进程和真实浏览器走一遍独立设置页、Plugins 面板与明暗双主题。"
 ---
 
 > 本文记录的是 `@liyuk/dsh-quota-router` 从 DSH `0.1.0-rc.8` 迁移到 `0.3.0-rc.2` 的实际过程，不是 DSH 官方升级手册。关于插件架构、host/client 边界和早期的稳定性问题，我在上一篇 [从能跑到可维护：我开发 DSH 插件时遇到的架构与稳定性问题](/writing/2026/08/dsh-plugin-architecture-stability/) 里写过；插件本身的功能与设计则见 [Quota Router v2 项目页](/projects/2026/12/quota-router-v2/)。
