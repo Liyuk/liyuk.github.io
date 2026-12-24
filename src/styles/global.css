@@ -934,13 +934,6 @@ a.cadence-year:hover { color: var(--accent); text-decoration: underline; }
   .site-header nav a { min-height: 3.25rem; font-size: 1.125rem; color: var(--ink); }
   .site-header nav a[aria-current="page"]::after { left: 0; right: auto; bottom: 0; width: 2rem; }
 }
-/* The tags link lives in the utility row; on the narrowest phones that row
-   cannot fit it, so it moves into the menu (exactly one copy is ever shown). */
-.site-header .nav-tags { display: none; }
-@media (max-width: 420px) {
-  .utility-controls > .tags-link { display: none; }
-  .site-header .nav-tags { display: flex; }
-}
 @media (max-width: 960px) {
   .home-hero { grid-template-columns: minmax(0, 1fr); }
   .taxonomy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
