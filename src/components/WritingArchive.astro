@@ -29,45 +29,7 @@ const descriptionSuffix = currentPage > 1 ? i18n(locale).pagination.pageDescript
   <section class="page-heading shell"><h1>{copy.title[0]}<br />{copy.title[1]}</h1><p>{copy.description}</p></section>
   <section class="shell archive-list">
     <WritingCadence entries={writing} locale={locale} archivePrefix={archivePrefix} label={sortCopy.archiveLabel} />
-    <div class="writing-sort">
-      <label for="writing-sort-select">{sortCopy.sortLabel}</label>
-      <select id="writing-sort-select" name="sort">
-        <option value="published">{sortCopy.sortPublished}</option>
-        <option value="last-updated">{sortCopy.sortUpdated}</option>
-      </select>
-      <p>{sortCopy.sortHint}</p>
-      <p id="writing-sort-status" class="visually-hidden" aria-live="polite"></p>
-    </div>
     <div class="entry-list" id="writing-list">{items.map((entry) => <EntryCard entry={entry} indexableTags={indexableTags} locale={locale} />)}</div>
     <PaginationNav prevUrl={prevUrl} nextUrl={nextUrl} currentPage={currentPage} totalPages={totalPages} locale={locale} />
   </section>
 </BaseLayout>
-
-<script define:vars={{ statusPublished: sortCopy.sortStatusPublished, statusUpdated: sortCopy.sortStatusUpdated }}>
-  const select = document.querySelector('#writing-sort-select');
-  const list = document.querySelector('#writing-list');
-  const status = document.querySelector('#writing-sort-status');
-
-  if (select instanceof HTMLSelectElement && list instanceof HTMLElement) {
-    const sortEntries = () => {
-      const dataKey = select.value === 'last-updated' ? 'lastUpdatedAt' : 'publishedAt';
-      const labelKey = dataKey === 'lastUpdatedAt' ? 'lastUpdatedLabel' : 'publishedLabel';
-      const entries = [...list.querySelectorAll(':scope > .entry-card')];
-      entries.sort((a, b) => Date.parse(b.dataset[dataKey]) - Date.parse(a.dataset[dataKey]));
-      entries.forEach((entry) => {
-        const date = entry.querySelector('[data-entry-date]');
-        if (date instanceof HTMLTimeElement) {
-          date.dateTime = entry.dataset[dataKey];
-          date.textContent = entry.dataset[labelKey];
-        }
-        list.append(entry);
-      });
-
-      if (status instanceof HTMLElement) {
-        status.textContent = select.value === 'last-updated' ? statusUpdated : statusPublished;
-      }
-    };
-
-    select.addEventListener('change', sortEntries);
-  }
-</script>

@@ -1,13 +1,12 @@
 ---
 // Column card: shows the full chapter list of the current article's column,
-// bolding the current entry; collapsible (expanded by default). Above the list,
+// bolding the current entry; collapsible (collapsed by default). Above the list,
 // a horizontal thread draws the column with one node per chapter: the current
 // chapter is filled, read chapters fill client-side (lib/read-state.ts).
 import type { CollectionEntry } from 'astro:content';
 import { getColumn, getColumnEntries } from '../lib/taxonomy.ts';
 import { columnEntryUrl, entryUrl } from '../lib/content-paths.ts';
 import { i18n } from '../i18n/index.mjs';
-import { readingMinutes } from '../lib/reading-time.ts';
 
 type ColumnMember = CollectionEntry<'writing'> | CollectionEntry<'consulting'> | CollectionEntry<'research'> | CollectionEntry<'gallery'>;
 
@@ -35,8 +34,8 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 ---
 
 {column && (
-<div class="column-card" data-open="true" data-read-label={ui.column.read}>
-  <button class="column-card-toggle" type="button" aria-expanded="true">
+<div class="column-card" data-open="false" data-read-label={ui.column.read}>
+  <button class="column-card-toggle" type="button" aria-expanded="false">
     <span class="column-card-title">
       <strong>{column.label}</strong>
       {currentIndex >= 0 ? (
@@ -55,21 +54,18 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
   <ol class="column-card-list">
     {columnEntries.map((colEntry) => {
       const isCurrent = colEntry.id === currentId;
-      const typeKey = colEntry.collection === 'writing' ? colEntry.data.type : colEntry.collection;
-      const type = ui.entry.types[typeKey as keyof typeof ui.entry.types] ?? typeKey;
-      const meta = `${type} · ${ui.entry.readingMinutes(readingMinutes(colEntry.body, locale))}`;
       return (
         <li class:list={{ current: isCurrent }} data-read-path={isCurrent ? undefined : entryUrl(colEntry, locale)}>
           {isCurrent ? (
             <span class="column-card-item-current">
               <span class="column-card-order">{String(colEntry.data.column!.order).padStart(2, '0')}</span>
-              <span><strong>{colEntry.data.title}</strong><em class="column-card-meta">{meta}</em></span>
+              <strong>{colEntry.data.title}</strong>
               <em class="column-card-you">{ui.column.current}</em>
             </span>
           ) : (
             <a href={columnEntryUrl(colEntry, locale)} data-read-note>
               <span class="column-card-order">{String(colEntry.data.column!.order).padStart(2, '0')}</span>
-              <span><span>{colEntry.data.title}</span><em class="column-card-meta">{meta}</em></span>
+              <span>{colEntry.data.title}</span>
             </a>
           )}
         </li>
@@ -194,13 +190,6 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     font-style: normal;
     font-weight: 600;
     white-space: nowrap;
-  }
-  .column-card-meta {
-    display: block;
-    color: var(--muted);
-    font-size: 0.75rem;
-    font-style: normal;
-    font-weight: 400;
   }
 </style>
 

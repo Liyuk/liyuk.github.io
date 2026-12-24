@@ -19,7 +19,6 @@ const alternateHref = getRelativeLocaleUrl(otherLocale, rootPath);
   </button>
   <div class="utility-controls" aria-label={ui.accessibility.siteSettings}>
     <a class="search-link" href={searchUrl(locale)} title={ui.ux.searchHint} aria-keyshortcuts="/" data-search-link><Icon name="search" size="sm" /><span class="visually-hidden">{ui.navigation.search}</span></a>
-    <a class="tags-link" href={getRelativeLocaleUrl(locale, '/tags/')} aria-current={currentPath.startsWith(getRelativeLocaleUrl(locale, '/tags/')) ? 'page' : undefined}>{ui.navigation.tags}</a>
     {showLanguageSwitch && <a class="language-switch" href={alternateHref} lang="en"><b>{ui.language.current}</b><i>/</i><em>{ui.language.alternate}</em></a>}
     <ThemeToggle labels={ui.theme} />
   </div>
@@ -28,7 +27,6 @@ const alternateHref = getRelativeLocaleUrl(otherLocale, rootPath);
       {site.navigation.map((item) => (
         <li><a href={getRelativeLocaleUrl(locale, item.href)} aria-current={currentPath.startsWith(getRelativeLocaleUrl(locale, item.href)) ? 'page' : undefined}>{ui.navigation[item.key as keyof typeof ui.navigation]}</a></li>
       ))}
-      <li class="nav-tags"><a href={getRelativeLocaleUrl(locale, '/tags/')} aria-current={currentPath.startsWith(getRelativeLocaleUrl(locale, '/tags/')) ? 'page' : undefined}>{ui.navigation.tags}</a></li>
     </ul>
   </nav>
 </header>
