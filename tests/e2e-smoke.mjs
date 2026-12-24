@@ -30,7 +30,7 @@ try {
   const h1 = await page.textContent('h1');
   check('home has hero heading', h1.includes('烹饪指南') || h1.length > 0, h1);
   const homeSummary = await page.evaluate(() => {
-    const start = document.querySelector('.start-callout');
+    const reading = document.querySelector('.reading-panel');
     const writing = document.querySelector('[data-home-section="writing"]');
     const projects = document.querySelector('[data-home-section="projects"]');
     const research = document.querySelector('[data-home-section="research"]');
@@ -38,7 +38,7 @@ try {
     const follows = (first, next) => Boolean(first && next &&
       (first.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING));
     return {
-      order: follows(start, writing) && follows(writing, projects) && follows(projects, research) && follows(research, consulting),
+      order: follows(reading, writing) && follows(writing, projects) && follows(projects, research) && follows(research, consulting),
       writing: writing?.querySelectorAll('.entry-card').length,
       projects: projects?.querySelectorAll('.entry-card').length,
       research: research?.querySelectorAll('.entry-card').length,
@@ -387,6 +387,7 @@ try {
   const initialProjectCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
   const projectsSummaryText = (await page.locator('.projects-summary').textContent()) ?? '';
   check('projects index defaults to grid view', (await page.locator('#projects-collection').getAttribute('data-view')) === 'grid');
+  check('projects index paginates at 20 cards', initialProjectCards === 20 && (await page.locator('.pagination a[href="/projects/page/2/"]').count()) === 1, `cards=${initialProjectCards}`);
   check('projects summary renders without revenue wording', projectsSummaryText.trim().length > 0 && !/(?:MRR|收益|收入|revenue)/i.test(projectsSummaryText), projectsSummaryText);
   check('projects showcase exposes direct GitHub and website links',
     (await page.locator('.project-card-actions a[href*="github.com"]').count()) > 0 &&
@@ -396,12 +397,14 @@ try {
   await page.reload({ waitUntil: 'networkidle' });
   check('projects list view persists across reload', (await page.locator('#projects-collection').getAttribute('data-view')) === 'list');
   await page.locator('[data-projects-view="grid"]').click();
-  await page.locator('[data-project-filter="archived"]').click();
-  const archivedCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
-  check('projects status filter narrows visible cards', archivedCards > 0 && archivedCards < initialProjectCards, `archived=${archivedCards} all=${initialProjectCards}`);
-  await page.locator('[data-project-filter="all"]').click();
   const workCards = await page.locator('.work-card').count();
   check('work (novel) cards render', workCards >= 2, `count=${workCards}`);
+  await page.goto(`${BASE}/projects/page/2/`, { waitUntil: 'networkidle' });
+  const page2InitialCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  await page.locator('[data-project-filter="archived"]').click();
+  const archivedCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  check('projects status filter narrows visible cards', archivedCards > 0 && archivedCards < page2InitialCards, `archived=${archivedCards} all=${page2InitialCards}`);
+  await page.locator('[data-project-filter="all"]').click();
 
   await page.goto(`${BASE}/research/`, { waitUntil: 'networkidle' });
   const totalResearchEntries = await page.locator('#research-list > .research-entry:not([hidden])').count();
@@ -512,7 +515,7 @@ try {
     consultingHref: await page.locator('.home-consulting-card').getAttribute('href'),
   };
   check('English home shows localized recent content and collaboration links',
-    await page.locator('.start-callout a[href="/en/columns/"]').count() === 1 &&
+    await page.locator('.home-hero a[href="/en/columns/"]').count() === 1 &&
     englishHomeSections.writing === 5 && englishHomeSections.projects === 3 && englishHomeSections.research === 3 &&
     englishHomeSections.projectHref?.startsWith('/en/projects/') && englishHomeSections.consultingHref === '/en/consulting/',
     JSON.stringify(englishHomeSections));

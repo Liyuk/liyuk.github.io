@@ -3,16 +3,45 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getTag, getIndexableTags } from '../../lib/taxonomy.ts';
 import { getAllPublished } from '../../lib/content-query.ts';
 import { tagUrl } from '../../lib/content-paths.ts';
+import { hubTagSlugs, topicHubs } from '../../lib/topic-hubs.ts';
 import { i18n } from '../../i18n/index.mjs';
 
 const locale = Astro.currentLocale ?? 'zh-CN';
+const hubLocale = locale === 'en' ? 'en' : 'zh-CN';
 const copy = i18n(locale).page.tags;
 const ui = i18n(locale);
 const { writing, consulting, research, projects, galleries } = await getAllPublished(locale);
 const tags = getIndexableTags([...writing, ...consulting, ...research, ...projects, ...galleries]);
+const hubSlugSet = new Set(hubTagSlugs());
+const hubTags = tags.filter(({ slug }) => hubSlugSet.has(slug)).map(({ slug, count }) => ({
+  slug,
+  count,
+  label: getTag(slug, locale).label,
+  title: topicHubs[slug]!.title[hubLocale],
+  description: topicHubs[slug]!.description[hubLocale],
+}));
+const hubHeading = locale === 'en' ? 'Topic guides' : '主题导读';
+const allTagsHeading = locale === 'en' ? 'All tags' : '全部标签';
 ---
 
 <BaseLayout title={`${copy.eyebrow} — ${ui.brand}`} description={copy.description} pageKind="collection" section="tags" seoPage="tags">
   <section class="page-heading shell"><h1>{copy.title[0]}<br />{copy.title[1]}</h1><p>{copy.description}</p></section>
-  <section class="shell taxonomy-section archive-list"><ul class="topic-directory">{tags.map(({ slug, count }) => <li><a href={tagUrl(slug, locale)}>#{getTag(slug, locale).label}</a><span>{copy.count(count)}</span></li>)}</ul></section>
+  {hubTags.length > 0 && (
+    <section class="shell taxonomy-section topic-hubs-tier" aria-labelledby="topic-hubs-heading">
+      <div class="section-label"><h2 id="topic-hubs-heading">{hubHeading}</h2><span class="mono">{hubTags.length}</span></div>
+      <div class="topic-hubs-grid">
+        {hubTags.map((hub) => (
+          <a class="topic-hub-card" href={tagUrl(hub.slug, locale)}>
+            <span class="topic-hub-card-meta mono">#{hub.label} · {copy.count(hub.count)}</span>
+            <strong>{hub.title}</strong>
+            <p>{hub.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+  <section class="shell taxonomy-section archive-list" aria-labelledby="all-tags-heading">
+    <div class="section-label"><h2 id="all-tags-heading">{allTagsHeading}</h2><span class="mono">{tags.length}</span></div>
+    <ul class="topic-directory">{tags.map(({ slug, count }) => <li><a href={tagUrl(slug, locale)}>#{getTag(slug, locale).label}</a><span>{copy.count(count)}</span></li>)}</ul>
+  </section>
 </BaseLayout>

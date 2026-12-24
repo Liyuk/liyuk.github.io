@@ -31,8 +31,6 @@
   --shell-w: 1180px;
   --wide-w: 1280px;
   --article-w: 860px;
-  --prose-w: 720px;
-  --article-prose-inset: calc((var(--article-w) - var(--prose-w)) / 2);
   --soft: var(--paper-strong);
   --focus-ring: var(--accent);
   --icon-size-sm: 1rem;

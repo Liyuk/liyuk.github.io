@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { publishedIn } from '../lib/content-model.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeEntry from '../components/HomeEntry.astro';
-import { getColumn, getColumnEntries, getIndexableTags, startGroups } from '../lib/taxonomy.ts';
+import { getColumn, getColumnEntries, startGroups } from '../lib/taxonomy.ts';
 import { getColumnCollections } from '../lib/content-query.ts';
 import { contentUrl, columnUrl, entryUrl } from '../lib/content-paths.ts';
 import RssSubscribe from '../components/RssSubscribe.astro';
@@ -33,8 +33,6 @@ const projects = groupedProjects.primaryProjects
   .slice(0, HOME_PROJECTS);
 const allResearch = sortByCreatedAt(await getCollection('research', published));
 const research = allResearch.slice(0, HOME_RESEARCH);
-const galleries = await getCollection('gallery', published);
-const indexableTags = getIndexableTags([...writing, ...allResearch, ...allProjects, ...galleries]).map(({ slug }) => slug);
 const ui = i18n(locale);
 const copy = ui.page.home;
 const ux = ui.ux;
@@ -197,15 +195,10 @@ const heroGeometries = (['wide', 'narrow'] as const).map((key) => ({ key, layout
   </section>
   </div>
 
-  <section class="section shell start-callout home-start" aria-labelledby="start-heading">
-    <div class="section-label"><h2 id="start-heading">{copy.start.title}</h2><a href={path('/columns/')}>{copy.start.link} <span aria-hidden="true">→</span></a></div>
-    <p class="section-note">{copy.start.description}</p>
-  </section>
-
   <section class="section shell home-list-section" aria-labelledby="writing-heading" data-home-section="writing">
     <div class="section-label"><h2 id="writing-heading">{ux.homeSections.writing}</h2><span class="mono">{writing.length}</span><a href={path('/writing/')}>{copy.writing.link} <span aria-hidden="true">→</span></a></div>
     <div class="entry-list">
-      {latest.length ? latest.map((entry) => <HomeEntry entry={entry} locale={locale} indexableTags={indexableTags} />) : <p>{copy.writing.empty}</p>}
+      {latest.length ? latest.map((entry) => <HomeEntry entry={entry} locale={locale} />) : <p>{copy.writing.empty}</p>}
     </div>
     <RssSubscribe locale={locale} />
   </section>
@@ -255,14 +248,16 @@ const heroGeometries = (['wide', 'narrow'] as const).map((key) => ({ key, layout
   <section class="section shell home-list-section" aria-labelledby="research-heading" data-home-section="research">
     <div class="section-label"><h2 id="research-heading">{ux.homeSections.research}</h2><span class="mono">{allResearch.length}</span><a href={path('/research/')}>{copy.research.link} <span aria-hidden="true">→</span></a></div>
     <div class="entry-list">
-      {research.length ? research.map((entry) => <HomeEntry entry={entry} locale={locale} indexableTags={indexableTags} />) : <p>{copy.research.empty}</p>}
+      {research.length ? research.map((entry) => <HomeEntry entry={entry} locale={locale} />) : <p>{copy.research.empty}</p>}
     </div>
   </section>
 
   <section class="section shell home-consulting" aria-labelledby="consulting-heading">
     <a class="home-consulting-card" href={path('/consulting/')}>
-      <h2 id="consulting-heading">{copy.consulting.title}</h2>
-      <p>{copy.consulting.description}</p>
+      <div class="home-consulting-copy">
+        <h2 id="consulting-heading">{copy.consulting.title}</h2>
+        <p>{copy.consulting.description}</p>
+      </div>
       <span class="home-consulting-cta">{copy.consulting.link} <span aria-hidden="true">→</span></span>
     </a>
   </section>

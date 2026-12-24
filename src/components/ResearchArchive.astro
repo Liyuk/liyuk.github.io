@@ -6,8 +6,6 @@ import { contentSlug, contentUrl, projectUrl } from '../lib/content-paths.ts';
 import { isoDate } from '../lib/format-dates.ts';
 import { publishedIn } from '../lib/content-model.ts';
 import { publishedDate, sortByCreatedAt } from '../lib/timeline.ts';
-import { readingMinutes } from '../lib/reading-time.ts';
-import { getColumn } from '../lib/taxonomy.ts';
 import { PAGE_SIZE, paginateList } from '../lib/pagination.ts';
 import {
   getResearchSignals,
@@ -59,10 +57,10 @@ const trackOptions = RESEARCH_TRACKS.map((track) => ({
     <div class="research-toolbar">
       <p class="research-summary mono">{copy.summary(research.length, trackOptions.length)}</p>
       {trackOptions.length > 1 && (
-        <div class="filter-pills" role="group" aria-label={copy.filterLabel}>
+        <div class="research-tabs" role="group" aria-label={copy.filterLabel}>
           <button
             type="button"
-            class="filter-pill is-active"
+            class="research-tab is-active"
             data-research-filter="all"
             data-filter-label={copy.filterAll}
             aria-pressed="true"
@@ -72,7 +70,7 @@ const trackOptions = RESEARCH_TRACKS.map((track) => ({
           {trackOptions.map((opt) => (
             <button
               type="button"
-              class="filter-pill"
+              class="research-tab"
               data-research-filter={opt.value}
               data-filter-label={opt.label}
               aria-pressed="false"
@@ -94,9 +92,6 @@ const trackOptions = RESEARCH_TRACKS.map((track) => ({
           ? `v${paper.data.version}`
           : paper.data.version;
         const versionOpen = paper.data.status === 'in-progress';
-        const columnLabel = paper.data.column
-          ? getColumn(paper.data.column.slug, locale)?.label
-          : undefined;
         const pairedProjects = (paper.data.relatedProjects ?? [])
           .map((slug) => projects.find((proj) => contentSlug(proj.id) === slug))
           .filter((proj): proj is typeof projects[number] => Boolean(proj));
@@ -116,7 +111,6 @@ const trackOptions = RESEARCH_TRACKS.map((track) => ({
             <div class="research-entry-body">
               <div class="research-eyebrow">
                 <span class="research-track-label">{copy.tracks[track]}</span>
-                {columnLabel && <span class="research-column-label"> · {columnLabel}</span>}
               </div>
               <h2>
                 <a class="row-link" href={contentUrl('research', paper.id, locale)}>
@@ -125,7 +119,6 @@ const trackOptions = RESEARCH_TRACKS.map((track) => ({
               </h2>
               <p class="research-abstract">{paper.data.description}</p>
               <div class="research-meta-strip">
-                <span class="mono">{ui.entry.readingMinutes(readingMinutes(paper.body, locale))}</span>
                 {signals.citationCount > 0 && (
                   <span class="mono">{copy.citations(signals.citationCount)}</span>
                 )}
