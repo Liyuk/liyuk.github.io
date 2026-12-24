@@ -15,11 +15,15 @@ draft: false
 tags: [open-source, engineering, systems-design, algorithms, data, risk-management]
 translationKey: 2026/12/pine-ict-suite
 highlight: "Open source · Interactive Demo"
+hero:
+  src: /images/projects/pine-ict-suite/hero.webp
+  alt: "Interactive web demo of pine-ict-suite showing BOS, CHoCH, TS/SH, OB, RTO, OTE, AMD, and multi-timeframe key levels overlaid on 365 daily bars of Gold (GC=F)."
+  caption: "v1.0.0 interactive demo snapshot (365 daily bars of GC=F rendered with TradingView lightweight-charts)."
 takeaways:
   - "Splits ICT/SMC charting into 5 independent Pine Script v6 indicators so each script gets its own 500 line/box/label quota instead of hitting limits inside one monolith."
   - "Commits structure, order block, stop hunt, and AMD transitions only on barstate.isconfirmed, and pulls higher-timeframe values with [1] offset plus lookahead_on to prevent repainting."
   - "Replaces fixed forex pip rules with ATR(14) ratios and decouples all-timeframe AMD from intraday-only (<=1H) session boxes for reuse across FX, gold, crypto, and index futures."
-  - "v1.0.0 passes local static checks and ships a JS-mirrored web demo; TradingView cloud compilation and Bar Replay verification remain pending_verification."
+  - "Ships a browser-based interactive demo powered by TradingView lightweight-charts over 365 real historical bars so you can toggle modules 01–05 without opening TradingView."
 ---
 
 [GitHub Repo](https://github.com/Liyuk/pine-ict-suite) · [Interactive Web Demo](https://liyuk.github.io/pine-ict-suite/demo/) · [Bilingual Wiki](https://liyuk.github.io/pine-ict-suite/) · [v1.0.0 Release](https://github.com/Liyuk/pine-ict-suite/releases/tag/v1.0.0)
@@ -130,8 +134,13 @@ Because Pine Script v6 only executes on TradingView's servers, the repo pairs Tr
 
 ## Current status and boundaries
 
-To state the limits plainly:
+- **Verification status**: `v1.0.0` passes local static checks, anti-repainting structural review, and the JS-mirrored web demo. Cloud compilation in TradingView Pine Editor and live Bar Replay verification remain `pending_verification` (see the repo's [verification checklist](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/guides/verification-checklist.md)).
+- **Scope**: the suite visualizes public OHLCV price structure and volatility only. It does not read order books, live positioning, or real stop-loss clusters, and it does not fetch economic calendars or place orders; default `ATR` multipliers and lookback windows are noise-reduction baselines, not investment advice.
 
-- **Verification status**: `v1.0.0` has completed local static checks, anti-repainting structural review, bounded-queue parameter checks, and the JS-mirrored web demo. **Cloud compilation in TradingView Pine Editor and live Bar Replay verification are still marked `pending_verification`.** After importing, run the repo's [verification checklist](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/guides/verification-checklist.md) by stepping Bar Replay forward 20–30 bars on `15m / 1H`, exiting replay, refreshing, and verifying that every confirmed marker stays anchored at the same bar and price.
-- **What it does not do**: the suite visualizes objective OHLCV structure and volatility rules. It does not read order books, bank positioning, or live stop-loss clusters—`BSL / SSL` zones are inferred from price highs and lows. It does not place trades, size positions, fetch economic calendars, or offer investment advice.
-- **Defaults are starting points**: `ATR` multipliers, swing lookbacks, and reclaim windows are pragmatic noise-reduction defaults, not out-of-sample validated trading rules.
+## References
+
+1. WADE_FX_SETUPS. *Market Structure And Powerful Setups: Forex Market Price Action* (153 pages; third-party copyrighted material, not redistributed in the repository).
+2. `pine-ict-suite`: [Source Book Distillation & Adaptations](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/theory/source-book-and-adaptations.md) (chapter-by-chapter mapping and engineering changes).
+3. TradingView Pine Script v6 Docs: [Other timeframes and data](https://www.tradingview.com/pine-script-docs/faq/other-data-and-timeframes/).
+4. TradingView Pine Script v6 Docs: [Sessions](https://www.tradingview.com/pine-script-docs/concepts/sessions/).
+5. TradingView Pine Script v6 Docs: [Lines and boxes](https://www.tradingview.com/pine-script-docs/visuals/lines-and-boxes/).

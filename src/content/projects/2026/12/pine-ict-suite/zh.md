@@ -15,11 +15,15 @@ draft: false
 tags: [open-source, engineering, systems-design, algorithms, data, risk-management]
 translationKey: 2026/12/pine-ict-suite
 highlight: "开源 · 交互式 Demo"
+hero:
+  src: /images/projects/pine-ict-suite/hero-zh.webp
+  alt: "pine-ict-suite 交互式在线 Demo 截图，展示黄金（GC=F）日线 365 根 K 线上叠加的 BOS、CHoCH、TS/SH、OB、RTO、OTE、AMD 与多周期关键位标注。"
+  caption: "v1.0.0 在线 Demo 实拍（黄金 GC=F 日线 365 根快照，TradingView lightweight-charts 驱动）。"
 takeaways:
   - "把 ICT/SMC 全盘面标注拆成 5 个独立的 Pine Script v6 指标，每个脚本独享 500 线/框/标签额度，避免单脚本撞上限和 100+ 参数堆积。"
   - "所有结构、订单块、止损猎杀与 AMD 阶段转换都只在 barstate.isconfirmed 收盘后落盘，高周期数据统一用 [1] 偏移配合 lookahead_on 防止重绘。"
   - "用 ATR(14) 比例替代原书的外汇固定点数，并拆开全周期独立 AMD 与仅限 ≤1H 的日内时段箱体，方便外汇、黄金、加密与美股指期货复用。"
-  - "当前 v1.0.0 已完成本地静态检查与 JS 复刻网页 Demo，TradingView 云端编译与 Bar Replay 实盘图表验收仍处于 pending_verification。"
+  - "内置基于 TradingView lightweight-charts 的网页交互 Demo（365 根真实历史 K 线快照），不打开 TradingView 也能逐个开关模块查看标注效果。"
 ---
 
 [GitHub 仓库](https://github.com/Liyuk/pine-ict-suite) · [交互式在线 Demo](https://liyuk.github.io/pine-ict-suite/zh/demo/) · [双语在线 Wiki](https://liyuk.github.io/pine-ict-suite/zh/) · [v1.0.0 发布说明](https://github.com/Liyuk/pine-ict-suite/releases/tag/v1.0.0)
@@ -130,8 +134,13 @@ Stop Hunt 引擎则把原书里分散在两处的口径合成了一个两阶段�
 
 ## 当前状态与边界
 
-把话说在前面：
+- **验证进度**：`v1.0.0` 已通过本地静态检查、防重绘结构核对与网页 Demo 复刻；TradingView 云端编译与 Bar Replay 实盘回放验收待完成（`pending_verification`，见仓库 [实盘验收清单](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/guides/verification-checklist.zh.md)）。
+- **适用边界**：套件只对公开 OHLCV 价格结构与波动率做可视化标注，不读取真实订单簿、仓位或实际止损分布，也不接入经济日历或自动下单；默认 `ATR` 倍数与确认窗口是用来降噪的工程起点，不是投资建议。
 
-- **验证状态如实标注**：`v1.0.0` 目前已完成本地静态代码检查、防重绘结构核对、有界队列参数检查以及网页 JS 复刻 Demo；**TradingView 云端 Pine Editor 编译与 Bar Replay 实盘图表回放验收仍标记为 `pending_verification`**。导入后建议先按仓库里的 [实盘验收清单](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/guides/verification-checklist.zh.md) 在 `15m / 1H` 上用 Bar Replay 回放 20–30 根 K 线，退出回放并刷新，确认标签位置与价格完全一致。
-- **不做什么**：套件只根据公开的 OHLCV 价格结构与波动率条件做可视化标注和条件提醒。它不读取真实订单簿、银行仓位或实际止损分布——图上的 `BSL / SSL` 是基于高低点推定的流动性区域；它也不自动下单、不算仓位、不接入经济日历，更不构成任何投资或买卖建议。
-- **默认参数只是起点**：`ATR` 倍数、摆动点左右确认根数和回收窗口都是为了减少图面噪音设的产品默认值，不是经过样本外检验的盈利交易规则。
+## 参考文献
+
+1. WADE_FX_SETUPS. *Market Structure And Powerful Setups: Forex Market Price Action*（全书 153 页，第三方版权材料，未随仓库分发）。
+2. `pine-ict-suite`：[原书理论蒸馏与个人理解调整](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/theory/source-book-and-adaptations.zh.md)（逐章对照与量化改造清单）。
+3. TradingView Pine Script v6 文档：[Other timeframes and data（多周期与防重绘）](https://www.tradingview.com/pine-script-docs/faq/other-data-and-timeframes/)。
+4. TradingView Pine Script v6 文档：[Sessions（时段与时区）](https://www.tradingview.com/pine-script-docs/concepts/sessions/)。
+5. TradingView Pine Script v6 文档：[Lines and boxes（对象数量上限）](https://www.tradingview.com/pine-script-docs/visuals/lines-and-boxes/)。
