@@ -1,7 +1,7 @@
 ---
-title: "tiabtc-insights: A Public Cleaning Corpus of Three Years of Daily BTC Videos"
-seoTitle: "Structured BTC Video Corpus: tiabtc-insights"
-description: "A public cleaning corpus of 762 @tiabtc BTC videos from 2024-01-02 to 2026-12-22: 3,653 plan cards reduced to 3,554 unique representatives, full macro-bias coverage, and a GitHub Pages data browser."
+title: "tiabtc-insights: Turning Three Years of Daily BTC Videos into a Structured Dataset"
+seoTitle: "tiabtc-insights: A 3-Year Structured BTC Video Dataset"
+description: "A public structured dataset built from 762 daily @tiabtc BTC analysis videos (2024–2026), featuring 3,554 deduplicated trade plans, full macro-bias labels, and an interactive candlestick browser."
 primaryQuery: "structured BTC analysis video corpus"
 searchIntent: project
 relatedQueries: ["YouTube BTC video data cleaning", "structured trade plan levels", "GitHub Pages candlestick data browser", "video macro bias labeling"]
@@ -12,74 +12,40 @@ translationStatus: draft
 status: active
 repositoryUrl: https://github.com/Liyuk/tiabtc-insights
 websiteUrl: https://liyuk.github.io/tiabtc-insights/
-highlight: "Open source · 762-video structured corpus"
+highlight: "Open source · 762-video structured dataset"
 hero:
   src: /images/projects/tiabtc-insights/hero.webp
-  alt: "The tiabtc-insights trade-plan candlestick browser, with a 2026 F4 (short on resistance rejection) plan list on the left, a 1H chart with the publish marker and trigger line in the center, and the selected plan's structure and cleaning status on the right"
-  caption: "The default GitHub Pages view overlays cleaned plan levels on 1D/4H/1H candles. The selected row is an F4 (short on resistance rejection) plan from TB-513, with trigger 96,777."
+  alt: "The tiabtc-insights interactive candlestick browser showing plan filters on the left, a 1H chart with publish markers and reference levels in the center, and structure details with a video timestamp link on the right"
+  caption: "Default GitHub Pages view: cleaned daily plan levels overlaid on 1D/4H/1H candles, paired with the day's macro bias and a one-click jump back to the original video timestamp."
 draft: true
 tags: [open-source, data, python, reproducibility, time-series, provenance]
 translationKey: 2026/12/tiabtc-insights
 ---
 
-The YouTube channel [@tiabtc](https://www.youtube.com/@tiabtc/videos) posts BTC technical analysis almost every day. The usable details sit in spoken commentary, horizontal lines on the chart, and updates that continue across days: the same resistance may be called a range high today and a flip line tomorrow, and stop or target prices are often left as direction without a number. Checking or reusing three years of that material, or handing it to a downstream script, is hard if the only source is the video itself.
+The YouTube channel [@tiabtc](https://www.youtube.com/@tiabtc/videos) publishes BTC technical analysis almost every day, but three years of context ended up scattered across spoken commentary, chart lines, and rolling follow-ups. The same level might be called a range high one day and a flip line the next, making it tedious to review past calls or turn them into program-ready data.
 
-[`tiabtc-insights`](https://github.com/Liyuk/tiabtc-insights) turns that material into a **public data-cleaning and structured-corpus project**. The window is 2024-01-02 through 2026-12-22 (UTC). Delivery order is fixed: completeness of the cleaned data first, then visualization of the trade plans, with empirical notes kept in an appendix. The repository ships cleaned structured data and public candles, and stops at the corpus layer. The site and README both state that the contents are for quantitative research, feature engineering, and model retraining only, and are not investment advice.
+[`tiabtc-insights`](https://github.com/Liyuk/tiabtc-insights) solves that problem as an open-source data curation project. It turns daily videos from 2024 through 2026 into a clean, verifiable **public structured dataset**, paired with an [interactive browser](https://liyuk.github.io/tiabtc-insights/) you can open straight in your browser. The scope stays deliberately narrow: it is strictly a data-cleaning and corpus project, with no strategy engine and no investment advice.
 
-## Cleaning coverage and completeness
+## What's inside the dataset
 
-The window contains **762/762** BTC videos, a **100%** coverage rate. The yearly split is 256 videos in 2024, 256 in 2025, and 250 in 2026. Six non-BTC videos in the same window were skipped; the list is in `index/skipped_videos.json`. The earliest item is `TB-001` (2024-01-02) and the latest is `TB-762` (2026-12-22).
+| Dimension | Scope & coverage |
+| --- | --- |
+| Timeframe & videos | 2024–2026 / 762 BTC analysis videos (100% coverage) |
+| Cleaned trade plans | 3,554 deduplicated plans across 10 price-action labels |
+| Video-level macro bias | All 762 videos labeled (no low-confidence gaps) |
+| Market data alignment | 3 years of Bybit perpetual and Binance spot 15m candles aligned |
 
-There are **3,653** raw plan cards. After cleaning, **3,554** unique deduplicated representatives remain: **52** `setup_representative` duplicate conflicts and **17** hard direction/family conflicts were repaired, and **30** take-profit-only items were marked explicitly. Downstream jobs read this main table from `reports/canonical/trade_plans_cleaned.jsonl`.
+The 10 price-action labels are purely descriptive tags for search and downstream modeling. On the long side, they cover breakdown reclaims, support pullbacks, key-level reclaims, breakouts, and follow-through expectations after sweep-and-reclaims. On the short side, they capture resistance rejections and breakdown continuations. The rest track range fades, exit and take-profit management, and—largest of all—macro bias and "no-trade" filters. That structure makes it easy to inspect individual levels while also isolating when the analyst chose to sit out.
 
-Video-level macro bias is also **762/762 (100%)**. After rule extraction and existing F8 (macro bias and no-trade filter) plans covered most rows, **78** low-confidence videos were patched with the Grok CLI. The final table has `confidence=low` at **0**. The machine-readable file is `reports/canonical/video_macro_bias_762.jsonl`.
+## Interactive chart browser and highlights
 
-Market alignment uses two public 15-minute candle sets: **105,312** Bybit USDT perpetual bars and **105,317** Binance spot bars. The shared window is **105,312** bars, aligned at **100.0%** on millisecond timestamps. Backtests use the Bybit perpetual series as the primary market; the spot series is kept for comparison and basis work.
+You do not need to clone the repo to explore the data. Opening [GitHub Pages](https://liyuk.github.io/tiabtc-insights/) puts all cleaned plan levels directly onto three years of `1D / 4H / 1H` BTC candlesticks, with filters for year, category, and keyword. Selecting any plan displays its structural levels, that day's macro bias, and a one-click link to jump straight to the matching second in the original YouTube video.
 
-Family labels are an objective classification only:
+By default, the chart stays clean and plots only the extracted levels and publish timestamp; if you want to compare them against a simple mechanical baseline, you can toggle on the optional `1H` reference backtest. Beyond the main chart, the site includes a completeness inventory and a brief, objective empirical appendix. Its core takeaway is straightforward: applying patterns mechanically without video context rarely clears trading costs, and most of the difference comes from macro direction and no-trade filtering. Confirmed observations and falsified ideas sit side by side for downstream researchers to cross-check.
 
-| Family | Raw count | Dedup representatives | Share |
-| --- | ---: | ---: | ---: |
-| F1 (long after a breakdown reclaim) | 519 | 508 | 14.21% |
-| F2 (long on a support pullback) | 376 | 371 | 10.29% |
-| F3 (long after reclaiming a key level) | 106 | 102 | 2.90% |
-| F4 (short on resistance rejection) | 607 | 580 | 16.62% |
-| F5 (range fade) | 20 | 19 | 0.55% |
-| F6 (short on breakdown continuation) | 301 | 291 | 8.24% |
-| F7 (exit and take-profit management) | 69 | 69 | 1.89% |
-| F8 (macro bias and no-trade filter) | 1,390 | 1,350 | 38.05% |
-| F9 (long with a breakout) | 231 | 230 | 6.32% |
-| F10 (follow-through after a sweep-and-reclaim) | 34 | 34 | 0.93% |
+## Quick start and project boundaries
 
-Raw counts use cleaned `family_clean` and sum to 3,653. Dedup representatives use `rep_clean=True` and sum to 3,554.
-
-Known limits are published as they stand. `dataset/records.jsonl` has 762 rows; the first **617** (`TB-001` through `TB-617`) keep metadata only. Full video-level extraction covers `TB-618` through `TB-762`, 145 rows. The plan cards themselves are already fully present in `trade_plans`, so those 617 incomplete records are not the plan source. The original videos omitted a numeric stop in **99.86%** of plan cards (5 of 3,653 disclosed a stop) and omitted a numeric target in **89.68%** (377 disclosed a target). Missing fields stay empty.
-
-Putting the original screenshots and full transcripts in the public repository would make manual review more direct, but copyright, size, and redistribution limits rule that path out. The public repository therefore keeps structured derived data, public candles, and outbound links to the exact YouTube timestamps.
-
-## Canonical entry point and public-repo boundary
-
-Downstream projects read the final inventory from `reports/canonical/manifest.json`. That file records layer, byte size, row count, and SHA-256 for 10 core paths, so scripts do not have to guess which copy is final. The cleaned plan table, the 762-row macro-bias table, the level-preference spec, and the mining catalog all hang off this entry point.
-
-The public repository excludes three local trees through `.gitignore`: `raw/` (original video screenshots and full transcripts), `pipeline/annotations/` (5,020 contact sheets and batch annotation files), and `pipeline/legacy/`. The integrity check is `python3 -B pipeline/scripts/verify_repo.py .`. A pre-push scan of public files found zero hits for key, token, and email patterns.
-
-Numbering is also fixed to time order: `chrono_id` runs from `TB-001` to `TB-762` by ascending `published_at_utc`, and file stems use `{chrono_id}_{YYYY-MM-DD}_{video_id}`. Cross-version comparison uses `video_id`.
-
-## Interactive data browser
-
-[GitHub Pages](https://liyuk.github.io/tiabtc-insights/) presents the same cleaned corpus as a three-tab board. The default tab is the first one.
-
-Tab 1 is the trade-plan candlestick browser. The dark board uses TradingView Lightweight Charts to draw Bybit perpetual 1D / 4H / 1H candles. By default it overlays only cleaned levels and the video publish time; spoken stop and target prices are drawn only when a number exists. The optional "overlay 1H mechanical reference backtest" checkbox adds that mechanical view. The left column filters by year, family, and keyword. The right column shows structure, cleaning status, the day's F8 (macro bias and no-trade filter), and a link back to the original video at the matching timestamp.
-
-Tab 2 is the completeness and asset inventory: coverage and cleaning stats, known limits, the F1 (long after a breakdown reclaim) through F10 (follow-through after a sweep-and-reclaim) dictionary above, and 22 Tier 4 data assets. Tab 3 is the empirical appendix. It lists the Tier 1-3 records and marks them as reference only.
-
-## Empirical notes in the appendix
-
-On top of the cleaned data, the repository also keeps a **79**-entry catalog: 9 Tier 1 findings that stand on their own, 20 Tier 2 findings that hold only under stated conditions, 28 Tier 3 falsifications, and 22 Tier 4 data assets. The index is `reports/canonical/mining_catalog.json`.
-
-One appendix result is worth stating on its own. A video-free mechanical sweep of 72-hour highs and lows does not show stable positive expectancy after costs on any of the four timeframes. Under the funding-rate convention, 15m is -0.060R (n=563), 1H is -0.100R (n=535), 4H is -0.087R (n=493), and 1D is -0.157R (n=187). Relative to that baseline, the increment comes mainly from macro bias and the no-trade filter, rather than from the sweep geometry itself. Confirmed and falsified entries sit side by side so other projects can reuse them as features or retraining references. The pages do not present those entries as an executable strategy.
-
-A local read can start from the canonical inventory:
+The repository uses `reports/canonical/manifest.json` as its single entry point, listing paths and checksums for the core files so scripts can load them cleanly:
 
 ```python
 import json
@@ -90,4 +56,8 @@ bias = [json.loads(line) for line in open("reports/canonical/video_macro_bias_76
 print(len(manifest["files"]), len(plans), len(bias))
 ```
 
-The field dictionary is `docs/SCHEMA.md` in the repository, and the downstream ingest notes are in `docs/DATA_SOURCE_GUIDE.md`. Copyright in the original videos remains with [@tiabtc](https://www.youtube.com/@tiabtc/videos); board links point to the public videos and the matching timestamps.
+For full ingestion details, see `docs/DATA_SOURCE_GUIDE.md` in the repository. Three clear boundaries apply:
+
+- **No fabricated prices**: The original videos rarely state explicit numeric stop-loss or target prices, so those fields remain honestly empty.
+- **No raw source redistribution**: The public repo ships only structured derived data, public market candles, and outbound video timestamp links—not original screenshots or full transcripts.
+- **Research reference only**: Copyright in the original videos belongs to [@tiabtc](https://www.youtube.com/@tiabtc/videos); everything here is strictly for quantitative research, feature engineering, and review.
