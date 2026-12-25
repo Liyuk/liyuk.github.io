@@ -8,7 +8,7 @@ relatedQueries: ["YouTube BTC video data cleaning", "structured trade plan level
 createdAt: 2026-12-24
 publishedAt: 2026-12-24
 locale: en
-translationStatus: draft
+translationStatus: reviewed
 status: active
 repositoryUrl: https://github.com/Liyuk/tiabtc-insights
 websiteUrl: https://liyuk.github.io/tiabtc-insights/
@@ -17,7 +17,7 @@ hero:
   src: /images/projects/tiabtc-insights/hero.webp
   alt: "The tiabtc-insights interactive candlestick browser showing plan filters on the left, a 1H chart with publish markers and reference levels in the center, and structure details with a video timestamp link on the right"
   caption: "Default GitHub Pages view: cleaned daily plan levels overlaid on 1D/4H/1H candles, paired with the day's macro bias and a one-click jump back to the original video timestamp."
-draft: true
+draft: false
 tags: [open-source, data, python, reproducibility, time-series, provenance]
 translationKey: 2026/12/tiabtc-insights
 ---

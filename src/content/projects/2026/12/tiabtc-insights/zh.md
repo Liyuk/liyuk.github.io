@@ -17,7 +17,7 @@ hero:
   src: /images/projects/tiabtc-insights/hero.webp
   alt: "tiabtc-insights 在线 K 线浏览器界面，左侧按年份与类型筛选交易计划，中间在 1H K 线上叠加发布时刻与参考价位，右侧展示结构信息与原视频跳转入口"
   caption: "GitHub Pages 默认视图：在 1D/4H/1H K 线上查看清洗后的每日计划点位，右侧可查看当日宏观偏向并一键跳回原视频对应时间。"
-draft: true
+draft: false
 tags: [open-source, data, python, reproducibility, time-series, provenance]
 translationKey: 2026/12/tiabtc-insights
 ---
