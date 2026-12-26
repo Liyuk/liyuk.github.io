@@ -136,6 +136,7 @@ Because Pine Script v6 only executes on TradingView's servers, the repo pairs Tr
 
 - **Verification status**: `v1.0.0` passes local static checks, anti-repainting structural review, and the JS-mirrored web demo. Cloud compilation in TradingView Pine Editor and live Bar Replay verification remain `pending_verification` (see the repo's [verification checklist](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/guides/verification-checklist.md)).
 - **Scope**: the suite visualizes public OHLCV price structure and volatility only. It does not read order books, live positioning, or real stop-loss clusters, and it does not fetch economic calendars or place orders; default `ATR` multipliers and lookback windows are noise-reduction baselines, not investment advice.
+- **Alternative Pine v6 runner**: if you are short on TradingView indicator slots, you can also paste and test-run these v6 scripts in [Sidechair](https://sidechair.trading/?ref=cr-kun-li-e3acfa)'s browser Pine editor *(partner link — I may earn a commission at no extra cost to you)*.
 
 ## References
 

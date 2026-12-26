@@ -136,6 +136,7 @@ Stop Hunt 引擎则把原书里分散在两处的口径合成了一个两阶段�
 
 - **验证进度**：`v1.0.0` 已通过本地静态检查、防重绘结构核对与网页 Demo 复刻；TradingView 云端编译与 Bar Replay 实盘回放验收待完成（`pending_verification`，见仓库 [实盘验收清单](https://github.com/Liyuk/pine-ict-suite/blob/main/docs/guides/verification-checklist.zh.md)）。
 - **适用边界**：套件只对公开 OHLCV 价格结构与波动率做可视化标注，不读取真实订单簿、仓位或实际止损分布，也不接入经济日历或自动下单；默认 `ATR` 倍数与确认窗口是用来降噪的工程起点，不是投资建议。
+- **免 TradingView 槽位试跑**：如果手头没有多余的 TradingView 指标槽位，也可以在 [Sidechair](https://sidechair.trading/?ref=cr-kun-li-e3acfa) 的浏览器 Pine 编辑器里直接粘贴试跑这些 v6 脚本*（Partner 推广链接：通过该链接订阅可能会为作者带来分成，不会增加你的额外费用）*。
 
 ## 参考文献
 
