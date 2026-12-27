@@ -208,8 +208,8 @@ test('columns have localized editorial copy, stable URLs, and preserve their dec
 });
 
 test('consulting columns have localized copy and support ordered entries', () => {
-  assert.equal(getColumn('career-management-growth', 'zh-CN').label, '职业路径与管理成长');
-  assert.equal(getColumn('career-management-growth', 'en').label, 'Career Paths & Management Growth');
+  assert.equal(getColumn('career-management-growth', 'zh-CN').label, '职业选择与求职');
+  assert.equal(getColumn('career-management-growth', 'en').label, 'Career Choices & Job Search');
   const later = { id: 'later', collection: 'consulting', data: { column: { slug: 'career-management-growth', order: 2 } } };
   const first = { id: 'first', collection: 'consulting', data: { column: { slug: 'career-management-growth', order: 1 } } };
   assert.deepEqual(getColumnEntries([later, first], 'career-management-growth'), [first, later]);

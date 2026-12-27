@@ -8,7 +8,7 @@ draft: false
 format: career-case
 featured: false
 tags: [interview, hiring, career-development, campus-recruitment, engineering-management, communication, judgment]
-column: { slug: interview-job-search, order: 1 }
+column: { slug: career-management-growth, order: 2 }
 translationKey: 2026/12/how-to-revise-your-resume
 primaryQuery: "简历怎么改"
 searchIntent: howto

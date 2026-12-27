@@ -299,21 +299,13 @@ export const columns: Record<string, { label: { 'zh-CN': string; en: string }; d
     label: { 'zh-CN': '成长与自我评估', en: 'Growth & Self-Assessment' },
     description: { 'zh-CN': '不靠标签评价自己：从潜力、成长到诚实的自我评估。', en: 'Beyond labels: assessing potential, growth, and honest self-evaluation.' },
   },
-  'early-career-start': {
-    label: { 'zh-CN': '校招与职业起步', en: 'Early Career & Starting Out' },
-    description: { 'zh-CN': '围绕校招、实习、offer 选择和进入职场后第一步的咨询记录。', en: 'Consultation records about internships, campus recruiting, offer choices, and the first step into work.' },
-  },
-  'interview-job-search': {
-    label: { 'zh-CN': '面试与求职准备', en: 'Interview & Job Search Preparation' },
-    description: { 'zh-CN': '围绕目标岗位、简历、项目经历、表达和面试案例的咨询记录。', en: 'Consultation records about target roles, resumes, project stories, communication, and interview cases.' },
-  },
   'career-management-growth': {
-    label: { 'zh-CN': '职业路径与管理成长', en: 'Career Paths & Management Growth' },
-    description: { 'zh-CN': '围绕职业选择、晋升、转管理和管理者成长的咨询记录。', en: 'Consultation records about career choices, promotion, management transitions, and manager growth.' },
+    label: { 'zh-CN': '职业选择与求职', en: 'Career Choices & Job Search' },
+    description: { 'zh-CN': '围绕求职简历、面试准备、职业选择、晋升与管理成长的咨询记录。', en: 'Consultation records on resumes, interview preparation, career choices, promotion, and management growth.' },
   },
   'consulting-and-b2b-business': {
-    label: { 'zh-CN': '咨询与 B2B 业务', en: 'Consulting & B2B Business' },
-    description: { 'zh-CN': '围绕咨询对话、创业讲故事、客户价值、采购决策与 B2B 销售逻辑的实践记录。', en: 'Practice notes on consultation, founder storytelling, customer value, procurement decisions, and B2B sales logic.' },
+    label: { 'zh-CN': '独立变现与 B2B 生意', en: 'Independent Monetization & B2B Business' },
+    description: { 'zh-CN': '围绕个人变现、小团队现金流、技术咨询与 FDE 落地、客户价值与 B2B 销售逻辑的实践记录。', en: 'Practice notes on independent monetization, small-team cash flow, technical consulting and FDE delivery, customer value, and B2B sales logic.' },
   },
   'engineering-team-judgment': {
     label: { 'zh-CN': '工程团队与技术判断', en: 'Engineering Teams & Technical Judgment' },
@@ -346,8 +338,6 @@ export const startGroups: { key: 'method' | 'management' | 'engineering'; column
       'multi-team-management',
       'recruiting-and-professional-relationships',
       'growth-self-assessment',
-      'early-career-start',
-      'interview-job-search',
       'career-management-growth',
       'consulting-and-b2b-business',
       'engineering-team-judgment',
