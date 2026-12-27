@@ -160,13 +160,18 @@ h1, h2, h3, h4 { color: var(--ink); }
 .home-list-section { padding-block: clamp(2rem, 4vw, 3rem) .5rem; }
 .home-list-section .subscribe { margin-top: 1.5rem; padding-top: 1.25rem; max-width: none; }
 .home-consulting { padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); }
-.home-consulting-card { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; width: 100%; padding: 1.5rem 1.75rem; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--ink); text-decoration: none; }
-.home-consulting-card:hover { border-color: var(--ink); color: var(--ink); }
+.home-consulting-card { width: 100%; padding: 1.5rem 1.75rem; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--ink); }
+.home-consulting-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem 2.5rem; }
 .home-consulting-copy { min-width: 0; }
 .home-consulting-card h2 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 650; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; }
 .home-consulting-card p { max-width: 44rem; margin: .5rem 0 0; color: var(--muted); text-wrap: pretty; }
-.home-consulting-cta { flex-shrink: 0; color: var(--ink); font-size: .9375rem; font-weight: 600; white-space: nowrap; }
-.home-consulting-card:hover .home-consulting-cta { color: var(--accent); }
+.home-consulting-cta { flex-shrink: 0; color: var(--ink); font-size: .9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.home-consulting-cta:hover { color: var(--accent); }
+.home-consulting-cases { margin: 1.25rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); list-style: none; display: grid; gap: .6rem; }
+.home-consulting-cases a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; color: var(--ink); text-decoration: none; font-size: .9375rem; line-height: 1.45; }
+.home-consulting-cases a:hover .home-consulting-case-title { color: var(--accent); }
+.home-consulting-case-title { min-width: 0; }
+.home-consulting-cases time { flex-shrink: 0; color: var(--muted); font-size: .8125rem; }
 
 /* ---------- Thread & node motif ----------
    Lines are reading paths or relations; nodes are entries. Hollow = not current
@@ -958,7 +963,8 @@ a.cadence-year:hover { color: var(--accent); text-decoration: underline; }
   .research-entry { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
   .research-entry-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; padding-top: 0; }
   .taxonomy-grid, .column-grid, .start-group-list, .topic-hubs-grid { grid-template-columns: minmax(0, 1fr); }
-  .home-consulting-card { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .home-consulting-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .home-consulting-cases a { flex-direction: column; gap: .15rem; }
   .page-heading { padding-block: 2.5rem 1.5rem; }
   .article { padding-block: 2rem 3rem; }
   .prose:lang(zh) { font-size: 1.0625rem; line-height: 1.85; }
