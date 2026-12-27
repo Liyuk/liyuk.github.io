@@ -6,12 +6,14 @@ description: "A 2026 year-end reflection on stepping out of a familiar environme
 locale: en
 createdAt: 2026-12-25
 publishedAt: 2026-12-25
+updatedAt: 2026-12-26
 draft: false
 type: essay
 tags: [retrospective, reflection, ai, trust, self-reflection, everyday-life]
 citationUrls:
   - https://arxiv.org/abs/1706.03762
   - https://jack-clark.net/
+  - https://arxiv.org/abs/2612.38354
   - https://cognition.com/blog/dont-build-multi-agents
   - http://www.incompleteideas.net/IncIdeas/BitterLesson.html
   - https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
@@ -48,7 +50,7 @@ Still, this is only the first step: stepping off the default track, staying conn
 
 ## The Evolution of the AI Ecosystem
 
-Game Science producer Feng Ji (director of *Black Myth: Wukong*) recently floated the "Great Sleep Theory," which reads less like an endorsement of giving up than a gentle form of non-violent non-cooperation against pointless burnout. What I think we actually need is **pruning**: picking where attention pays off instead of dabbling shallowly in everything. Over the past two years, concepts and engineering labels have rotated relentlessly across the AI ecosystem with little substantive change underneath. Pairing LLMs with engineering is more about crowding out and replacement than simple additive strength. As the *Zhuangzi* puts it in *The Principle of Nurturing Life*: "My life has a limit, while knowledge has none; to chase the boundless with the bounded is perilous." Plenty of things skipped today won't be worth learning tomorrow anyway. What remains unavoidable are the old fundamentals of computer science: software engineering, operating systems, compilers, networking, distributed systems, architecture, storage, and compute units.
+Game Science producer Feng Ji (director of *Black Myth: Wukong*) recently floated the "Great Sleep Theory," which reads less like an endorsement of giving up than a gentle form of non-violent non-cooperation against pointless burnout. What I think we actually need is **pruning**: picking where attention pays off instead of dabbling shallowly in everything. Researchers have even formalized the idea: in [The Big Sleep Theory: When to Sleep in the Era of AI?](https://arxiv.org/abs/2612.38354), Zhiyang Liu and Rui Zheng split work into two buckets—*tied work* locked to specific models and current toolchains, which depreciates quickly enough that long projects are often better delayed ("slept on"), versus *portable work* such as problem framing, datasets, and evaluations, which carries forward across model generations and is worth starting right away. That is essentially the same thing as pruning. Over the past two years, concepts and engineering labels have rotated relentlessly across the AI ecosystem with little substantive change underneath. Pairing LLMs with engineering is more about crowding out and replacement than simple additive strength. As the *Zhuangzi* puts it in *The Principle of Nurturing Life*: "My life has a limit, while knowledge has none; to chase the boundless with the bounded is perilous." Plenty of things skipped today won't be worth learning tomorrow anyway. What remains unavoidable are the old fundamentals of computer science: software engineering, operating systems, compilers, networking, distributed systems, architecture, storage, and compute units.
 
 A concrete example is today's crowded landscape of collaboration and memory architectures. This year I've used multi-agent setups, swarms, sub-agents, and supervisor/orchestrator patterns (alongside fixed pipelines and workflows). Taken apart, though, those role splits are just human divisions of labor projected onto machines. For a single task with a single goal, current context-management layers and external memory systems often create extra overhead for a capable model—in principle, it could manage itself inside one unified system over its full memory without constant context switching. In the short to medium term, multi-agent designs genuinely help with parallel research and independent review. Over the long run, however—echoing Cognition's point about context loss in [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) and Richard Sutton's law in [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)—today's scaffolding is still an anthropomorphized optimization constrained by compute and storage. As those constraints loosen, a more unified paradigm will likely take over.
 
@@ -127,6 +129,7 @@ Before we get there, we still have a long stretch ahead of us: solving real-worl
 5. Sima Qian, *Records of the Grand Historian* ("Biographies of the Money-Makers"): "The world bustles for profit; the world comes and goes for profit" (天下熙熙，皆为利来；天下攘攘，皆为利往).
 6. Ashish Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017).
 7. Jack Clark, [Import AI](https://jack-clark.net/) (newsletter tracking AI R&D, RSI, and agent ecosystems).
-8. Walden Yan / Cognition AI, [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025).
-9. Richard S. Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019).
-10. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).
+8. Zhiyang Liu & Rui Zheng, [The Big Sleep Theory: When to Sleep in the Era of AI?](https://arxiv.org/abs/2612.38354) (arXiv:2612.38354, December 2026).
+9. Walden Yan / Cognition AI, [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025).
+10. Richard S. Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019).
+11. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).

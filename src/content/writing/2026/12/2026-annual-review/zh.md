@@ -5,12 +5,14 @@ description: 写给 2026 年的一份年终复盘：离开公司和熟悉的话�
 locale: zh-CN
 createdAt: 2026-12-25
 publishedAt: 2026-12-25
+updatedAt: 2026-12-26
 draft: false
 type: essay
 tags: [retrospective, reflection, ai, trust, self-reflection, everyday-life]
 citationUrls:
   - https://arxiv.org/abs/1706.03762
   - https://jack-clark.net/
+  - https://arxiv.org/abs/2612.38354
   - https://cognition.com/blog/dont-build-multi-agents
   - http://www.incompleteideas.net/IncIdeas/BitterLesson.html
   - https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
@@ -47,7 +49,7 @@ relatedQueries: ["离开大厂后的 AI 实践与反思", "AI 时代注意力和
 
 ## AI 生态的演化
 
-最近游科冯骥提到的“大睡理论”，与其说是鼓励彻底躺平，不如说更像一种对无意义内卷的“非暴力不合作”。我理解真正该做的其实是**剪枝**——找准注意力投入的方向，而不是什么都浅尝辄止地扩展一点。这两年 AI 生态里概念轮换，工程名词轮番登场，实质却少有变化；LLM 与工程的结合，是挤占与替换，并非简单的叠加变强。正如《庄子·养生主》所言：“吾生也有涯，而知也无涯。以有涯随无涯，殆已。”许多东西当下不学，日后学的必要性也未必大。真正绕不开的，还是计算机基础课里的老问题——软件工程、操作系统、编译原理、网络、分布式、架构、存储与计算单元。
+最近游科冯骥提到的“大睡理论”，与其说是鼓励彻底躺平，不如说更像一种对无意义内卷的“非暴力不合作”。我理解真正该做的其实是**剪枝**——找准注意力投入的方向，而不是什么都浅尝辄止地扩展一点。最近甚至有学者把它做成了正式建模：Zhiyang Liu 与 Rui Zheng 在论文 [The Big Sleep Theory: When to Sleep in the Era of AI?](https://arxiv.org/abs/2612.38354) 中将工作划分为两类——高度绑定特定模型与当下工具链的“绑定型工作（Tied Work）”，随着模型快速迭代极易贬值，周期过长反而不如“先睡一觉”等待；而问题定义、数据集、评测与可复用积累这类“可迁移工作（Portable Work）”，则值得立刻动手。这其实和我讲的剪枝是一回事。这两年 AI 生态里概念轮换，工程名词轮番登场，实质却少有变化；LLM 与工程的结合，是挤占与替换，并非简单的叠加变强。正如《庄子·养生主》所言：“吾生也有涯，而知也无涯。以有涯随无涯，殆已。”许多东西当下不学，日后学的必要性也未必大。真正绕不开的，还是计算机基础课里的老问题——软件工程、操作系统、编译原理、网络、分布式、架构、存储与计算单元。
 
 一个直观的例证是当下热闹的协作与记忆体系。今年我也用过不少多 agent、swarm、sub-agent，以及 supervisor / orchestrator 这类编排模式（加上固定流水线的 workflow / pipeline），但拆开来看，这些角色划分本质上是人类照着自己的分工思路拆分出来的。在单任务、单目标的场景下，现有的上下文管理与各种外挂 memory 系统，对能力齐全的模型而言，往往会带来额外负担——理论上它完全可以在同一套系统里凭全量记忆自行打理，不必频繁切换。短中期内，多 agent 确实能满足并行处理或独立评审等需求；但从长期看，正如 Cognition 的 [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) 所指出的上下文损耗，以及 Richard Sutton 在 [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) 里讲的规律，现阶段这套做法还是受限于算力与存储条件下的仿人类优化，随着底层约束放开，未来大概率会被更统一的范式取代。
 
@@ -126,6 +128,7 @@ relatedQueries: ["离开大厂后的 AI 实践与反思", "AI 时代注意力和
 5. 司马迁《史记·货殖列传》：“天下熙熙，皆为利来；天下攘攘，皆为利往。”
 6. Ashish Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017).
 7. Jack Clark, [Import AI](https://jack-clark.net/)（持续追踪 AI 自主研发、RSI 与 agent 生态演进的周刊）。
-8. Walden Yan / Cognition AI, [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025).
-9. Richard S. Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019).
-10. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).
+8. Zhiyang Liu & Rui Zheng, [The Big Sleep Theory: When to Sleep in the Era of AI?](https://arxiv.org/abs/2612.38354) (arXiv:2612.38354, December 2026).
+9. Walden Yan / Cognition AI, [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025).
+10. Richard S. Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019).
+11. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).
