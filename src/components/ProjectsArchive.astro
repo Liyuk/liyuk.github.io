@@ -42,6 +42,7 @@ const statusOptions = (['active', 'maintained', 'archived'] as const)
     count: items.filter((item) => item.entry.data.status === status).length,
   }))
   .filter((opt) => opt.count > 0);
+const showTabs = currentPage === 1 && works.length > 0;
 ---
 
 <BaseLayout
@@ -57,7 +58,40 @@ const statusOptions = (['active', 'maintained', 'archived'] as const)
     <p>{copy.description}</p>
   </section>
 
-  <section class="shell archive-list">
+  {showTabs && (
+    <div class="shell projects-tabs" role="tablist" aria-label={copy.tabsLabel}>
+      <button
+        type="button"
+        role="tab"
+        id="tab-engineering"
+        class="projects-tab is-active"
+        aria-selected="true"
+        aria-controls="panel-engineering"
+        data-projects-tab="engineering"
+      >
+        {copy.tabEngineering} <span class="mono">{primaryProjects.length}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-works"
+        class="projects-tab"
+        aria-selected="false"
+        aria-controls="panel-works"
+        data-projects-tab="works"
+        tabindex="-1"
+      >
+        {copy.tabWorks} <span class="mono">{works.length}</span>
+      </button>
+    </div>
+  )}
+
+  <section
+    class="shell archive-list"
+    id={showTabs ? 'panel-engineering' : undefined}
+    role={showTabs ? 'tabpanel' : undefined}
+    aria-labelledby={showTabs ? 'tab-engineering' : undefined}
+  >
     <div class="projects-toolbar">
       <p class="projects-summary mono">{copy.summary(summary)}</p>
       <div class="projects-controls">
@@ -224,10 +258,16 @@ const statusOptions = (['active', 'maintained', 'archived'] as const)
     />
   </section>
 
-  {currentPage === 1 && works.length > 0 && (
-    <section class="shell projects-works-section" aria-labelledby="works-heading">
+  {showTabs && (
+    <section
+      class="shell projects-works-section"
+      id="panel-works"
+      role="tabpanel"
+      aria-labelledby="tab-works"
+      hidden
+    >
       <div class="projects-works-head">
-        <h2 id="works-heading">{copy.worksTitle}</h2>
+        <h2>{copy.worksTitle}</h2>
         <p>{copy.worksNote}</p>
       </div>
       <div class="projects-works-grid">
@@ -301,8 +341,48 @@ const statusOptions = (['active', 'maintained', 'archived'] as const)
   const statusEl = document.getElementById('projects-status');
   const viewButtons = [...document.querySelectorAll('[data-projects-view]')];
   const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
+  const tabButtons = [...document.querySelectorAll('[data-projects-tab]')];
+  const panelEngineering = document.getElementById('panel-engineering');
+  const panelWorks = document.getElementById('panel-works');
   const cards = [...document.querySelectorAll('#projects-collection > .project-card')];
   const STORAGE_KEY = 'liyuk-projects-view';
+
+  const applyTab = (tab, updateHash = false) => {
+    if (!tabButtons.length || !panelEngineering || !panelWorks) return;
+    const isWorks = tab === 'works';
+    tabButtons.forEach((btn) => {
+      const active = btn.getAttribute('data-projects-tab') === (isWorks ? 'works' : 'engineering');
+      btn.setAttribute('aria-selected', String(active));
+      btn.setAttribute('tabindex', active ? '0' : '-1');
+      btn.classList.toggle('is-active', active);
+    });
+    panelEngineering.hidden = isWorks;
+    panelWorks.hidden = !isWorks;
+    if (updateHash && window.history?.replaceState) {
+      const nextUrl = isWorks ? `${window.location.pathname}#works` : window.location.pathname;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  };
+
+  if (tabButtons.length) {
+    if (window.location.hash === '#works') applyTab('works', false);
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        applyTab(btn.getAttribute('data-projects-tab') || 'engineering', true);
+      });
+      btn.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const nextIdx =
+          event.key === 'ArrowRight'
+            ? (idx + 1) % tabButtons.length
+            : (idx - 1 + tabButtons.length) % tabButtons.length;
+        const nextBtn = tabButtons[nextIdx];
+        applyTab(nextBtn.getAttribute('data-projects-tab') || 'engineering', true);
+        nextBtn.focus();
+      });
+    });
+  }
 
   const applyView = (mode, announce = false) => {
     const next = mode === 'list' ? 'list' : 'grid';
