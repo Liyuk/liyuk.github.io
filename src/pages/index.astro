@@ -269,7 +269,7 @@ const heroGeometries = (['wide', 'narrow'] as const).map((key) => ({ key, layout
             <li>
               <a href={entryUrl(entry, locale)}>
                 <span class="home-consulting-case-title">{entry.data.title}</span>
-                <time class="mono" datetime={isoDate(entry.data.createdAt)}>{isoDate(entry.data.createdAt).slice(0, 7)}</time>
+                <time class="mono" datetime={isoDate(entry.data.createdAt)}>{isoDate(entry.data.createdAt)}</time>
               </a>
             </li>
           ))}
