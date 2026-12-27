@@ -45,7 +45,7 @@ try {
       consultingCards: consulting?.querySelectorAll('.home-consulting-card').length,
       projectHref: projects?.querySelector('.entry-card h3 a')?.getAttribute('href'),
       researchHref: research?.querySelector('.entry-card h3 a')?.getAttribute('href'),
-      consultingHref: consulting?.querySelector('.home-consulting-card')?.getAttribute('href'),
+      consultingHref: consulting?.querySelector('.home-consulting-cta')?.getAttribute('href'),
     };
   });
   check('home sections follow reading, writing, projects, research, and consulting', homeSummary.order);
@@ -512,7 +512,7 @@ try {
     projects: await page.locator('[data-home-section="projects"] .entry-card').count(),
     research: await page.locator('[data-home-section="research"] .entry-card').count(),
     projectHref: await page.locator('[data-home-section="projects"] .entry-card h3 a').first().getAttribute('href'),
-    consultingHref: await page.locator('.home-consulting-card').getAttribute('href'),
+    consultingHref: await page.locator('.home-consulting-cta').getAttribute('href'),
   };
   check('English home shows localized recent content and collaboration links',
     await page.locator('.home-hero a[href="/en/columns/"]').count() === 1 &&

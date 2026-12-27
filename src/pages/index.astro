@@ -17,6 +17,7 @@ import { site } from '../data/site.mjs';
 const HOME_POSTS = 5;
 const HOME_PROJECTS = 3;
 const HOME_RESEARCH = 3;
+const HOME_CONSULTING = 3;
 // Reading-path panel: the first paths of each group stay visible; the rest fold
 // into a native <details>, which keeps the first screen quiet.
 const PANEL_VISIBLE = 3;
@@ -33,6 +34,7 @@ const projects = groupedProjects.primaryProjects
   .slice(0, HOME_PROJECTS);
 const allResearch = sortByCreatedAt(await getCollection('research', published));
 const research = allResearch.slice(0, HOME_RESEARCH);
+const recentConsulting = sortByCreatedAt(await getCollection('consulting', published)).slice(0, HOME_CONSULTING);
 const ui = i18n(locale);
 const copy = ui.page.home;
 const ux = ui.ux;
@@ -253,12 +255,26 @@ const heroGeometries = (['wide', 'narrow'] as const).map((key) => ({ key, layout
   </section>
 
   <section class="section shell home-consulting" aria-labelledby="consulting-heading">
-    <a class="home-consulting-card" href={path('/consulting/')}>
-      <div class="home-consulting-copy">
-        <h2 id="consulting-heading">{copy.consulting.title}</h2>
-        <p>{copy.consulting.description}</p>
+    <div class="home-consulting-card">
+      <div class="home-consulting-head">
+        <div class="home-consulting-copy">
+          <h2 id="consulting-heading">{copy.consulting.title}</h2>
+          <p>{copy.consulting.description}</p>
+        </div>
+        <a class="home-consulting-cta" href={path('/consulting/')}>{copy.consulting.link} <span aria-hidden="true">→</span></a>
       </div>
-      <span class="home-consulting-cta">{copy.consulting.link} <span aria-hidden="true">→</span></span>
-    </a>
+      {recentConsulting.length > 0 && (
+        <ul class="home-consulting-cases">
+          {recentConsulting.map((entry) => (
+            <li>
+              <a href={entryUrl(entry, locale)}>
+                <span class="home-consulting-case-title">{entry.data.title}</span>
+                <time class="mono" datetime={isoDate(entry.data.createdAt)}>{isoDate(entry.data.createdAt)}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   </section>
 </BaseLayout>
