@@ -10,7 +10,7 @@ publishedAt: 2026-12-14
 updatedAt: 2026-12-14
 status: active
 repositoryUrl: https://github.com/Liyuk/veylumi
-paperUrl: https://liyuk.github.io/veylumi/
+websiteUrl: https://liyuk.github.io/veylumi/
 hero:
   src: /images/projects/veylumi-v2/home-hero.webp
   alt: "Screenshot of the Veylumi V2 homepage leading with makeup tutorials, look guides, quick start, and the shade and dupe catalog, with eye-shape lesson entry points."

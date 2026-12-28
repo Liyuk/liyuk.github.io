@@ -10,7 +10,7 @@ publishedAt: 2026-12-14
 updatedAt: 2026-12-14
 status: active
 repositoryUrl: https://github.com/Liyuk/veylumi
-paperUrl: https://liyuk.github.io/veylumi/
+websiteUrl: https://liyuk.github.io/veylumi/
 hero:
   src: /images/projects/veylumi-v2/home-hero.webp
   alt: "Veylumi V2 首页截图，顶栏依次排布化妆教程、妆风灵感、一图上手与产品平替库，首屏提供按眼型进入课程的入口"
