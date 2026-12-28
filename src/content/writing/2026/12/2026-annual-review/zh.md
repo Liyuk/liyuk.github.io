@@ -15,6 +15,7 @@ citationUrls:
   - https://arxiv.org/abs/2612.38354
   - https://cognition.com/blog/dont-build-multi-agents
   - http://www.incompleteideas.net/IncIdeas/BitterLesson.html
+  - https://x.com/McDonaghMatthew/status/2136821054131646796
   - https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
 primaryQuery: "AI 时代个人年度复盘"
 searchIntent: essay
@@ -56,6 +57,8 @@ relatedQueries: ["离开大厂后的 AI 实践与反思", "AI 时代注意力和
 同样的感受也体现在社区当下的演进方向上：多订阅模式聚合、agent 上云、daemon 持久化、personal agent，还有像 Multica 这样在远端设备上注入上下文、让团队围绕共享的看板、任务乃至执行 agent 进行整体调度的方案（对多人多工程协作而言，这类方向确实好使），形态百花齐放，但就个人使用而言，实际效用往往未必如预期。或许带有我个人的使用偏好，我觉得与其把精力花在打通多少个订阅、维护哪套调度上，不如只保留极少数负责对话的入口——所有上下文与交流都聚在一个托管的对话模型里，由它去调用子模型、CLI 或 MCP 执行具体工作。
 
 头部模型的判断力虽有差异，但大多已能自主判断，主动性也可以通过 supervisor 之类的机制去追溯。以前重度用过 Grok Bot、pi-agent，最近切到 Antigravity，底层逻辑其实相通：CLI 与 MCP 已经把调用层打平了，换哪个 harness 都能跑通；试过不少订阅聚合与云端控制工具之后，最后发现只要有一台云端设备能连上本地电脑便已足够。多模型调度与多订阅聚合在现阶段确是刚需，也能打磨出不少产品能力，但本质上仍是容易被替换的过渡形态，并不值得置换人的注意力。当 AI 已经能接管绝大部分执行工作时，真正需要聚焦的，不是如何管理调度，而是讲清楚自己要什么、要做什么。
+
+这一趋势在社区里已有更激进的推演。Matt McDonagh 在 [Software Engineering in 2027](https://x.com/McDonaghMatthew/status/2136821054131646796) 中勾勒了一幅 2027 年的工程图景：代码生成趋近零成本，人类注意力成为最紧的瓶颈；逐行人工 PR 审查让位于自动化灰度与回滚，prompt 与 context engineering 只是过渡，工程师的核心转向 **Outcome Engineering（结果工程）**——负责定义可验证的目标、基础设施级的硬边界与取舍优先级，再把执行交给云端常驻 agent、确定性验证流水线（verification harness）与去界面化的 CLI/API，最终以算力预算替代人头扩张。其中不少判断与我高度共振——聚焦目的与边界、CLI/API 打平底层、小团队配高算力；但把这套“自主云端工厂”放回现实，前沿社区的推演与成熟组织的日常之间，依然隔着不小的温差。
 
 相比之下，企业侧的演化要慢得多，也重得多。组织存在结构性重力，AI 在安全权限上又有着硬边界；涉及资产管理与信息安全时，往往需要私有化部署，与大模型厂商隔离数据、禁止用于共享训练。与此同时，今年企业端一个很明显的变化，是从前期积极投入“无限算力”，转为发现算力成本在现有组织架构下并未带来相应的收益与提速，开始进入收敛状态。但在焦虑之外，真正浮出水面的变化是算力的聚焦——谁能调度算力，谁才能真正把东西做出来。
 
@@ -131,4 +134,5 @@ relatedQueries: ["离开大厂后的 AI 实践与反思", "AI 时代注意力和
 8. Zhiyang Liu & Rui Zheng, [The Big Sleep Theory: When to Sleep in the Era of AI?](https://arxiv.org/abs/2612.38354) (arXiv:2612.38354, December 2026).
 9. Walden Yan / Cognition AI, [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025).
 10. Richard S. Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019).
-11. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).
+11. Matt McDonagh, [Software Engineering in 2027](https://x.com/McDonaghMatthew/status/2136821054131646796) (X Article, December 2026).
+12. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).

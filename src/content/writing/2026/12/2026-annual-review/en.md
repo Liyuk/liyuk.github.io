@@ -16,6 +16,7 @@ citationUrls:
   - https://arxiv.org/abs/2612.38354
   - https://cognition.com/blog/dont-build-multi-agents
   - http://www.incompleteideas.net/IncIdeas/BitterLesson.html
+  - https://x.com/McDonaghMatthew/status/2136821054131646796
   - https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
 primaryQuery: "personal year-end reflection AI era"
 searchIntent: essay
@@ -57,6 +58,8 @@ A concrete example is today's crowded landscape of collaboration and memory arch
 The same pattern shows up in where the community is heading right now: multi-subscription aggregation, cloud agents, persistent daemons, personal agents, and shared workspaces like Multica—which inject context on remote machines so teams can coordinate around shared Kanban boards, tasks, and executing agents. For multi-person, multi-project engineering, approaches like Multica genuinely work well. From an individual's perspective, though, the proliferation often falls short of the hype. Perhaps this reflects my own bias, but rather than spending energy wiring together multiple subscriptions and orchestration layers, I'd rather keep just a handful of conversational entry points: all context and dialogue live inside one hosted model, which then dispatches sub-models, CLIs, or MCP servers to do the actual execution.
 
 Top models still vary in judgment, yet most can now reason autonomously, and proactiveness can be traced through supervisor-style mechanisms. I used Grok Bot and pi-agent heavily before switching recently to Antigravity, and the underlying logic is the same: CLI and MCP have flattened the execution layer enough that swapping harnesses barely breaks anything. After trying plenty of subscription aggregators and cloud-control apps, I found that one cloud machine connected to my local computer is enough. Multi-model routing and subscription pooling are real needs today and leave room to polish good products, yet they remain easily replaceable, transitional shapes—not worth trading human attention for. Once AI handles most execution, the real job isn't managing dispatch; it's articulating clearly what you want and why.
+
+Parts of the community push this trajectory even further. In [Software Engineering in 2027](https://x.com/McDonaghMatthew/status/2136821054131646796), Matt McDonagh sketches an aggressive vision of engineering: code generation racing toward zero marginal cost while human attention becomes the tightest bottleneck; line-by-line PR review giving way to automated canaries and rollbacks; prompt and context engineering fading as transitional habits while engineers shift to **outcome engineering**—defining testable outcomes, infrastructure-level guardrails, and explicit tie-breakers, then leaving execution to always-on cloud agents, deterministic verification harnesses, and headless CLIs and APIs, with inference budgets replacing headcount. Much of that resonates strongly with my own view—focusing on purpose and boundaries, CLIs and APIs flattening the execution layer, and small teams backed by compute. Yet between that autonomous cloud-factory vision and day-to-day reality inside mature organizations, a wide gap still remains.
 
 By contrast, enterprise adoption is far slower and heavier. Organizations carry structural gravity, and AI hits hard boundaries around security and permissions. Asset governance and information security frequently demand private deployments, isolating company data from model vendors and forbidding shared training. Meanwhile, a clear enterprise shift this year has been moving from aggressively funding "unlimited compute" toward dialing it back after realizing that compute spend, inside existing org structures, hasn't delivered proportional gains or speed. Beneath the anxiety, the real change surfacing is the concentration of compute: whoever can actually direct compute is who gets things built.
 
@@ -132,4 +135,5 @@ Before we get there, we still have a long stretch ahead of us: solving real-worl
 8. Zhiyang Liu & Rui Zheng, [The Big Sleep Theory: When to Sleep in the Era of AI?](https://arxiv.org/abs/2612.38354) (arXiv:2612.38354, December 2026).
 9. Walden Yan / Cognition AI, [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025).
 10. Richard S. Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019).
-11. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).
+11. Matt McDonagh, [Software Engineering in 2027](https://x.com/McDonaghMatthew/status/2136821054131646796) (X Article, December 2026).
+12. Daniel Stenberg, [Death by a Thousand Slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/) (2025).
