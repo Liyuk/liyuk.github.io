@@ -24,7 +24,7 @@ When writing a `seoTitle`:
 
 ## Diagrams, flowcharts, and formulas: English labels, even in Chinese articles
 
-Mermaid diagrams and math formulas use English node labels and variable names, in both `zh.md` and `en.md` — this is already how every existing diagram and formula on the site is written (verified: zero Chinese characters inside any `mermaid` block or KaTeX expression across the content tree). Keep it that way:
+Mermaid diagrams and math formulas default to English node labels and variable names, in both `zh.md` and `en.md`. Run `npm run audit:editorial` to flag Chinese labels inside Mermaid blocks or KaTeX expressions for review:
 
 ```mermaid
 flowchart LR
@@ -68,12 +68,7 @@ Two constraints on how this shows up: the sequence belongs to the working proces
 
 ## AI-detection threshold
 
-When an AI-text detector is run on a piece, **5% or below** is the bar it must clear before the piece enters the finalize/publish flow (see `CONTRIBUTING.md` for the human-facing publish process this sits inside, and the relevant `agent/category-guides/*.md` for the drafting order that leads up to it). This is not a proofreading nicety — a measured score over the threshold sends the content back for revision, full stop.
-
-No detector is wired into this repository: nothing in `npm run publish:check` measures it, and no skill may report a percentage it did not actually measure (`.claude/skills/content-review`, `.claude/skills/humanize-writing`). So the pre-publish report must state which of two cases applies, and never leave it ambiguous:
-
-- **A detector was run** — name the tool and the date, give the score, and revise anything above 5% before finalizing.
-- **No detector was run** — say so plainly, and the qualitative AI-signal pass in `.claude/skills/content-review` carries this gate on its own judgment. An unrun check is reported as unrun, never as a pass.
+No automated detector is wired into this repository: routine reviews rely on the qualitative passes in `.claude/skills/humanize-writing` and `.claude/skills/content-review`, and no skill may report a percentage it did not actually measure. Whenever an external AI-text detector is run manually on a piece, **5% or below** is a hard bar before finalizing/publishing — name the tool and date, record the measured score, and revise anything above 5%. When no detector was run, note that briefly and proceed on qualitative judgment; never present an unrun check as a pass.
 
 Qualitative review assesses clarity, argument, fidelity, and the author's voice. A phrase, punctuation mark, sentence-length distribution, or detector score alone cannot establish authorship. Treat repeated framing and generic connective tissue as prompts to inspect the passage in context. Sentence-length uniformity alone is not a reason to revise; preserve deliberate cadence and structures carrying real information. `agent/writing-style.md` remains the voice reference, and `.claude/skills/humanize-writing` operationalizes this pass.
 

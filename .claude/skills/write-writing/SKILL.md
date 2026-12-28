@@ -121,17 +121,13 @@ When the topic involves a product, market, industry, or technical approach, use 
 
 ## Review passes before handoff
 
-Keep these judgments separate and run them in this order:
+Keep drafting-stage checks distinct from downstream cleanup and publication review:
 
 1. **Material pass** — Is the piece grounded in the author's actual experience, source material, or clearly labeled evidence? Are missing facts marked rather than invented?
 2. **Developmental pass** — Is the reader situation legible? Does the contradiction, mechanism, example, or evidence actually earn the claim? Is the order doing useful work? Fix the thesis, scope, or structure before polishing sentences.
-3. **Voice pass** — Preserve the author's native rhythm, visible thinking, personal anchors, uncertainty, and productive irregularity. Use `.claude/skills/humanize-writing` for this pass on an existing draft.
-4. **Line pass** — Only after the argument survives, improve clarity, verbs, transitions, paragraph rhythm, terminology, and unnecessary repetition. Do not make every sentence equally polished or symmetrical.
-5. **Fact and risk pass** — Recheck citations, dates, numbers, code/project status, privacy/de-identification, and claims that could be mistaken for firsthand fact. The final human judgment remains with `.claude/skills/content-review`.
+3. **Claim and source verification** — Before handing off, verify every factual claim, statistic, attributed statement, historical claim, and causal assertion against repository evidence or the strongest direct external source (`verified`, `unverified`, `unsupported`, or `overstated`). Replace vague attributions (“studies show”, “experts say”) with named sources or narrow the wording. `citationUrls` should hold usable direct sources, not search-result pages.
 
-For the evidence pass, extract claims before trying to polish them. For each factual claim, statistic, attributed statement, historical claim, or causal assertion, record its location, exact wording, source, and verdict: `verified`, `unverified`, `unsupported`, or `overstated`. Check the article and repository evidence first, then the strongest original external source available. Flag vague attributions such as “studies show” and “experts say”; name the source or weaken/cut the claim. Check source diversity, recency, cherry-picking, and whether the source supports the exact strength of the sentence. `citationUrls` should contain usable direct sources, not merely search-result pages.
-
-For the final mechanical pass, inspect the whole piece rather than hunting isolated forbidden words. Look for vague pronoun openers, formulaic transitions, consultant language, false drama fragments, artificial triads, forced symmetry, repeated thesis statements, hidden lists, question-and-answer hooks, paragraph-closing definitions, catalog/system-tour prose, one controlling metaphor used too often, and sentences that have been split only to appear punchy. Treat these as flags for judgment, not proof of AI authorship. Do not remove a natural phrase merely because it matches a watchlist.
+Do not duplicate downstream calibration or publication gates here. Hand off to `.claude/skills/humanize-writing` (which runs `.claude/skills/shuorenhua` as needed) for voice calibration and Chinese AI-pattern cleanup, `.claude/skills/xinda-ya-translation` for English translation, and `.claude/skills/content-review` for the final pre-publish go/no-go and public-risk check.
 
 ## Editorial memory and session feedback
 
@@ -151,9 +147,9 @@ Cap proposed lessons at the few with the highest leverage, quote the concrete fr
 
 Before calling a Chinese draft complete, verify the appropriate conditions rather than using length or polish as a proxy:
 
-- **essay** — a real observation or question, a clear but appropriately bounded judgment, concrete support, and an ending that matches the material;
-- **note** — a useful focused observation or unresolved question, with its uncertainty and scope visible;
-- **case-study** — a clearly separated account of what is observed/implemented, what is proposed, the relevant alternatives and trade-offs, and the remaining risks or decisions;
+- **essay** — a real observation or question, a clear but appropriately bounded judgment, concrete support, and an ending that matches the material; for analytical essays over ~4,000 字, decide whether 2–4 plain-voice `takeaways` help readers scan core judgments first;
+- **note** — a useful focused observation or unresolved question (~500–1,500 字), with its uncertainty and scope visible; use this form when an idea does not earn essay length;
+- **case-study** — a clearly separated account of what is observed/implemented, what is proposed, the relevant alternatives and trade-offs, and the remaining risks or decisions; include 2–4 frontmatter `takeaways` when over ~4,000 字;
 - **all types** — valid frontmatter, registered tags/column, citations for external claims, no invented personal material, and no publication-state changes made by this skill.
 
 If an English sibling is needed, do not translate a Chinese draft that is still changing. Handoff follows the repository sequence: `humanize-writing` → `agent/translation-spec.md` / `.claude/skills/xinda-ya-translation` → `.claude/skills/content-review`. This skill does not certify publication readiness and never flips `draft: true` to `false`.

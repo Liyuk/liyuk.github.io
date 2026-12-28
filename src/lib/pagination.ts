@@ -8,6 +8,8 @@
 // URL has no `/page/1/` suffix.
 
 export const PAGE_SIZE = 20;
+// Keep Projects Showcase paginated at 20 cards per page so the grid stays scannable.
+export const PROJECTS_PAGE_SIZE = 20;
 
 export interface PageSlice<T> {
   items: T[];

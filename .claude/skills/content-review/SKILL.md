@@ -5,7 +5,7 @@ description: Use as the final pre-publish gate for any src/content/ entry, right
 
 # Content review (pre-publish gate)
 
-`npm run publish:check` verifies what a script can verify: schema, bilingual metadata consistency, image references, column order, tests, build, SEO, and internal links. It also runs `audit:content`'s pattern-based checks (secret-shaped strings, `localhost` examples, tag registry, translation-status combinations). This skill covers everything that check deliberately leaves to human judgment — it does not replace `publish:check`, it runs alongside it, and both must be clean before publish.
+`npm run publish:check` verifies what a script can verify: schema, bilingual metadata consistency, image references, column order, tests, build, SEO, and internal links. It also runs `audit:content`'s pattern-based checks (secret-shaped strings, `localhost` examples, tag registry, translation-status combinations). Optionally run `npm run audit:editorial -- --slug <slug>` as an advisory pre-review check for Mermaid/KaTeX English labels, bilingual structural parity, length floors, and dimensional-wall phrases. This skill covers everything scripts deliberately leave to human judgment — it does not replace `publish:check`, it runs alongside it, and both must be clean before publish.
 
 ## Sequence
 
@@ -29,7 +29,7 @@ Read the article as its intended reader, temporarily setting aside the author's 
 - What can a reader judge, decide, or do differently afterward — what is the practical takeaway, if any?
 - Which example, criterion, procedure, or boundary makes that takeaway usable rather than merely agreeable?
 
-If the answers are vague, interchangeable with a generic article on the same topic, or amount only to “认同一个观点,” the gate is **no-go**. Report the material, scope, examples, or ending that requires revision before publication. A literary or exploratory piece may have an open question instead of an instruction, but it still needs a specific reader consequence.
+If the answers are vague, interchangeable with a generic article on the same topic, or amount only to “认同一个观点,” the gate is **no-go**. Report the material, scope, examples, or ending that requires revision before publication. A literary or exploratory piece may have an open question instead of an instruction, but it still needs a specific reader consequence. For analytical entries over ~4,000 字, verify that frontmatter `takeaways` (if present) faithfully reflect the body without generic AI summary fluff, or recommend adding 2–4 concise `takeaways` when a busy reader cannot quickly extract the core judgments.
 
 ### 4. Distinctiveness pass
 

@@ -4,17 +4,20 @@ import { getCollection } from 'astro:content';
 import { publishedIn } from '../lib/content-model.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeEntry from '../components/HomeEntry.astro';
-import { getColumn, getColumnEntries, getIndexableTags, startGroups } from '../lib/taxonomy.ts';
+import { getColumn, getColumnEntries, startGroups } from '../lib/taxonomy.ts';
 import { getColumnCollections } from '../lib/content-query.ts';
-import { columnUrl, entryUrl } from '../lib/content-paths.ts';
+import { contentUrl, columnUrl, entryUrl } from '../lib/content-paths.ts';
 import RssSubscribe from '../components/RssSubscribe.astro';
 import { i18n } from '../i18n/index.mjs';
-import { sortByCreatedAt, sortByLastUpdatedAt } from '../lib/timeline.ts';
+import { lastUpdatedDate, sortByCreatedAt, sortByLastUpdatedAt } from '../lib/timeline.ts';
+import { formatFullDate, isoDate } from '../lib/format-dates.ts';
+import { getProjectPreview, getProjectWebsiteLabel, groupProjects } from '../lib/project-meta.ts';
 import { site } from '../data/site.mjs';
 
 const HOME_POSTS = 5;
 const HOME_PROJECTS = 3;
 const HOME_RESEARCH = 3;
+const HOME_CONSULTING = 3;
 // Reading-path panel: the first paths of each group stay visible; the rest fold
 // into a native <details>, which keeps the first screen quiet.
 const PANEL_VISIBLE = 3;
@@ -24,11 +27,14 @@ const published = publishedIn(locale);
 const writing = sortByCreatedAt(await getCollection('writing', published));
 const latest = writing.slice(0, HOME_POSTS);
 const allProjects = sortByLastUpdatedAt(await getCollection('project', published));
-const projects = allProjects.slice(0, HOME_PROJECTS);
+const groupedProjects = groupProjects(allProjects);
+const projects = groupedProjects.primaryProjects
+  .slice()
+  .sort((a, b) => lastUpdatedDate(b.entry).valueOf() - lastUpdatedDate(a.entry).valueOf())
+  .slice(0, HOME_PROJECTS);
 const allResearch = sortByCreatedAt(await getCollection('research', published));
 const research = allResearch.slice(0, HOME_RESEARCH);
-const galleries = await getCollection('gallery', published);
-const indexableTags = getIndexableTags([...writing, ...allResearch, ...allProjects, ...galleries]).map(({ slug }) => slug);
+const recentConsulting = sortByCreatedAt(await getCollection('consulting', published)).slice(0, HOME_CONSULTING);
 const ui = i18n(locale);
 const copy = ui.page.home;
 const ux = ui.ux;
@@ -191,38 +197,84 @@ const heroGeometries = (['wide', 'narrow'] as const).map((key) => ({ key, layout
   </section>
   </div>
 
-  <section class="section shell start-callout home-start" aria-labelledby="start-heading">
-    <div class="section-label"><h2 id="start-heading">{copy.start.title}</h2><a href={path('/columns/')}>{copy.start.link} <span aria-hidden="true">→</span></a></div>
-    <p class="section-note">{copy.start.description}</p>
-  </section>
-
   <section class="section shell home-list-section" aria-labelledby="writing-heading" data-home-section="writing">
     <div class="section-label"><h2 id="writing-heading">{ux.homeSections.writing}</h2><span class="mono">{writing.length}</span><a href={path('/writing/')}>{copy.writing.link} <span aria-hidden="true">→</span></a></div>
     <div class="entry-list">
-      {latest.length ? latest.map((entry) => <HomeEntry entry={entry} locale={locale} indexableTags={indexableTags} />) : <p>{copy.writing.empty}</p>}
+      {latest.length ? latest.map((entry) => <HomeEntry entry={entry} locale={locale} />) : <p>{copy.writing.empty}</p>}
     </div>
     <RssSubscribe locale={locale} />
   </section>
 
   <section class="section shell home-project-section home-list-section" aria-labelledby="projects-heading" data-home-section="projects">
-    <div class="section-label"><h2 id="projects-heading">{ux.homeSections.projects}</h2><span class="mono">{allProjects.length}</span><a href={path('/projects/')}>{copy.projects.link} <span aria-hidden="true">→</span></a></div>
-    <div class="entry-list">
-      {projects.length ? projects.map((entry) => <HomeEntry entry={entry} locale={locale} indexableTags={indexableTags} />) : <p>{copy.projects.empty}</p>}
-    </div>
+    <div class="section-label"><h2 id="projects-heading">{ux.homeSections.projects}</h2><span class="mono">{groupedProjects.summary.totalProjects}</span><a href={path('/projects/')}>{copy.projects.link} <span aria-hidden="true">→</span></a></div>
+    {projects.length ? (
+      <div class="home-project-grid">
+        {projects.map((item) => {
+          const entry = item.entry;
+          const preview = getProjectPreview(entry);
+          const date = lastUpdatedDate(entry);
+          const label = entry.data.updatedAt ? ui.entry.updatedAt : ui.entry.publishedAt;
+          const websiteLabel = entry.data.websiteUrl ? getProjectWebsiteLabel(entry.data.websiteUrl, locale) : undefined;
+          return (
+            <article class="entry-card home-project-card">
+              {preview && (
+                <div class:list={['project-card-media', { 'is-diagram': preview.isSvg }]}>
+                  <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="eager" decoding="async" />
+                </div>
+              )}
+              <div class="project-card-body">
+                <div class="project-card-meta">
+                  <span class="project-status-badge mono"><span class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]} aria-hidden="true"></span>{copy.projects.status[entry.data.status]}</span>
+                  <time class="mono" datetime={isoDate(date)} title={`${label} ${formatFullDate(date, locale)}`}>{isoDate(date)}</time>
+                </div>
+                <h3><a class="project-card-link" href={contentUrl('projects', entry.id, locale)}>{entry.data.title}</a></h3>
+                <p class="project-card-desc">{entry.data.description}</p>
+                {(entry.data.websiteUrl || entry.data.repositoryUrl) && (
+                  <div class="project-card-actions">
+                    {entry.data.websiteUrl && (
+                      <a class="project-action-link is-website" href={entry.data.websiteUrl} target="_blank" rel="noopener noreferrer">{websiteLabel} <span aria-hidden="true">↗</span><span class="visually-hidden"> — {entry.data.title}</span></a>
+                    )}
+                    {entry.data.repositoryUrl && (
+                      <a class="project-action-link" href={entry.data.repositoryUrl} target="_blank" rel="noopener noreferrer">{ui.page.projects.github} <span aria-hidden="true">↗</span><span class="visually-hidden"> — {entry.data.title}</span></a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    ) : <p>{copy.projects.empty}</p>}
   </section>
 
   <section class="section shell home-list-section" aria-labelledby="research-heading" data-home-section="research">
     <div class="section-label"><h2 id="research-heading">{ux.homeSections.research}</h2><span class="mono">{allResearch.length}</span><a href={path('/research/')}>{copy.research.link} <span aria-hidden="true">→</span></a></div>
     <div class="entry-list">
-      {research.length ? research.map((entry) => <HomeEntry entry={entry} locale={locale} indexableTags={indexableTags} />) : <p>{copy.research.empty}</p>}
+      {research.length ? research.map((entry) => <HomeEntry entry={entry} locale={locale} />) : <p>{copy.research.empty}</p>}
     </div>
   </section>
 
   <section class="section shell home-consulting" aria-labelledby="consulting-heading">
-    <a class="home-consulting-card" href={path('/consulting/')}>
-      <h2 id="consulting-heading">{copy.consulting.title}</h2>
-      <p>{copy.consulting.description}</p>
-      <span class="home-consulting-cta">{copy.consulting.link} <span aria-hidden="true">→</span></span>
-    </a>
+    <div class="home-consulting-card">
+      <div class="home-consulting-head">
+        <div class="home-consulting-copy">
+          <h2 id="consulting-heading">{copy.consulting.title}</h2>
+          <p>{copy.consulting.description}</p>
+        </div>
+        <a class="home-consulting-cta" href={path('/consulting/')}>{copy.consulting.link} <span aria-hidden="true">→</span></a>
+      </div>
+      {recentConsulting.length > 0 && (
+        <ul class="home-consulting-cases">
+          {recentConsulting.map((entry) => (
+            <li>
+              <a href={entryUrl(entry, locale)}>
+                <span class="home-consulting-case-title">{entry.data.title}</span>
+                <time class="mono" datetime={isoDate(entry.data.createdAt)}>{isoDate(entry.data.createdAt)}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   </section>
 </BaseLayout>

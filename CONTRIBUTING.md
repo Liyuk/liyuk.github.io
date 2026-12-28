@@ -30,7 +30,7 @@ Draft preview is deliberately limited to real detail entries in development. Dra
 
 ## Content workflow
 
-Use `npm run new:post` for writing, research, consulting, or projects and `npm run new:gallery` for galleries. New entries start as `draft: true`. Before drafting, read the relevant `agent/category-guides/*.md` and the matching `write-*` skill in `.claude/skills/`; every coding agent uses the same project-local skill procedure.
+Use `npm run new:post` for writing, research, consulting, or projects and `npm run new:gallery` for galleries. New entries start as `draft: true`. Use `npm run new:en -- <slug>` to scaffold the mechanical `en.md` frontmatter from a Chinese draft, and `npm run audit:editorial -- --slug <slug>` as an optional advisory diagnostic before review. Before drafting, read the relevant `agent/category-guides/*.md` and the matching `write-*` skill in `.claude/skills/`; every coding agent uses the same project-local skill procedure.
 
 The creator asks for each entry's primary reader query, intent, and up to five related queries. Use actual site queries from Search Console where relevant; trends are candidate signals and must fit the site's expertise and a useful answer. Localize these phrases naturally in `en.md`. The publish command blocks a draft that lacks valid primary query and intent. During review, verify the content answers them without stuffing terms. After publication, `npm run seo:signals` refreshes local GSC data and `npm run seo:match` produces a page/query coverage report under ignored `artifacts/seo/`.
 
@@ -49,7 +49,7 @@ Before an editor changes `draft: true` to `false`, confirm:
 - column entries have a registered slug and unique positive order; article type and reading time help readers choose what to read next;
 - image paths resolve and every meaningful image has appropriate alt text;
 - locale filenames, frontmatter, `translationKey`, and translation status pass `npm run audit:content`; Chinese source files are `original`, published English files are `reviewed`, and `translationStatus: draft` is reserved for unpublished English work;
-- published writing, projects, and galleries have their required English sibling; research fallback is only for English detail pages, not English archives or RSS;
+- published writing, consulting, projects, and galleries have their required English sibling; research fallback is only for English detail pages, not English archives or RSS;
 - public wording contains no secret, private contact detail, unreviewed local URL, or unpublished material;
 - `.claude/skills/content-review` (or an equivalent manual pass) has been run and its public-risk and category-fit findings addressed;
 - the matching writing skill has been run, followed by content-review's separate AI-signal pass, author's-voice pass, dimensional-wall pass (no unnecessary exposure of the writing/AI/review process), reader-value pass (what a reader can learn, judge, or do), and distinctiveness pass (what non-generic, specifically owned contribution the piece makes); the final report is an explicit `GO`;
@@ -86,7 +86,7 @@ This table is the canonical verification matrix (`agent/architecture.md` points 
 
 Pull requests run verification only, and a superseded pull-request run is cancelled. Master verification is not cancelled while it is running; the workflow's pending-run policy has a separate concurrency limit, documented with the workflow and tested before changing notification behavior.
 
-A successful `master` verification uploads the built site; the `deploy` job publishes that exact artifact to Cloudflare Pages with Wrangler, and `notify` runs only after deployment succeeds. Cloudflare Pages automatic production deployments must be disabled to avoid publishing an unverified parallel build; Git integration can remain enabled for previews. Configure the GitHub Actions secret `CLOUDFLARE_API_TOKEN` with Pages deployment permission, repository variables `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_PAGES_PROJECT`, and the `BUTTONDOWN_API_KEY` secret. Configure the Pages runtime secret `GEMINI_API_KEY` in both Production and Preview environments for the site assistant. Local `npm run notify:buttondown` is dry-run by default; `--apply` requires explicit owner authorization.
+A successful `master` verification uploads the built site; the `deploy` job publishes that exact artifact to Cloudflare Pages with Wrangler, and `notify` runs only after deployment succeeds. Cloudflare Pages automatic production deployments must be disabled to avoid publishing an unverified parallel build; Git integration can remain enabled for previews. Configure the GitHub Actions secret `CLOUDFLARE_API_TOKEN` with Cloudflare Pages Edit, Vectorize Edit, and Workers AI Read permissions, repository variables `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_PAGES_PROJECT`, and the `BUTTONDOWN_API_KEY` secret. Configure the Pages runtime secret `GEMINI_API_KEY` in both Production and Preview environments for the site assistant. Local `npm run notify:buttondown` is dry-run by default; `--apply` requires explicit owner authorization.
 
 ## Safety boundaries
 

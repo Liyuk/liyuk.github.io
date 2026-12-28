@@ -9,6 +9,10 @@ publishedAt: 2018-05-19
 updatedAt: 2026-08-15
 status: archived
 repositoryUrl: https://github.com/weNKers/OurBook
+hero:
+  src: /images/projects/ourbook/homepage.webp
+  alt: "Homepage screenshot of OurBook (wenkers.cn), showing the project title, reading entry, and three summary cards for the Nankai alumni archive."
+  caption: "Homepage of www.wenkers.cn, the static public-interest archive preserving 400+ student essays across 66 universities."
 tags: [education, public-good, vuepress, static-site, community]
 primaryQuery: "ourbook real university experiences for gaokao applicants"
 searchIntent: project
@@ -17,6 +21,8 @@ relatedQueries:
   - "gaokao application information beyond rankings"
   - "college admissions market 2011 to 2026"
   - "public interest project student university reviews"
+websiteUrl: https://www.wenkers.cn
+highlight: "2018 campus open-source project"
 ---
 
 [View OurBook on GitHub ↗](https://github.com/weNKers/OurBook) · [www.wenkers.cn ↗](https://www.wenkers.cn)

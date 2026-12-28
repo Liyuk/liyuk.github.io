@@ -15,9 +15,11 @@ const ROOT_FILES = [
 const ROOT_DIRECTORIES = ['.github/workflows'];
 const SCRIPT_PREFIXES = [
   'audit-content.mjs',
+  'audit-editorial.mjs',
   'audit-links.mjs',
   'audit-seo.mjs',
   'format-project-files.mjs',
+  'new-en.mjs',
   'publish-check.mjs',
   'run-browser-checks.mjs',
   'run-dev-browser-checks.mjs',
@@ -25,8 +27,11 @@ const SCRIPT_PREFIXES = [
 const TEST_PREFIXES = [
   'a11y-smoke.mjs',
   'content-audit.test.mjs',
+  'docs-integrity.test.mjs',
   'draft-smoke.mjs',
+  'editorial-audit.test.mjs',
   'link-audit.test.mjs',
+  'new-en.test.mjs',
   'publish-check.test.mjs',
   'seo-audit.test.mjs',
 ];

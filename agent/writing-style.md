@@ -99,6 +99,12 @@ A piece's `type` (see `agent/category-guides/writing.md`) sets a floor, not a ta
 
 Archive-preservation pieces, travel/personal notes, project README-style pages, and tool templates are exempt — judge those by whether they're clear and honest, not by a word count.
 
+## Reading rhythm and long-form scannability
+
+Avoid publishing a wall of 10,000-word essays back to back. Alternate deep analytical pieces with shorter field notes (`type: note`, ~500–1,500 字 — one concrete observation, friction, or sharp distinction) so returning readers always have quick entries alongside deep dives.
+
+For analytical long-form entries (`>= ~4,000 字` in `writing`, `research`, `projects`, or `consulting`), add 2–4 frontmatter `takeaways` summarizing the core judgments and boundaries in plain author voice — never promotional copy or generic summary fluff. That lets a busy reader grasp the conclusion in 30 seconds before committing to a 15–30 minute read. Personal, reflective, or literary pieces stay exempt.
+
 ## Mode selection
 
 Before drafting or revising, identify the requested mode:

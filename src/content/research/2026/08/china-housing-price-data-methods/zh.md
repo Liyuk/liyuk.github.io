@@ -22,6 +22,7 @@ citationUrls:
   - "https://zjw.beijing.gov.cn/bjjs/fdcjy/wqht/fcsjtj/index.shtml"
   - "https://www.cirea.org.cn/content/4773"
   - "https://www.creprice.cn/report/bj.html"
+relatedProjects: [2026/11/china-housing-price-analysis]
 ---
 
 **版本：** 0.4（工作稿）

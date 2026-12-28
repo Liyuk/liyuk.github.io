@@ -17,6 +17,7 @@ primaryQuery: "DSH skin"
 searchIntent: project
 relatedQueries: [DSH Web chat skin, Feishu-style chat skin]
 translationKey: 2026/08/dsh-skin-chatlab
+highlight: "Open source · Multi-skin workbench"
 ---
 
 [View the project and installation guide on GitHub ↗](https://github.com/Liyuk/dsh-skin-chatlab)

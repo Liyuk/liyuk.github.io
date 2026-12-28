@@ -12,6 +12,10 @@ const searchMetadata = {
   searchIntent: z.enum(SEARCH_INTENTS).optional(),
   relatedQueries: z.array(z.string().trim().min(2).max(120)).max(5).optional(),
 };
+// Optional 2–4 line scannable summary shown before the body on long-form entries.
+const takeawaysField = {
+  takeaways: z.array(z.string().trim().min(8).max(240)).min(2).max(4).optional(),
+};
 
 const writing = defineCollection({
   loader: glob({ base: './src/content/writing', pattern: '**/*.{md,mdx}' }),
@@ -32,6 +36,7 @@ const writing = defineCollection({
     citationUrls: z.array(z.string().url()).default([]),
     column: z.object({ slug: z.string(), order: z.number().int().positive() }).optional(),
     translationKey: z.string().optional(),
+    ...takeawaysField,
     ...searchMetadata,
   }).strict(),
 });
@@ -55,6 +60,7 @@ const consulting = defineCollection({
     citationUrls: z.array(z.string().url()).default([]),
     column: z.object({ slug: z.string(), order: z.number().int().positive() }).optional(),
     translationKey: z.string().optional(),
+    ...takeawaysField,
     ...searchMetadata,
   }).strict(),
 });
@@ -71,7 +77,10 @@ const project = defineCollection({
     updatedAt: contentDate.optional(),
     status: z.enum(['active', 'maintained', 'archived']),
     repositoryUrl: z.string().url().optional(),
+    websiteUrl: z.string().url().optional(),
     paperUrl: z.string().url().optional(),
+    parentProject: z.string().optional(),
+    highlight: z.string().trim().min(2).max(60).optional(),
     support: z.boolean().default(false),
     hero: z.object({
       src: z.string().startsWith('/'),
@@ -89,7 +98,9 @@ const project = defineCollection({
       cover: z.string().startsWith('/').optional(),
     }).optional(),
     tags: z.array(z.string()).default([]),
+    relatedResearch: z.array(z.string()).default([]),
     translationKey: z.string().optional(),
+    ...takeawaysField,
     ...searchMetadata,
   }),
 });
@@ -113,8 +124,10 @@ const research = defineCollection({
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     citationUrls: z.array(z.string().url()).default([]),
+    relatedProjects: z.array(z.string()).default([]),
     column: z.object({ slug: z.string(), order: z.number().int().positive() }).optional(),
     translationKey: z.string().optional(),
+    ...takeawaysField,
     ...searchMetadata,
   }).refine((data) => data.repositoryUrl || data.paperUrl, {
     message: 'research 至少需要 repositoryUrl 或 paperUrl 中的一个。',

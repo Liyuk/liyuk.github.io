@@ -34,12 +34,11 @@ const moreWays = start.moreWays.items.map((item) => ({ ...item, url: getRelative
 ---
 
 <BaseLayout noindex={import.meta.env.DEV} title={`${copy.eyebrow} — ${ui.brand}`} description={copy.description} pageKind="collection" section="columns" seoPage="columns">
-  <section class="page-heading shell"><h1>{start.title[0]}<br />{start.title[1]}</h1><p>{start.description}</p></section>
+  <section class="page-heading columns-heading shell"><h1>{start.title[0]}<br />{start.title[1]}</h1><p>{start.description}</p></section>
 
   <div class="shell start-groups">
     <div class="start-intro">
       <p class="start-anchor"><span class="start-anchor-eyebrow">{start.anchor.eyebrow}</span><a href={anchorUrl}>{start.anchor.title} <span aria-hidden="true">→</span></a></p>
-      <p class="start-howto-copy">{start.howToRead}</p>
     </div>
 
     {groups.map((group) => (

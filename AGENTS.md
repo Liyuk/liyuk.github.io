@@ -58,7 +58,7 @@ A skill operationalizes a rule `agent/` already states. Where a skill and `agent
 
 - `title`, `description`, dates, tags, locale, translation status, and collection-specific fields must satisfy `src/content.config.ts`; do not relax schemas to accept malformed content.
 - Chinese is the source locale. Chinese source files use `translationStatus: original`; published English files use `translationStatus: reviewed`; only unpublished English files may use `translationStatus: draft`. `translationStatus: draft` is never a production publication state. `draft: true` is the only publication switch.
-- `writing`, `project`, and `gallery` require a matching English sibling before published Chinese content is accepted. `research` can use the documented detail-page Chinese fallback while translation is pending; this does **not** make Chinese entries appear in English archives, RSS, tags, or lists.
+- `writing`, `consulting`, `project`, and `gallery` require a matching English sibling before published Chinese content is accepted. `research` can use the documented detail-page Chinese fallback while translation is pending; this does **not** make Chinese entries appear in English archives, RSS, tags, or lists.
 - Shared bilingual metadata must stay consistent where `audit:content` requires it. Do not solve a failed translation audit by weakening the audit.
 
 ### Draft behavior

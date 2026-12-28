@@ -1,0 +1,21 @@
+---
+import { i18n } from '../i18n/index.mjs';
+
+interface Props {
+  takeaways?: string[];
+  locale?: string;
+  lang?: string;
+}
+
+const { takeaways = [], locale = Astro.currentLocale ?? 'zh-CN', lang } = Astro.props as Props;
+const ui = i18n(locale);
+---
+
+{takeaways.length > 0 && (
+  <aside class="article-takeaways" aria-label={ui.entry.takeawaysLabel} lang={lang}>
+    <p class="article-takeaways-label">{ui.entry.takeawaysLabel}</p>
+    <ul>
+      {takeaways.map((item) => <li>{item}</li>)}
+    </ul>
+  </aside>
+)}

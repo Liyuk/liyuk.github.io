@@ -126,7 +126,10 @@ export async function auditLinks({
     const raw = await readFile(file, 'utf8');
     for (const match of raw.matchAll(/\]\((\/[^\s)]+)\)/g)) {
       const href = match[1];
-      if (/^\/(?:writing|research|projects|photos)\//.test(href) && !href.startsWith('/en/')) {
+      if (
+        /^\/(?:writing|research|projects|consulting|photos|columns|tags)\//.test(href) &&
+        !href.startsWith('/en/')
+      ) {
         errors.push(
           `${path.relative(process.cwd(), file)}: 英文内容链接必须指向 /en/ 变体：${href}。`,
         );

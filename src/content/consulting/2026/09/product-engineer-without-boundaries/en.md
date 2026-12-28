@@ -98,4 +98,4 @@ He could take these questions to his manager: What outcome am I responsible for?
 
 If you are carrying work whose goal and authority are unclear, start with a specific event: what result someone wanted, what resources and constraints were in play, which decisions you could make, and where the work got stuck. A consultation cannot make organizational decisions for you, but it can help clarify the facts, options, and conditions for the next conversation.
 
-[Learn about consulting →](/consulting/)
+[Learn about consulting →](/en/consulting/)

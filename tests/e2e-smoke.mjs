@@ -30,7 +30,7 @@ try {
   const h1 = await page.textContent('h1');
   check('home has hero heading', h1.includes('烹饪指南') || h1.length > 0, h1);
   const homeSummary = await page.evaluate(() => {
-    const start = document.querySelector('.start-callout');
+    const reading = document.querySelector('.reading-panel');
     const writing = document.querySelector('[data-home-section="writing"]');
     const projects = document.querySelector('[data-home-section="projects"]');
     const research = document.querySelector('[data-home-section="research"]');
@@ -38,14 +38,14 @@ try {
     const follows = (first, next) => Boolean(first && next &&
       (first.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING));
     return {
-      order: follows(start, writing) && follows(writing, projects) && follows(projects, research) && follows(research, consulting),
+      order: follows(reading, writing) && follows(writing, projects) && follows(projects, research) && follows(research, consulting),
       writing: writing?.querySelectorAll('.entry-card').length,
       projects: projects?.querySelectorAll('.entry-card').length,
       research: research?.querySelectorAll('.entry-card').length,
       consultingCards: consulting?.querySelectorAll('.home-consulting-card').length,
       projectHref: projects?.querySelector('.entry-card h3 a')?.getAttribute('href'),
       researchHref: research?.querySelector('.entry-card h3 a')?.getAttribute('href'),
-      consultingHref: consulting?.querySelector('.home-consulting-card')?.getAttribute('href'),
+      consultingHref: consulting?.querySelector('.home-consulting-cta')?.getAttribute('href'),
     };
   });
   check('home sections follow reading, writing, projects, research, and consulting', homeSummary.order);
@@ -384,8 +384,47 @@ try {
   check('singleton gallery has no empty related section', await page.locator('.related-entries').count() === 0);
 
   await page.goto(`${BASE}/projects/`, { waitUntil: 'networkidle' });
+  const initialProjectCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  const projectsSummaryText = (await page.locator('.projects-summary').textContent()) ?? '';
+  check('projects index defaults to grid view', (await page.locator('#projects-collection').getAttribute('data-view')) === 'grid');
+  check('projects index paginates at 20 cards', initialProjectCards === 20 && (await page.locator('.pagination a[href="/projects/page/2/"]').count()) === 1, `cards=${initialProjectCards}`);
+  check('projects summary renders without revenue wording', projectsSummaryText.trim().length > 0 && !/(?:MRR|收益|收入|revenue)/i.test(projectsSummaryText), projectsSummaryText);
+  check('projects showcase exposes direct GitHub and website links',
+    (await page.locator('.project-card-actions a[href*="github.com"]').count()) > 0 &&
+    (await page.locator('.project-card-actions a.is-website').count()) > 0);
+  await page.locator('[data-projects-view="list"]').click();
+  check('projects view switches to list', (await page.locator('#projects-collection').getAttribute('data-view')) === 'list');
+  await page.reload({ waitUntil: 'networkidle' });
+  check('projects list view persists across reload', (await page.locator('#projects-collection').getAttribute('data-view')) === 'list');
+  await page.locator('[data-projects-view="grid"]').click();
   const workCards = await page.locator('.work-card').count();
   check('work (novel) cards render', workCards >= 2, `count=${workCards}`);
+  await page.goto(`${BASE}/projects/page/2/`, { waitUntil: 'networkidle' });
+  const page2InitialCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  await page.locator('[data-project-filter="archived"]').click();
+  const archivedCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  check('projects status filter narrows visible cards', archivedCards > 0 && archivedCards < page2InitialCards, `archived=${archivedCards} all=${page2InitialCards}`);
+  await page.locator('[data-project-filter="all"]').click();
+
+  await page.goto(`${BASE}/research/`, { waitUntil: 'networkidle' });
+  const totalResearchEntries = await page.locator('#research-list > .research-entry:not([hidden])').count();
+  check('research directory renders version-thread metadata', (await page.locator('.research-entry .version-thread').count()) > 0);
+  check('research directory filters out placeholder blog repo URLs',
+    (await page.locator('.research-meta-strip a[href="https://github.com/Liyuk/liyuk.github.io"]').count()) === 0);
+  await page.locator('[data-research-filter="housing-forecast"]').click();
+  const housingEntries = await page.locator('#research-list > .research-entry:not([hidden])').count();
+  check('research track filter narrows visible papers', housingEntries === 3 && housingEntries < totalResearchEntries, `housing=${housingEntries} all=${totalResearchEntries}`);
+  await page.locator('[data-research-filter="all"]').click();
+
+  await page.goto(`${BASE}/research/2026/08/canonloom-auditable-narrative-production/`, { waitUntil: 'networkidle' });
+  check('research detail renders abstract box', await page.locator('.paper-abstract').isVisible());
+  await page.locator('.paper-cite summary').click();
+  check('research detail expands citation block', (await page.locator('.paper-cite').getAttribute('open')) !== null && await page.locator('.paper-cite-pre').isVisible());
+  check('research detail links to paired project', (await page.locator('.article-links a[href="/projects/2026/08/canonloom/"]').count()) === 1);
+  check('research detail adds diagram expand controls', (await page.locator('.diagram-expand-btn').count()) > 0);
+  await page.locator('.diagram-expand-btn').first().click();
+  check('diagram expand button opens lightbox dialog', (await page.locator('[data-diagram-viewer][open]').count()) === 1);
+  await page.locator('[data-diagram-viewer-close]').click();
 
   // 7. en parity — same content, English UI shell
   await page.goto(`${BASE}/en/writing/`, { waitUntil: 'networkidle' });
@@ -404,6 +443,14 @@ try {
   await page.goto(`${BASE}/en/research/2026/08/canonloom-auditable-narrative-production/`, { waitUntil: 'networkidle' });
   const enResearchDate = await page.locator('.article-dates time').first().textContent();
   check('en research date has day', /[A-Z][a-z]+ \d+, \d{4}/.test(enResearchDate ?? ''), enResearchDate);
+
+  // 9b. Takeaways card on analytical long-form (zh + en) and exemption on reflective essays
+  await page.goto(`${BASE}/writing/2026/12/dsh-plugin-v01-to-v03-migration/`, { waitUntil: 'networkidle' });
+  check('zh long-form renders 结论先看 takeaways card', (await page.locator('.article-takeaways').isVisible()) && (await page.locator('.article-takeaways-label').textContent())?.trim() === '结论先看' && (await page.locator('.article-takeaways li').count()) === 3);
+  await page.goto(`${BASE}/en/writing/2026/12/dsh-plugin-v01-to-v03-migration/`, { waitUntil: 'networkidle' });
+  check('en long-form renders Key takeaways card', (await page.locator('.article-takeaways').isVisible()) && (await page.locator('.article-takeaways-label').textContent())?.trim() === 'Key takeaways' && (await page.locator('.article-takeaways li').count()) === 3);
+  await page.goto(`${BASE}/writing/2026/11/seeing-yourself-and-others/`, { waitUntil: 'networkidle' });
+  check('reflective essay omits takeaways card', (await page.locator('.article-takeaways').count()) === 0);
 
   // 10. Tags index + detail
   await page.goto(`${BASE}/tags/`, { waitUntil: 'networkidle' });
@@ -465,10 +512,10 @@ try {
     projects: await page.locator('[data-home-section="projects"] .entry-card').count(),
     research: await page.locator('[data-home-section="research"] .entry-card').count(),
     projectHref: await page.locator('[data-home-section="projects"] .entry-card h3 a').first().getAttribute('href'),
-    consultingHref: await page.locator('.home-consulting-card').getAttribute('href'),
+    consultingHref: await page.locator('.home-consulting-cta').getAttribute('href'),
   };
   check('English home shows localized recent content and collaboration links',
-    await page.locator('.start-callout a[href="/en/columns/"]').count() === 1 &&
+    await page.locator('.home-hero a[href="/en/columns/"]').count() === 1 &&
     englishHomeSections.writing === 5 && englishHomeSections.projects === 3 && englishHomeSections.research === 3 &&
     englishHomeSections.projectHref?.startsWith('/en/projects/') && englishHomeSections.consultingHref === '/en/consulting/',
     JSON.stringify(englishHomeSections));

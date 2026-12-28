@@ -16,6 +16,12 @@ relatedQueries:
   - "how to structure interview answers with examples"
   - "promotion preparation for engineers"
   - "hiring manager interview framework"
+websiteUrl: https://liyuk.github.io/interview-compass/
+highlight: "Open source · Bilingual web guide"
+hero:
+  src: /images/projects/interview-compass/home-en.webp
+  alt: "Interview Compass English homepage showing candidate and hiring entry points and role-based browsing."
+  caption: "English homepage of the live Interview Compass web guide."
 ---
 
 **Know the role. Show the evidence.**

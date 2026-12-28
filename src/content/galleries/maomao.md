@@ -14,8 +14,8 @@ images:
     src: /images/galleries/maomao/maomao-1.webp
     alt: 毛毛坐在椅子上，抬头看向镜头
     caption: 坐在椅子上抬头，像是在问你怎么才回来。
-    width: 1279
-    height: 1706
+    width: 1150
+    height: 1534
   - id: maomao-2
     src: /images/galleries/maomao/maomao-2.webp
     alt: 毛毛坐在椅子上抬头，注视着镜头方向

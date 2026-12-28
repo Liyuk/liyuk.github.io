@@ -16,13 +16,20 @@ const routes = [
   '/photos/',
   '/writing/2026/08/business-model-canvas/',
   '/en/writing/2026/08/business-model-canvas/',
+  '/projects/2026/12/home-ledger-harness/',
+  '/research/2026/08/canonloom-auditable-narrative-production/',
   '/photos/maomao/',
   '/columns/engineering-ai-judgment/',
 ];
 
 // Content-rich routes worth re-scanning at phone width, where wide tables and
 // diagrams actually start to scroll.
-const narrowRoutes = ['/writing/2026/08/business-model-canvas/', '/photos/maomao/'];
+const narrowRoutes = [
+  '/writing/2026/08/business-model-canvas/',
+  '/photos/maomao/',
+  '/projects/',
+  '/research/',
+];
 const results = { pass: 0, fail: 0, failures: [] };
 
 function check(name, condition, detail = '') {

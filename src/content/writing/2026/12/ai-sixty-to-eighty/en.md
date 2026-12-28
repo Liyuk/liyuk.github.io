@@ -28,6 +28,10 @@ relatedQueries:
   - "does domain expertise still matter with AI"
   - "how to improve judgment in the AI era"
   - "will AI eliminate middle management"
+takeaways:
+  - "AI quickly lifts a generalist to a 60/100 pseudo-expert level with plausible plans and code, but it does not raise your judgment or your bar for outcomes."
+  - "The remaining 20 points come from domain, industry, and organizational understanding earned in real production work, not from prompting in isolation."
+  - "Once everyone reaches 60/100 with AI, leverage concentrates in supply-and-demand dynamics, business models, organizational effectiveness, and information architecture."
 ---
 
 For the past three months I have used AI almost every day: writing code, building workflows, pushing all kinds of things forward. I really can build things much faster. Features that used to take me a long time to think through, like how to combine several design options or wire several nodes together, now come together after a few rounds with AI. AI also fills in some architectural details I could not handle on my own before.

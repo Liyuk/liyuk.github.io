@@ -15,6 +15,7 @@ tags: [technology, agent-systems, developer-productivity]
 primaryQuery: DSH 聊天皮肤
 searchIntent: project
 relatedQueries: [DSH skin, DSH Web 聊天界面]
+highlight: "开源 · 多皮肤工作台"
 ---
 
 [在 GitHub 查看项目与安装说明 ↗](https://github.com/Liyuk/dsh-skin-chatlab)

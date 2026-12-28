@@ -7,7 +7,7 @@ description: Use when drafting or reviewing Chinese content in src/content/ for 
 
 This is a source-voice calibration pass, not a word-swap pass and not a final copy-edit. Read `agent/writing-style.md` first. The default target is the author's 2024–2026 human-source voice: the way a person with real experience thinks aloud, notices a contradiction, changes direction, remembers a detail, and only gradually arrives at a usable frame.
 
-For Chinese AI-pattern cleanup, this project also installs `.claude/skills/shuorenhua/SKILL.md`. Use it as the second pass after voice calibration: it supplies scene detection, protected-span handling, fact/relationship preservation, and Chinese AI-pattern coverage. It supplements this skill; it does not replace the author's voice target below.
+For Chinese AI-pattern cleanup, this project also installs `.claude/skills/shuorenhua/SKILL.md`. Use it as the second pass after voice calibration: it supplies scene detection, protected-span handling, fact/relationship preservation, and Chinese AI-pattern coverage. It supplements this skill; it does not replace the author's voice target below. When loading `shuorenhua`, read `.claude/skills/shuorenhua/SKILL.md` plus only the specific `references/*.md` files relevant to the current scene or flagged pattern; do **not** load `.claude/skills/shuorenhua/evals/real-samples.md` during normal drafting or review runs (it is maintainer eval material only).
 
 Keep three layers separate:
 

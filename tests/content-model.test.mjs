@@ -208,8 +208,8 @@ test('columns have localized editorial copy, stable URLs, and preserve their dec
 });
 
 test('consulting columns have localized copy and support ordered entries', () => {
-  assert.equal(getColumn('career-management-growth', 'zh-CN').label, '职业路径与管理成长');
-  assert.equal(getColumn('career-management-growth', 'en').label, 'Career Paths & Management Growth');
+  assert.equal(getColumn('career-management-growth', 'zh-CN').label, '职业选择与求职');
+  assert.equal(getColumn('career-management-growth', 'en').label, 'Career Choices & Job Search');
   const later = { id: 'later', collection: 'consulting', data: { column: { slug: 'career-management-growth', order: 2 } } };
   const first = { id: 'first', collection: 'consulting', data: { column: { slug: 'career-management-growth', order: 1 } } };
   assert.deepEqual(getColumnEntries([later, first], 'career-management-growth'), [first, later]);
@@ -247,17 +247,19 @@ test('column pages replace the legacy albums model', async () => {
   assert.match(uiCopy, /seriesLabel/);
 });
 
-test('column reading metadata is visible in directory and article navigation', async () => {
+test('column reading metadata is visible in directory and entry cards while ColumnCard stays compact', async () => {
   const columnPage = await readFile(new URL('../src/pages/columns/[slug].astro', import.meta.url), 'utf8');
   const columnCard = await readFile(new URL('../src/components/ColumnCard.astro', import.meta.url), 'utf8');
   const entryCard = await readFile(new URL('../src/components/EntryCard.astro', import.meta.url), 'utf8');
 
   assert.match(columnPage, /readingMinutes/);
-  assert.match(columnCard, /readingMinutes/);
   assert.match(entryCard, /readingMinutes/);
   assert.match(entryCard, /entry\.data\.type/);
-  assert.match(columnCard, /colEntry\.data\.type|colEntry\.collection/);
   assert.match(columnPage, /entryType/);
+  assert.match(columnCard, /data-open="false"/);
+  assert.match(columnCard, /aria-expanded="false"/);
+  assert.doesNotMatch(columnCard, /readingMinutes/);
+  assert.doesNotMatch(columnCard, /column-card-meta/);
   assert.doesNotMatch(columnPage, /readingRole|reading\.role/);
   assert.doesNotMatch(columnCard, /readingRole|reading\.role/);
 });
@@ -396,7 +398,7 @@ test('homepage shows the requested recent content counts in reading order', asyn
   assert.match(page, /const HOME_POSTS = 5/);
   assert.match(page, /const HOME_PROJECTS = 3/);
   assert.match(page, /const HOME_RESEARCH = 3/);
-  assert.ok(page.indexOf('start-callout') < page.indexOf('data-home-section="writing"'));
+  assert.ok(page.indexOf('reading-panel') < page.indexOf('data-home-section="writing"'));
   assert.ok(page.indexOf('data-home-section="writing"') < page.indexOf('data-home-section="projects"'));
   assert.ok(page.indexOf('data-home-section="projects"') < page.indexOf('data-home-section="research"'));
   assert.ok(page.indexOf('data-home-section="research"') < page.indexOf('home-consulting'));

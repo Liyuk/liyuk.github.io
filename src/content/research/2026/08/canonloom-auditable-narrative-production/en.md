@@ -39,6 +39,7 @@ citationUrls:
   - "https://github.com/EdwardAThomson/NovelWriter"
   - "https://github.com/dylanhogg/gptauthor"
   - "https://github.com/jwynia/agent-skills"
+relatedProjects: [2026/08/canonloom]
 ---
 
 **Version:** CanonLoom 0.2.0 final

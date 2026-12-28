@@ -21,6 +21,7 @@ relatedQueries:
   - "聊天应用ui皮肤切换"
   - "飞书Slack企业微信皮肤对比"
   - "dsh web 皮肤系统"
+parentProject: 2026/08/dsh-skin-chatlab
 ---
 
 [在 GitHub 查看项目与安装说明 ↗](https://github.com/Liyuk/dsh-skin-chatlab)

@@ -21,6 +21,7 @@ relatedQueries:
   - "agent tool execution boundaries"
   - "ai code execution isolation"
   - "model approval workflow design"
+highlight: "Open source · Harness architecture study"
 ---
 
 [View the project and learning notes on GitHub ↗](https://github.com/Liyuk/claude-code-harness-study)
