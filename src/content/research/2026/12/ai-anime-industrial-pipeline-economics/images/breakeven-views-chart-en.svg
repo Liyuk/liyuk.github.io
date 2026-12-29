@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 5: Break-Even Views (V_BE) for a 100-Minute Commercial AI Comic Drama</title>
+  <desc id="desc">Horizontal bar chart comparing the industry folklore 50M-view line against six combinations of RPM, studio yield, and gross-revenue take (111M to 1.671B views), anchored to Douyin H1 hit rates.</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13.5px;fill:#526071}
+      .lbl{font-size:13.5px;fill:#1e293b;font-weight:600}
+      .val{font-size:13.5px;font-weight:700;fill:#0f172a}
+      .sm{font-size:11.5px;fill:#64748b}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">Figure 5: Break-Even Views (V_BE) Scenarios — 100-Min AI Comic Drama</text>
+  <text x="600" y="68" text-anchor="middle" class="sub">Model: C = ¥150,000 + ¥12,000 / Y_studio; V_BE = C ÷ [RPM_10K × (1 − a_rev)]</text>
+
+  <line x1="330" y1="100" x2="330" y2="410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="481" y1="100" x2="481" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="632" y1="100" x2="632" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="783" y1="100" x2="783" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="934" y1="100" x2="934" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="330" y="432" text-anchor="middle" class="sm">0</text>
+  <text x="481" y="432" text-anchor="middle" class="sm">100M</text>
+  <text x="632" y="432" text-anchor="middle" class="sm">200M</text>
+  <text x="783" y="432" text-anchor="middle" class="sm">300M</text>
+  <text x="934" y="432" text-anchor="middle" class="sm">400M</text>
+
+  <line x1="405.5" y1="98" x2="405.5" y2="412" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <rect x="336" y="88" width="138" height="22" rx="4" fill="#d1fae5"/>
+  <text x="405" y="103" text-anchor="middle" class="sm" style="fill:#065f46;font-weight:700">Folklore line: 50M</text>
+
+  <text x="316" y="142" text-anchor="end" class="lbl">¥30/10K · Y=70% · a=50%</text>
+  <rect x="330" y="122" width="168" height="28" rx="5" fill="#0ea5e9"/>
+  <text x="508" y="142" class="val">111M</text>
+
+  <text x="316" y="188" text-anchor="end" class="lbl">¥10/10K · Y=90% · a=0%</text>
+  <rect x="330" y="168" width="246" height="28" rx="5" fill="#2563eb"/>
+  <text x="586" y="188" class="val">163M</text>
+
+  <text x="316" y="234" text-anchor="end" class="lbl">¥10/10K · Y=70% · a=0%</text>
+  <rect x="330" y="214" width="252" height="28" rx="5" fill="#3b82f6"/>
+  <text x="592" y="234" class="val">167M</text>
+
+  <text x="316" y="280" text-anchor="end" class="lbl">¥30/10K · Y=70% · a=80%</text>
+  <rect x="330" y="260" width="421" height="28" rx="5" fill="#d97706"/>
+  <text x="761" y="280" class="val">279M</text>
+
+  <text x="316" y="326" text-anchor="end" class="lbl">¥5/10K · Y=70% · a=0%</text>
+  <rect x="330" y="306" width="504" height="28" rx="5" fill="#f59e0b"/>
+  <text x="844" y="326" class="val">334M</text>
+
+  <text x="316" y="372" text-anchor="end" class="lbl">¥5/10K · Y=70% · a=80%</text>
+  <rect x="330" y="352" width="660" height="28" rx="5" fill="#dc2626"/>
+  <path d="M895 346 L885 386 M907 346 L897 386" stroke="#ffffff" stroke-width="4"/>
+  <path d="M895 346 L885 386 M907 346 L897 386" stroke="#991b1b" stroke-width="1.5"/>
+  <text x="1002" y="372" class="val" style="fill:#dc2626">1.671B (break)</text>
+
+  <rect x="40" y="454" width="1120" height="62" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="600" y="481" text-anchor="middle" class="lbl" style="fill:#991b1b">Reality Check (2026H1 Douyin Native: 221.9K New AI Dramas · Media Tracking)</text>
+  <text x="600" y="503" text-anchor="middle" class="sm" style="fill:#7f1d1d">&gt;50M views: 1.3% (2,886)  |  &gt;100M: 0.5% (1,055)  |  Pure AI hit rate &lt;0.1%  |  93% &lt;1M/mo  |  Avg new title: 2.32M views</text>
+</svg>
