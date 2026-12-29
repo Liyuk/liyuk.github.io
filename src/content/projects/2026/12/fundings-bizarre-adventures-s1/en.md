@@ -9,7 +9,7 @@ repositoryUrl: https://www.tiktok.com/@where_isfunding
 workUrl: https://www.tiktok.com/@where_isfunding/video/7723903087458405662
 work:
   penName: Liyuk
-  platform: "TikTok / Instagram (@where_isfunding)"
+  platform: "YouTube / TikTok / Instagram (@where_isfunding)"
   status: "Season 1 complete (16 episodes)"
   cover: /images/projects/fundings-bizarre-adventures-s1/cover.webp
 draft: false
@@ -22,7 +22,7 @@ relatedQueries: ["AI cat anime short series", "where_isfunding anime", "seal-poi
 
 **Watch the 78-second full OP first**: [TikTok ↗](https://www.tiktok.com/@where_isfunding/video/7723903087458405662) · [Instagram ↗](https://www.instagram.com/p/DhciRt4tzfE/)
 
-**Series home (16 episodes)**: [TikTok @where_isfunding ↗](https://www.tiktok.com/@where_isfunding) · [Instagram ↗](https://www.instagram.com/where_isfunding/)
+**Series home (16 episodes)**: [YouTube @where_isfunding ↗](https://www.youtube.com/@where_isfunding) · [TikTok @where_isfunding ↗](https://www.tiktok.com/@where_isfunding) · [Instagram ↗](https://www.instagram.com/where_isfunding/)
 
 Season 1 is completely finished: one 78-second full OP plus 16 vertical episodes (`1080×1920`, 12.2 minutes total), rolling out weekly on `@where_isfunding`.
 

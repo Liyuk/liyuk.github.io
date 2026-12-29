@@ -23,8 +23,9 @@ export const site = {
   },
   // 毛毛的账号单独维护，避免混入站主的社交链接。
   maomaoSocial: {
-    instagram: 'https://www.instagram.com/where_isfunding/',
+    youtube: 'https://www.youtube.com/@where_isfunding',
     tiktok: 'https://www.tiktok.com/@where_isfunding',
+    instagram: 'https://www.instagram.com/where_isfunding/',
   },
   // 友链（/links 页）：常读、也愿意推荐的独立站点，按「开放互换」维护。
   // name/url 跨语言一致；description/descriptionEn 分别给中英文一句话介绍。
