@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 796" width="1520" height="796">
+<rect x="0" y="0" width="1520" height="796" fill="#FFFFFF"/>
+<rect x="20" y="20" width="1480" height="756" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="44" y1="92" x2="1476" y2="92" stroke="#1E293B" stroke-width="1.4"/>
+<rect x="44" y="38" width="96" height="24" rx="3" fill="#EFF6FF" stroke="#0072B2" stroke-width="1"/>
+<text x="92" y="54" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#0072B2" text-anchor="middle">Figure 1</text>
+<text x="154" y="55" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">Method Overview: Sparse-Gated Multimodal Architecture</text>
+<text x="44" y="80" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="11.8" fill="#64748B">Tensor shapes [B, L, D], residual skip connections, dual-branch fusion, and joint training loss</text>
+<rect x="1276" y="38" width="200" height="24" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1376" y="54" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="10.2" font-weight="600" fill="#334155" text-anchor="middle">ACADEMIC · HIGH · #206</text>
+<rect x="280" y="138" width="520" height="456" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="296" y="162" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#0072B2">(a) Dual-Encoder &amp; Cross-Modal Routing  (× N layers)</text>
+<rect x="850" y="138" width="380" height="456" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="866" y="162" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#009E73">(b) Sparse Fusion &amp; Decoder</text>
+<rect x="56" y="214" width="170" height="78" rx="5" fill="#F0F9FF" stroke="#56B4E9" stroke-width="1.4"/>
+<text x="141.0" y="249.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Vision Tokens</text>
+<text x="141.0" y="268.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">[B, 196, 1024]</text>
+<text x="141.0" y="207" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#56B4E9" text-anchor="middle">Input X_v</text>
+<rect x="56" y="424" width="170" height="78" rx="5" fill="#FDF2F8" stroke="#CC79A7" stroke-width="1.4"/>
+<text x="141.0" y="459.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Text Tokens</text>
+<text x="141.0" y="478.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">[B, L, 1024]</text>
+<text x="141.0" y="417" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#CC79A7" text-anchor="middle">Input X_t</text>
+<line x1="226" y1="253" x2="313" y2="253" stroke="#0072B2" stroke-width="1.6"/><polygon points="318,253 312,249.4 312,256.6" fill="#0072B2"/>
+<line x1="226" y1="463" x2="313" y2="463" stroke="#CC79A7" stroke-width="1.6"/><polygon points="318,463 312,459.4 312,466.6" fill="#CC79A7"/>
+<rect x="318" y="214" width="196" height="78" rx="5" fill="#EFF6FF" stroke="#0072B2" stroke-width="1.4"/>
+<text x="416.0" y="249.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Patch Self-Attn</text>
+<text x="416.0" y="268.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">[B, 196, D]</text>
+<text x="416.0" y="207" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0072B2" text-anchor="middle">Multi-Head (H=16)</text>
+<rect x="318" y="424" width="196" height="78" rx="5" fill="#FDF2F8" stroke="#CC79A7" stroke-width="1.4"/>
+<text x="416.0" y="459.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Causal Self-Attn</text>
+<text x="416.0" y="478.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">[B, L, D]</text>
+<text x="416.0" y="417" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#CC79A7" text-anchor="middle">RoPE + RMSNorm</text>
+<line x1="292" y1="253" x2="292" y2="188" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="292" y1="188" x2="546" y2="188" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="546" y1="188" x2="546" y2="236" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,3"/><polygon points="546,240 543.0,235 549.0,235" fill="#64748B"/>
+<text x="418" y="182" font-family="Menlo, Consolas, monospace" font-size="9.2" fill="#64748B" text-anchor="middle">residual (+)</text>
+<line x1="292" y1="463" x2="292" y2="532" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="292" y1="532" x2="546" y2="532" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="546" y1="532" x2="546" y2="480" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,3"/><polygon points="546,476 543.0,481 549.0,481" fill="#64748B"/>
+<text x="418" y="548" font-family="Menlo, Consolas, monospace" font-size="9.2" fill="#64748B" text-anchor="middle">residual (+)</text>
+<circle cx="546" cy="253" r="13" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/><text x="546" y="257" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">+</text>
+<circle cx="546" cy="463" r="13" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/><text x="546" y="467" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">+</text>
+<line x1="514" y1="253" x2="528" y2="253" stroke="#0072B2" stroke-width="1.6"/><polygon points="533,253 527,249.4 527,256.6" fill="#0072B2"/>
+<line x1="514" y1="463" x2="528" y2="463" stroke="#CC79A7" stroke-width="1.6"/><polygon points="533,463 527,459.4 527,466.6" fill="#CC79A7"/>
+<rect x="596" y="304" width="174" height="108" rx="5" fill="#FFF7ED" stroke="#D55E00" stroke-width="1.8"/>
+<text x="683.0" y="354.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Top-K Gate</text>
+<text x="683.0" y="373.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">k=2 of E=8 experts</text>
+<text x="683.0" y="297" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#D55E00" text-anchor="middle">Sparse Router</text>
+<line x1="559" y1="253" x2="591" y2="253" stroke="#0072B2" stroke-width="1.6"/><polygon points="596,253 590,249.4 590,256.6" fill="#0072B2"/>
+<line x1="683" y1="253" x2="683" y2="299" stroke="#0072B2" stroke-width="1.6"/><polygon points="683,304 679.4,298 686.6,298" fill="#0072B2"/>
+<line x1="559" y1="463" x2="683" y2="463" stroke="#CC79A7" stroke-width="1.6"/>
+<line x1="683" y1="463" x2="683" y2="417" stroke="#CC79A7" stroke-width="1.6"/><polygon points="683,412 679.4,418 686.6,418" fill="#CC79A7"/>
+<line x1="770" y1="358" x2="881" y2="358" stroke="#D55E00" stroke-width="1.9"/><polygon points="886,358 880,354.4 880,361.6" fill="#D55E00"/>
+<rect x="886" y="238" width="160" height="240" rx="5" fill="#ECFDF5" stroke="#009E73" stroke-width="1.6"/>
+<text x="966.0" y="354.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Cross-Modal</text>
+<text x="966.0" y="373.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">MoE FFN</text>
+<text x="966.0" y="231" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#009E73" text-anchor="middle">[B, L+K, D]</text>
+<line x1="1046" y1="358" x2="1075" y2="358" stroke="#009E73" stroke-width="1.8"/><polygon points="1080,358 1074,354.4 1074,361.6" fill="#009E73"/>
+<rect x="1080" y="274" width="128" height="168" rx="5" fill="#FEFCE8" stroke="#E69F00" stroke-width="1.5"/>
+<text x="1144.0" y="354.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">LM / Task</text>
+<text x="1144.0" y="373.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">Head</text>
+<text x="1144.0" y="267" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E69F00" text-anchor="middle">[B, L, V]</text>
+<line x1="1208" y1="316" x2="1267" y2="316" stroke="#D55E00" stroke-width="1.6"/><polygon points="1272,316 1266,312.4 1266,319.6" fill="#D55E00"/>
+<line x1="1208" y1="404" x2="1267" y2="404" stroke="#0072B2" stroke-width="1.6"/><polygon points="1272,404 1266,400.4 1266,407.6" fill="#0072B2"/>
+<rect x="1272" y="274" width="186" height="78" rx="5" fill="#FFF7ED" stroke="#D55E00" stroke-width="1.6"/>
+<text x="1365.0" y="309.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">L_CE (Task)</text>
+<text x="1365.0" y="328.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">next-token loss</text>
+<text x="1365.0" y="267" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#D55E00" text-anchor="middle">Primary</text>
+<rect x="1272" y="368" width="186" height="78" rx="5" fill="#EFF6FF" stroke="#0072B2" stroke-width="1.4"/>
+<text x="1365.0" y="403.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">L_aux (Balance)</text>
+<text x="1365.0" y="422.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">λ=0.01 load bal.</text>
+<text x="1365.0" y="361" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0072B2" text-anchor="middle">Regularizer</text>
+<rect x="280" y="622" width="1178" height="72" rx="5" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.2"/>
+<text x="869" y="652" font-family="Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="middle">L_total = L_CE(y_hat, y) + λ · L_aux(router_probs)   |   FLOPs ≈ 2.1× less than dense baseline</text>
+<text x="869" y="676" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Notation: B = batch size, L = sequence length, D = hidden dim (4096), K = active experts (2), V = vocab size</text>
+<line x1="44" y1="734" x2="1476" y2="734" stroke="#CBD5E1" stroke-width="1"/>
+<text x="44" y="758" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="10.8" fill="#334155">Figure 1. Overview of our sparse-gated multimodal architecture. Colorblind-safe Okabe-Ito palette; dashed lines denote residual skips preserved under grayscale print.</text>
+</svg>

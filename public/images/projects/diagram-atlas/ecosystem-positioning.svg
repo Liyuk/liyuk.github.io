@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="eco-title eco-desc">
+  <title id="eco-title">AI Diagramming Landscape — Selection Map by Workflow</title>
+  <desc id="eco-desc">Neutral two-axis selection map comparing AI diagramming tools across constraint style (structured/template-driven vs. freeform canvas) and primary audience (internal dev/code-coupled vs. cross-role briefings and publishing).</desc>
+
+  <!-- Pure white canvas, clean typographic header (no heavy dark banner) -->
+  <rect x="0" y="0" width="1200" height="720" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="64" y="54" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">AI Diagramming Landscape — Selection Map by Workflow</text>
+  <text x="64" y="79" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#64748B">X-axis: Structured / template-driven vs. freeform canvas  ·  Y-axis: Internal dev / code-coupled vs. cross-role briefings &amp; publishing</text>
+  <text x="1136" y="56" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="700" fill="#94A3B8">SELECTION MAP</text>
+  <line x1="64" y1="96" x2="1136" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Plot Area: x=90..1110 (w=1020, mid=600), y=138..622 (h=484, mid=380) -->
+  <rect x="90" y="138" width="1020" height="484" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="600" y1="138" x2="600" y2="622" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="90" y1="380" x2="1110" y2="380" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- Axis endpoints -->
+  <text x="600" y="124" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Cross-Role Briefings &amp; Publishing</text>
+  <text x="600" y="648" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#475569">Internal Dev &amp; Code-Coupled Docs</text>
+  <text x="90" y="676" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#475569">&lt;— Structured / Template / Code-Driven</text>
+  <text x="1110" y="676" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#475569">Freeform Canvas &amp; Direct Manipulation —&gt;</text>
+
+  <!-- Quadrant subtle headers (every quadrant is a valid choice) -->
+  <text x="114" y="164" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#64748B">STRUCTURED · BRIEFINGS &amp; PUBLISHING</text>
+  <text x="1086" y="164" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#64748B">FREEFORM · BRIEFINGS &amp; COLLABORATION</text>
+  <text x="114" y="606" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#64748B">CODE / DECLARATIVE · INTERNAL DEV</text>
+  <text x="1086" y="606" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#64748B">FREEFORM · INTERNAL DEV</text>
+
+  <!-- TOP-LEFT: Structured × Briefings & Publishing -->
+  <!-- DiagramAtlas (subtle cobalt ring marks this project without putting peers down) -->
+  <circle cx="242" cy="216" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <circle cx="242" cy="216" r="6" fill="#2563EB"/>
+  <rect x="268" y="190" width="276" height="52" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="284" y="212" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">DiagramAtlas (this project)</text>
+  <text x="284" y="230" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#475569">146 role frameworks · Skill + Live Sync</text>
+
+  <!-- diagram-design -->
+  <circle cx="242" cy="284" r="6" fill="#0F172A"/>
+  <rect x="268" y="260" width="276" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="284" y="281" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">diagram-design</text>
+  <text x="284" y="298" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">54 visual types · editorial HTML · brand match</text>
+
+  <!-- PaperBanana / PaperViz -->
+  <circle cx="242" cy="346" r="6" fill="#0F172A"/>
+  <rect x="268" y="322" width="276" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="284" y="342" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">PaperBanana / PaperViz</text>
+  <text x="284" y="358" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">Multi-agent academic paper figures</text>
+
+  <!-- TOP-RIGHT: Freeform × Briefings & Collaboration -->
+  <!-- Napkin AI -->
+  <circle cx="716" cy="238" r="6" fill="#475569"/>
+  <rect x="740" y="214" width="290" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="756" y="235" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Napkin AI</text>
+  <text x="756" y="252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">Inline text-to-visual for docs &amp; decks</text>
+
+  <!-- Figma / Feishu Whiteboard -->
+  <circle cx="806" cy="316" r="6" fill="#475569"/>
+  <rect x="830" y="292" width="256" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="846" y="313" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Figma / Feishu Whiteboard</text>
+  <text x="846" y="330" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">Multiplayer polish &amp; live editing</text>
+
+  <!-- BOTTOM-LEFT: Code / Declarative × Internal Dev -->
+  <!-- LikeC4 / IcePanel -->
+  <circle cx="152" cy="432" r="6" fill="#475569"/>
+  <rect x="172" y="408" width="214" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="186" y="428" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">LikeC4 / IcePanel</text>
+  <text x="186" y="444" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">C4 model-as-code · single truth</text>
+
+  <!-- Mermaid -->
+  <circle cx="152" cy="512" r="6" fill="#475569"/>
+  <rect x="172" y="488" width="184" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="186" y="508" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Mermaid</text>
+  <text x="186" y="524" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">Native Markdown / Git diffs</text>
+
+  <!-- Eraser / DiagramGPT -->
+  <circle cx="406" cy="432" r="6" fill="#475569"/>
+  <rect x="424" y="408" width="156" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="438" y="428" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">Eraser / DSL</text>
+  <text x="438" y="444" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#64748B">Cloud specs SaaS</text>
+
+  <!-- visual-explainer -->
+  <circle cx="384" cy="512" r="6" fill="#475569"/>
+  <rect x="402" y="488" width="178" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="416" y="508" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">visual-explainer</text>
+  <text x="416" y="524" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#64748B">Skill · HTML + Mermaid</text>
+
+  <!-- BOTTOM-RIGHT: Freeform × Internal Dev -->
+  <!-- next-ai-draw-io -->
+  <circle cx="716" cy="456" r="6" fill="#475569"/>
+  <rect x="740" y="432" width="290" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="756" y="453" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">next-ai-draw-io</text>
+  <text x="756" y="470" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">MCP round-trip editing · cloud icons</text>
+
+  <!-- Excalidraw / Excalidraw MCP -->
+  <circle cx="786" cy="534" r="6" fill="#475569"/>
+  <rect x="810" y="510" width="276" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="826" y="531" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Excalidraw / Excalidraw MCP</text>
+  <text x="826" y="548" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#64748B">Hand-drawn sketch &amp; whiteboarding</text>
+
+  <!-- Subtle legend -->
+  <text x="90" y="702" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#64748B">Note: Every quadrant represents a valid workflow trade-off — pick by structure vs. canvas freedom and primary audience.</text>
+</svg>
