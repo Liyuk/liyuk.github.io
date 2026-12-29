@@ -45,8 +45,8 @@
 <rect x="596" y="304" width="174" height="108" rx="5" fill="#FFF7ED" stroke="#D55E00" stroke-width="1.8"/>
 <text x="683.0" y="354.0" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Top-K Gate</text>
 <text x="683.0" y="373.0" font-family="Menlo, Consolas, monospace" font-size="10" fill="#334155" text-anchor="middle">k=2 of E=8 experts</text>
-<text x="683.0" y="297" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#D55E00" text-anchor="middle">Sparse Router</text>
-<line x1="559" y1="253" x2="591" y2="253" stroke="#0072B2" stroke-width="1.6"/><polygon points="596,253 590,249.4 590,256.6" fill="#0072B2"/>
+<text x="695" y="292" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#D55E00" text-anchor="start">Sparse Router</text>
+<line x1="559" y1="253" x2="683" y2="253" stroke="#0072B2" stroke-width="1.6"/>
 <line x1="683" y1="253" x2="683" y2="299" stroke="#0072B2" stroke-width="1.6"/><polygon points="683,304 679.4,298 686.6,298" fill="#0072B2"/>
 <line x1="559" y1="463" x2="683" y2="463" stroke="#CC79A7" stroke-width="1.6"/>
 <line x1="683" y1="463" x2="683" y2="417" stroke="#CC79A7" stroke-width="1.6"/><polygon points="683,412 679.4,418 686.6,418" fill="#CC79A7"/>
