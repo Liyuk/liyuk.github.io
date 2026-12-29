@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">图 3：10–15 人标准团队 14–18 自然日 Gate 0–3 甘特排产流转图</title>
+  <desc id="desc">展示交付 60–100 分钟商业剧集的四个门禁阶段：Gate 0 文本预检与备案（9%，非关键路径）、Gate 1 批量关键帧（26%，Day 6 起流转）、Gate 2 视频并发与三帧抽检（35%，锁定画面后可并行多语种本地化）、Gate 3 后期终混与内审（30%）。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13.5px;fill:#526071}
+      .h{font-size:13.5px;font-weight:700}
+      .b{font-size:12px;fill:#334155}
+      .sm{font-size:11.5px;fill:#64748b}
+      .axis{font-size:12px;fill:#475569;font-weight:600}
+    </style>
+  </defs>
+
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" class="title">图 3：10–15 人标准团队 Gate 0–3 甘特排产流转图（60–100 分钟剧集）</text>
+  <text x="600" y="65" text-anchor="middle" class="sub">总周期 14–18 自然日；单集（2 分钟 / 40 镜）耗时分布为情景假设，流水线按集并行滚动以压缩空转</text>
+
+  <!-- Chart Panel -->
+  <rect x="40" y="88" width="1120" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Day Grid (x=290 is Day 0, width 830px / 18 days = 46.1px per day) -->
+  <line x1="290" y1="126" x2="290" y2="380" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="428" y1="126" x2="428" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="567" y1="126" x2="567" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="705" y1="126" x2="705" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="843" y1="126" x2="843" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="982" y1="126" x2="982" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1120" y1="126" x2="1120" y2="380" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <text x="290" y="116" text-anchor="middle" class="axis">D1</text>
+  <text x="428" y="116" text-anchor="middle" class="axis">D4</text>
+  <text x="567" y="116" text-anchor="middle" class="axis">D7</text>
+  <text x="705" y="116" text-anchor="middle" class="axis">D10</text>
+  <text x="843" y="116" text-anchor="middle" class="axis">D13</text>
+  <text x="982" y="116" text-anchor="middle" class="axis">D16</text>
+  <text x="1120" y="116" text-anchor="middle" class="axis">D18</text>
+
+  <!-- Gate 0: D1-D3 (0-3d -> x=290..428) -->
+  <text x="274" y="156" text-anchor="end" class="h">Gate 0 · 文本预检与备案</text>
+  <text x="274" y="173" text-anchor="end" class="sm">占单集耗时 9%（非关键路径）</text>
+  <rect x="290" y="140" width="138" height="36" rx="7" fill="#64748b"/>
+  <text x="359" y="163" text-anchor="middle" class="h" style="fill:#fff">剧本 / IP / 备案分流</text>
+  <text x="440" y="163" class="sm">30 万 / 80 万档位评估 + 角色设定定稿</text>
+
+  <!-- Gate 1: D3-D9 (2.5-9d -> x=405..705) -->
+  <text x="274" y="210" text-anchor="end" class="h">Gate 1 · 批量关键帧锁定</text>
+  <text x="274" y="227" text-anchor="end" class="sm">占单集耗时 26%（核心基座）</text>
+  <rect x="405" y="194" width="300" height="36" rx="7" fill="#2563eb"/>
+  <text x="555" y="217" text-anchor="middle" class="h" style="fill:#fff">1,200–2,000 张首尾帧静帧</text>
+  <text x="717" y="217" class="sm">D6 起按集流转至 Gate 2（防角色漂移）</text>
+
+  <!-- Gate 2: D6-D14 (5.5-14d -> x=543..936) -->
+  <text x="274" y="264" text-anchor="end" class="h">Gate 2 · 视频并发与抽检</text>
+  <text x="274" y="281" text-anchor="end" class="sm">占单集耗时 35%（关键路径）</text>
+  <rect x="543" y="248" width="393" height="36" rx="7" fill="#d97706"/>
+  <text x="740" y="271" text-anchor="middle" class="h" style="fill:#fff">分层路由 + 三帧抽检 + shot_id 返工闭环</text>
+  <text x="948" y="271" class="sm">严禁整集重跑</text>
+
+  <!-- Gate 3: D10-D18 (9.5-18d -> x=728..1120) -->
+  <text x="274" y="318" text-anchor="end" class="h">Gate 3 · 后期终混与内审</text>
+  <text x="274" y="335" text-anchor="end" class="sm">占单集耗时 30%（合规交付）</text>
+  <rect x="728" y="302" width="392" height="36" rx="7" fill="#059669"/>
+  <text x="924" y="325" text-anchor="middle" class="h" style="fill:#fff">D10 起第 1–10 集同步精剪试水 → 送审</text>
+
+  <!-- Parallel Localization Track -->
+  <text x="274" y="366" text-anchor="end" class="h" style="fill:#0f766e">并行轨 · 多语种本地化</text>
+  <rect x="728" y="348" width="300" height="26" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="878" y="365" text-anchor="middle" class="b" style="fill:#115e59">Gate 2 锁画后导出无字轨 + 干声并行翻配/口型</text>
+
+  <text x="64" y="406" class="sm">注：四档理论日产能（单班 8h）：1 人全栈 1.5–2.5 分/天（S2 省去口型与送审故达 5.4 分/天）｜ 3–6 人 6–10 分/天 ｜ 10–15 人 15–25 分/天 ｜ 30+ 人两班倒 60–120 分/天。</text>
+</svg>

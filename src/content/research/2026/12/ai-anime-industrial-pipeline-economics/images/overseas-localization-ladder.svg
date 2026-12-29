@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">图 7：出海四级多语种本地化“单部百分钟成本 vs ROI”阶梯对照图</title>
+  <desc id="desc">对比四条出海路径：字幕直译（¥1,600–2,000，留存低于 15%）、AI 声纹翻配+口型重绘（$30–$800 SaaS 或 $1K–$3K 精修，2026 性价比最优）、影视级真人换脸（¥150–300 万不经济）与本土原创制作（完播 45%–60%，ROI 为译制剧 2.5 倍）。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13.5px;fill:#526071}
+      .h{font-size:14.5px;font-weight:700}
+      .b{font-size:12.5px;fill:#334155}
+      .sm{font-size:11.5px;fill:#64748b}
+      .badge{font-size:11.5px;font-weight:700}
+    </style>
+  </defs>
+
+  <rect width="1200" height="470" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" class="title">图 7：出海四级多语种本地化阶梯（按单部 100 分钟剧核算）</text>
+  <text x="600" y="65" text-anchor="middle" class="sub">2026 海外大盘破 $60 亿，本土剧占比升至 44%–53% 反超译制剧；成本跨三个数量级，留存与 ROI 分化显著</text>
+
+  <!-- 4 Cards Side by Side -->
+  <!-- Card 1: Subtitle -->
+  <rect x="40" y="96" width="265" height="316" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+  <rect x="58" y="116" width="110" height="24" rx="5" fill="#64748b"/>
+  <text x="113" y="132" text-anchor="middle" class="badge" style="fill:#fff">路径 ① · 最便宜</text>
+  <text x="58" y="166" class="h">字幕直译</text>
+  <text x="58" y="196" class="h" style="fill:#475569;font-size:19px">¥1,600–2,000</text>
+  <text x="58" y="216" class="sm">¥16–20/分（TikTok 自动近零）</text>
+  <line x1="58" y1="234" x2="287" y2="234" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="58" y="260" class="b">• 欧美留存：&lt; 15%</text>
+  <text x="58" y="284" class="b">• 付费转化：3%–5%</text>
+  <text x="58" y="308" class="b">• 过不了北美 ROI 1.8 线</text>
+  <rect x="58" y="336" width="229" height="58" rx="8" fill="#f1f5f9"/>
+  <text x="172" y="361" text-anchor="middle" class="sm" style="fill:#334155;font-weight:700">适用边界</text>
+  <text x="172" y="381" text-anchor="middle" class="sm">仅东南亚/拉美极低 CPI 测款</text>
+
+  <!-- Card 2: AI Dubbing + Lip-sync (Recommended for Anime) -->
+  <rect x="325" y="96" width="265" height="316" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+  <rect x="343" y="116" width="128" height="24" rx="5" fill="#059669"/>
+  <text x="407" y="132" text-anchor="middle" class="badge" style="fill:#fff">路径 ② · 存量最优</text>
+  <text x="343" y="166" class="h" style="fill:#065f46">AI 声纹 + 口型重绘</text>
+  <text x="343" y="196" class="h" style="fill:#047857;font-size:19px">$30–$800 SaaS</text>
+  <text x="343" y="216" class="sm">含润色精修 $1,000–$3,000</text>
+  <line x1="343" y1="234" x2="572" y2="234" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="343" y="260" class="b">• HeyGen $0.29–0.48/分</text>
+  <text x="343" y="284" class="b">• Rask $3.96 / Sync.so $2.4–8</text>
+  <text x="343" y="308" class="b">• 降本 60%–95%（对比人工）</text>
+  <rect x="343" y="336" width="229" height="58" rx="8" fill="#d1fae5"/>
+  <text x="457" y="361" text-anchor="middle" class="sm" style="fill:#065f46;font-weight:700">最契合 AI 漫剧 / 二次元</text>
+  <text x="457" y="381" text-anchor="middle" class="sm" style="fill:#047857">无亚洲面孔文化出戏障碍</text>
+
+  <!-- Card 3: Face swap vs Native AI -->
+  <rect x="610" y="96" width="265" height="316" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="628" y="116" width="126" height="24" rx="5" fill="#dc2626"/>
+  <text x="691" y="132" text-anchor="middle" class="badge" style="fill:#fff">路径 ③ · 换脸已淘汰</text>
+  <text x="628" y="166" class="h" style="fill:#991b1b">真人换脸 / 原生重制</text>
+  <text x="628" y="196" class="h" style="fill:#dc2626;font-size:19px">¥150–300 万</text>
+  <text x="628" y="216" class="sm">影视换脸 ¥1.5–3 万/分（不经济）</text>
+  <line x1="628" y1="234" x2="857" y2="234" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="628" y="260" class="b">• 换脸成本反超北美实拍</text>
+  <text x="628" y="284" class="b">• 替代方案：原生 AI 重制</text>
+  <text x="628" y="308" class="b">• 算力 ~¥60/分 + 确权脸</text>
+  <rect x="628" y="336" width="229" height="58" rx="8" fill="#fee2e2"/>
+  <text x="742" y="361" text-anchor="middle" class="sm" style="fill:#991b1b;font-weight:700">行业趋势</text>
+  <text x="742" y="381" text-anchor="middle" class="sm" style="fill:#b91c1c">TikTok 海外保底报价 ¥500/分</text>
+
+  <!-- Card 4: Native Original -->
+  <rect x="895" y="96" width="265" height="316" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="913" y="116" width="124" height="24" rx="5" fill="#2563eb"/>
+  <text x="975" y="132" text-anchor="middle" class="badge" style="fill:#fff">路径 ④ · 高 ROI 主力</text>
+  <text x="913" y="166" class="h" style="fill:#1e40af">本土化原创制作</text>
+  <text x="913" y="196" class="h" style="fill:#1d4ed8;font-size:19px">ROI = 2.5× 译制</text>
+  <text x="913" y="216" class="sm">北美市场高 ARPU 标配</text>
+  <line x1="913" y1="234" x2="1142" y2="234" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="913" y="260" class="b">• 完播率：45%–60%</text>
+  <text x="913" y="284" class="b">• 首周留存：42%</text>
+  <text x="913" y="308" class="b">• 付费转化：8%–12%</text>
+  <rect x="913" y="336" width="229" height="58" rx="8" fill="#dbeafe"/>
+  <text x="1027" y="361" text-anchor="middle" class="sm" style="fill:#1e40af;font-weight:700">区域配比</text>
+  <text x="1027" y="381" text-anchor="middle" class="sm" style="fill:#1d4ed8">北美高投入 / 亚太拉美跑量</text>
+
+  <text x="600" y="442" text-anchor="middle" class="sm">区域 CPI 锚点：北美 $5.28（头部已超 $15，ROI 须 1.8 打平）｜ 亚太 $0.93（东南亚 ROI 1.2–1.5）｜ 拉美 $0.34</text>
+</svg>
