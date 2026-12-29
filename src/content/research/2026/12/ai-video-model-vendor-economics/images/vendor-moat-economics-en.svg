@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 3: Dumbbell-Shaped Video-Model Moat and Procurement Breakpoints (2026)</title>
+  <desc id="desc">Left panel maps the dumbbell moat structure: strong leverage at the top ecosystem/compliance layer and bottom silicon/cloud layer, with commoditized pure model weights and point tools in the middle. Right panel shows three monthly output procurement tiers for usable 1080p commercial video.</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13.5px;fill:#526071}
+      .panel{font-size:16px;font-weight:700}
+      .h{font-size:14px;font-weight:700}
+      .b{font-size:12px;fill:#334155}
+      .sm{font-size:11px;fill:#64748b}
+      .badge{font-size:11px;font-weight:700}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">Figure 3: Dumbbell-Shaped Moat &amp; Monthly Procurement Breakpoints (2026)</text>
+  <text x="600" y="68" text-anchor="middle" class="sub">Positive inference margin ≠ durable profit: resilient margin pools concentrate at the top ecosystem and bottom compute layers</text>
+
+  <!-- Left Panel -->
+  <rect x="40" y="96" width="545" height="408" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="70" y="132" class="panel">A. Dumbbell-Shaped Value-Chain Moat</text>
+  <text x="70" y="154" class="sm">Middle-layer leads narrow to ~3–6 months; profits polarize</text>
+
+  <rect x="68" y="176" width="490" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="84" y="190" width="112" height="22" rx="5" fill="#059669"/>
+  <text x="140" y="205" text-anchor="middle" class="badge" style="fill:#fff">TOP · STRONG</text>
+  <text x="208" y="206" class="h" style="fill:#065f46">Closed-Loop Ecosystem &amp; Compliance</text>
+  <text x="84" y="234" class="b">• ByteDance: Fanqie IP + Dreamina + CapCut + Hongguo + Douyin</text>
+  <text x="84" y="256" class="b">• Global: Runway in Adobe/DaVinci (95% Fortune 100); IP rules</text>
+
+  <rect x="118" y="286" width="390" height="86" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="134" y="300" width="120" height="22" rx="5" fill="#dc2626"/>
+  <text x="194" y="315" text-anchor="middle" class="badge" style="fill:#fff">MID · COMMODITIZED</text>
+  <text x="266" y="316" class="h" style="fill:#991b1b">Model Weights &amp; Point Tools</text>
+  <text x="134" y="342" class="b">• 6 flagships in 9 days; ~3–6 mo lead window</text>
+  <text x="134" y="362" class="b">• Aggregators (Higgsfield / LibTV) flatten switching</text>
+
+  <rect x="68" y="386" width="490" height="96" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="84" y="400" width="112" height="22" rx="5" fill="#2563eb"/>
+  <text x="140" y="415" text-anchor="middle" class="badge" style="fill:#fff">BASE · STRONG</text>
+  <text x="208" y="416" class="h" style="fill:#1e40af">Compute Arbitrage &amp; Cloud Scale</text>
+  <text x="84" y="444" class="b">• ByteDance $30 retired rec chips (non-HBM inference)</text>
+  <text x="84" y="466" class="b">• Google TPU (36.2% Cloud margin); Alibaba Cloud + equity ties</text>
+
+  <!-- Right Panel -->
+  <rect x="615" y="96" width="545" height="408" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="645" y="132" class="panel">B. Procurement Paths by Monthly Output</text>
+  <text x="645" y="154" class="sm">Full TCO per usable 1080p min (retries, depr., ops included)</text>
+
+  <rect x="643" y="176" width="490" height="92" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="659" y="190" width="118" height="24" rx="5" fill="#d97706"/>
+  <text x="718" y="206" text-anchor="middle" class="badge" style="fill:#fff">&lt; 110 min / mo</text>
+  <text x="790" y="207" class="h" style="fill:#92400e">Light Studio / Solo / Ads</text>
+  <text x="659" y="235" class="b">Best: Web pool (¥156–276/min) or Fast API (¥186–207/min)</text>
+  <text x="659" y="256" class="sm">At 70–100 min/mo local 4×5090 costs ¥202–288/min — skip capex</text>
+
+  <rect x="643" y="282" width="490" height="100" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="659" y="296" width="128" height="24" rx="5" fill="#2563eb"/>
+  <text x="723" y="312" text-anchor="middle" class="badge" style="fill:#fff">110–500 min / mo</text>
+  <text x="800" y="313" class="h" style="fill:#1e40af">Mid-Size Drama Team / MCN</text>
+  <text x="659" y="341" class="b">4×RTX 5090 beats Fast API ~109 min, Web pool ~140 min (¥40–144)</text>
+  <text x="659" y="362" class="b">Cloud H100 breaks even at 170–252 min/mo vs. APIs</text>
+  <text x="659" y="378" class="sm">(Standard: 70–80% open weights + 20–30% flagship API routing)</text>
+
+  <rect x="643" y="396" width="490" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <rect x="659" y="410" width="118" height="24" rx="5" fill="#059669"/>
+  <text x="718" y="426" text-anchor="middle" class="badge" style="fill:#fff">&gt; 500 min / mo</text>
+  <text x="790" y="427" class="h" style="fill:#065f46">Large Factory / Platform</text>
+  <text x="659" y="454" class="b">Best: Stepped local pool (592 min/node, ¥40–68) + API commits</text>
+  <text x="659" y="473" class="sm">Web pools fail on queue &amp; risk limits; cloud H100 ¥86–140/min</text>
+</svg>

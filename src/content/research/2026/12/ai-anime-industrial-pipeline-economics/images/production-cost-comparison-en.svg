@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 2: Two Production Cost Structures and Three-Layer Video-Price Flattening</title>
+  <desc id="desc">Left panel compares compliant commercial full-scope cost (66% labor) with 2026H2 budget batch pipelines (55% compute). Right panel shows a 2.89x list-price gap between MiniMax H3 and Seedance 2.5 narrowing to 16.4% after adding $67.10/min post-production overhead.</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13.5px;fill:#526071}
+      .panel{font-size:16px;font-weight:700}
+      .lbl{font-size:13px;fill:#334155}
+      .val{font-size:12.5px;font-weight:700;fill:#fff}
+      .valD{font-size:12.5px;font-weight:700;fill:#0f172a}
+      .sm{font-size:11.5px;fill:#64748b}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">Figure 2: Two Cost Structures &amp; Three-Layer Price Flattening</text>
+  <text x="600" y="68" text-anchor="middle" class="sub">Left explains why labor-heavy and compute-heavy splits coexist; right shows fixed post-production compressing model gaps</text>
+
+  <!-- Left Panel -->
+  <rect x="40" y="96" width="540" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="70" y="134" class="panel">A. Two Cost Splits for a 100-Min Comic Drama</text>
+  <text x="70" y="158" class="sm">Different delivery scopes use different denominators — do not mix</text>
+
+  <text x="70" y="206" class="lbl" style="font-weight:700">Compliant full scope (¥93K–¥245K · mid ¥167K)</text>
+  <rect x="70" y="220" width="317" height="52" rx="6" fill="#2563eb"/>
+  <text x="228" y="251" text-anchor="middle" class="val">Labor ~66%</text>
+  <rect x="389" y="220" width="38" height="52" rx="4" fill="#f59e0b"/>
+  <text x="408" y="294" text-anchor="middle" class="sm" style="fill:#b45309;font-weight:700">Video 8%</text>
+  <rect x="429" y="220" width="121" height="52" rx="6" fill="#64748b"/>
+  <text x="489" y="251" text-anchor="middle" class="val">Other ~26%</text>
+  <text x="70" y="294" class="sm">Other = keyframes / audio / depr. / compliance / IP</text>
+
+  <text x="70" y="346" class="lbl" style="font-weight:700">2026H2 budget batch (~¥40K · media report)</text>
+  <rect x="70" y="360" width="168" height="52" rx="6" fill="#2563eb"/>
+  <text x="154" y="391" text-anchor="middle" class="val">Labor 35%</text>
+  <rect x="240" y="360" width="264" height="52" rx="6" fill="#f59e0b"/>
+  <text x="372" y="391" text-anchor="middle" class="val">Compute / Retries 55%</text>
+  <rect x="506" y="360" width="44" height="52" rx="6" fill="#64748b"/>
+  <text x="528" y="391" text-anchor="middle" class="val">10%</text>
+  <text x="70" y="434" class="sm">Early 2026 was 6:3:1 → flipped to 35:55:10 by Oct 2026</text>
+
+  <rect x="70" y="458" width="14" height="14" rx="3" fill="#2563eb"/>
+  <text x="90" y="470" class="sm">Labor</text>
+  <rect x="160" y="458" width="14" height="14" rx="3" fill="#f59e0b"/>
+  <text x="180" y="470" class="sm">Video gen / retries</text>
+  <rect x="315" y="458" width="14" height="14" rx="3" fill="#64748b"/>
+  <text x="335" y="470" class="sm">Script / IP / compliance / misc</text>
+
+  <!-- Right Panel -->
+  <rect x="616" y="96" width="544" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="646" y="134" class="panel">B. Three-Layer Price Flattening (USD · Y_api = 75%)</text>
+  <text x="646" y="158" class="sm">After $67.10/min post/QA/dubbing overhead, model gaps shrink</text>
+
+  <text x="646" y="202" class="lbl" style="font-weight:700">1. List price per-second gap: 2.89x</text>
+  <text x="646" y="232" class="sm">MiniMax H3</text>
+  <rect x="748" y="218" width="110" height="22" rx="4" fill="#0ea5e9"/>
+  <text x="866" y="234" class="valD">$0.080/s</text>
+  <text x="646" y="264" class="sm">Seedance 2.5</text>
+  <rect x="748" y="250" width="318" height="22" rx="4" fill="#ef4444"/>
+  <text x="1074" y="266" class="valD">$0.231/s</text>
+
+  <text x="646" y="322" class="lbl" style="font-weight:700">2. Finished-minute cost gap: only 16.4%</text>
+  <text x="646" y="358" class="sm">MiniMax H3</text>
+  <rect x="748" y="340" width="290" height="30" rx="4" fill="#94a3b8"/>
+  <text x="893" y="360" text-anchor="middle" class="val">Post/QA $67.10 (91%)</text>
+  <rect x="1040" y="340" width="28" height="30" rx="3" fill="#0ea5e9"/>
+  <text x="1076" y="360" class="valD">$73.50</text>
+
+  <text x="646" y="404" class="sm">Seedance 2.5</text>
+  <rect x="748" y="386" width="290" height="30" rx="4" fill="#94a3b8"/>
+  <text x="893" y="406" text-anchor="middle" class="val">Post/QA $67.10 (78%)</text>
+  <rect x="1040" y="386" width="80" height="30" rx="3" fill="#ef4444"/>
+  <text x="1080" y="406" text-anchor="middle" class="val">+$18.48</text>
+  <text x="646" y="438" class="sm" style="fill:#dc2626;font-weight:700">Total: $85.58/min (only +$12.08, or +16.4%)</text>
+
+  <rect x="646" y="454" width="484" height="28" rx="6" fill="#e2e8f0"/>
+  <text x="888" y="473" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:600">Takeaway: cutting post/rework hours beats chasing the cheapest API</text>
+</svg>

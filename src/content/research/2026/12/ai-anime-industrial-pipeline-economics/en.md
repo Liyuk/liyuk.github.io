@@ -139,7 +139,7 @@ To eliminate confusion between production cost and full lifecycle spend, this pa
 
 We also distinguish **marginal cash cost** (salaried team and sunk subscriptions excluded) from **greenfield full procurement** (including opportunity-cost labor, depreciation, IP, and compliance).
 
-![Figure 1: Four-layer cost nesting and full lifecycle cash flow for AI micro-dramas and comic-dramas](./images/cost-layers-waterfall.svg)
+![Figure 1: Four-layer cost nesting and full lifecycle cash flow for AI micro-dramas and comic-dramas](./images/cost-layers-waterfall-en.svg)
 
 ### 1.4 Primary Empirical Sample and Rework Metric Definitions
 
@@ -204,7 +204,7 @@ Under greenfield compliant procurement, a 60-second short runs ¥752–¥2,015, 
 
 The `56%–66%` labor share above reflects **compliant greenfield commercial production**. In ultra-compressed **2026H2 batch-factory dramas (~¥40K per 100 min; outsourced at ¥100–¥800/min)**, squeezed wages plus 3×+ retries and April 2026 compute hikes (Alibaba Cloud GPUs up to `+34%`, Seedance 2.5 `+20%–35%` vs. 2.0) flipped "labor : compute : misc" from **`6:3:1`** early in the year to **`35% : 55% : 10%`** by October (compute rose from ¥17/ep to ¥80–¥100/ep; nominal ¥90/min reconciled near ¥300/min) (Media Report) [32]. Both numbers are real—they describe different delivery tiers and must not be mixed.
 
-![Figure 2: Two production cost structures (compliant full-cost vs. squeezed batch) and the three-layer video-price flattening effect](./images/production-cost-comparison.svg)
+![Figure 2: Two production cost structures (compliant full-cost vs. squeezed batch) and the three-layer video-price flattening effect](./images/production-cost-comparison-en.svg)
 
 ### 2.2 Economics Across Four Content Formats (With Scheduling Quotas)
 
@@ -217,7 +217,7 @@ The `56%–66%` labor share above reflects **compliant greenfield commercial pro
 
 On single 8-hour shifts, theoretical daily throughput is: 1-person full-stack `1.5–2.5 min/day` (*S2 hit `5.4 min/day` by omitting lip-sync, client comms, and statutory filing*); 3–6 staff `6–10 min/day`; 10–15 staff `15–25 min/day`; 30+ staff two shifts `60–120 min/day`. A standard 10–15 person studio delivers 60–100 minutes in **14–18 calendar days**, split across Gate 0–3 (2 min / 40 shots midpoint): **Gate 0 script pre-check 9% (non-critical) / Gate 1 keyframes 26% / Gate 2 video batch & QA 35% / Gate 3 post & final mix 30%** (Scenario Assumption).
 
-![Figure 3: Gate 0–3 Gantt production schedule for a 10–15 person team delivering 60–100 minutes in 14–18 calendar days](./images/gate-gantt-schedule.svg)
+![Figure 3: Gate 0–3 Gantt production schedule for a 10–15 person team delivering 60–100 minutes in 14–18 calendar days](./images/gate-gantt-schedule-en.svg)
 
 ### 2.3 Three Video Price Layers and Current Model Snapshot (USD-Primary)
 
@@ -295,7 +295,7 @@ Beyond production costs lies distribution: market size, platform formulas, and p
 
 **Supply glut and December regulatory squeeze**: According to China's National Radio and Television Administration (NRTA, cited by CCTV Finance Dec 2026), **Jan–Oct 2026 saw nearly 550,000 micro-dramas launch nationwide (~17× all of 2025), >94% AI-generated** (Public Disclosure). Across H1 Douyin-native launches (`221,900` shows), ~12K+ hit 10M views (**`5.8%`**) → **`2,886` reached the 50M assumed view bar (`1.3%`, not audited profitability)** → `1,831` in 50M–100M (**`0.8%`**) → **`1,055` topped 100M (`0.5%`)** → pure AI comic-dramas **`<0.1%`**, with **`93%` below 1M monthly views** [1, 14, 31]. Mean new-show views sat at **`2.324M`** (¥1,162–¥2,324 gross revenue at ¥5–¥10/10K, just **`2.9%–5.8%`** recovery on a ¥40K drama). Category share flipped from 2D (`60.4%` Jan → `0.2%` Oct) to 3D (`6.7%` Mar → `32.5%` Oct). After September's *Micro-Drama Regulations* and November–December full human review rules, early-December Hongguo daily launches fell **55%**, pass rates plunged from `30%` to **`7.5%`**, and October Douyin 100M+ hit rate edged up to **`0.95%` (~1.0%)** (Media Report) [33, 36].
 
-![Figure 4: 2026H1 Douyin-native monthly AI drama supply curve and 2D-to-3D format reversal](./images/supply-curve-and-format-shift.svg)
+![Figure 4: 2026H1 Douyin-native monthly AI drama supply curve and 2D-to-3D format reversal](./images/supply-curve-and-format-shift-en.svg)
 
 ### 4.2 Named Company Revenue, Margins, and Cost Attribution
 
@@ -366,7 +366,7 @@ $$\Pi = R \cdot (1 - a_{\text{rev}}) - \left(150{,}000 + \frac{12{,}000}{Y_{\tex
 
 *Basis check*: Under "$s_{\text{cost}}=80\%$" (ads = 80% of total spend), ¥167K production represents 20%, implying ¥668K ads and **¥835K total spend**. Either way, **lifting `Y_studio` from 40% to 90% saves just ¥16.7K (`-9.3%`)**—nowhere near rescuing ¥5–¥10/10K organic monetization.
 
-![Figure 5: Break-even view count comparison across seven scenarios for a 100-minute commercial AI comic-drama](./images/breakeven-views-chart.svg)
+![Figure 5: Break-even view count comparison across seven scenarios for a 100-minute commercial AI comic-drama](./images/breakeven-views-chart-en.svg)
 
 Overseas supply hit **30K–40K shows/month** (~30% photoreal); RPD fell four straight half-years (**\$2.09 → \$1.22 → \$0.79 → \$0.63**) with North American CPI at **\$5.28** (SEA \$0.30–\$0.80), leaving 80%–90% of projects unprofitable. Still, **localized originals hit `45%–60%` completion and `~2.5×` the ROI of dubbed imports** (Media Report) [48]. Alternative paths include social revenue share (TikTok/YouTube) and watch-plus-chat LTV (*Character.ai* highlighted July micro-drama conversion [24], though later reported bankruptcy filings flagged real-time compute-margin traps; see §6.4).
 
@@ -385,7 +385,7 @@ The binding constraint in 2026 has shifted from production cost to **timing mism
 | **Overseas buyout (Net 30–60)** | Prod + localization upfront | **¥450K+** | ~10% withholding tax & rejection risk |
 | **2026 Hongguo (3-mo, 35% initial)** | Months 1–3 near-zero inflows | **Actual deficit ¥570.5K (¥684.6K w/ 20% buffer; ~¥700K+ advised)** | Triples-plus (**3.7×**) startup cash required |
 
-![Figure 6: Six-month working-capital peak deficit comparison across four settlement regimes for a 5-person commercial team](./images/cashflow-working-capital-gap.svg)
+![Figure 6: Six-month working-capital peak deficit comparison across four settlement regimes for a 5-person commercial team](./images/cashflow-working-capital-gap-en.svg)
 
 ---
 
@@ -414,7 +414,7 @@ Overseas micro-dramas are projected past **\$6B** in 2026 (apps >\$3B, social >\
 
 *Regional mismatch*: SEA (32%), India (22%), and LatAm supply >3/4 of downloads, while the US drives the largest IAP pool with `<10%` of downloads (NA CPI **\$5.28**, APAC **\$0.93**, LatAm **\$0.34**). Small AI exporters fit **SEA (ROI `1.2–1.5`) and LatAm** hybrid IAA pools better than head-on North American bidding.
 
-![Figure 7: Four-tier overseas localization ladder showing 100-minute cost vs. retention and ROI](./images/overseas-localization-ladder.svg)
+![Figure 7: Four-tier overseas localization ladder showing 100-minute cost vs. retention and ROI](./images/overseas-localization-ladder-en.svg)
 
 ### 5.3 IP Expected Value (EV) and US/China Copyright Discounts
 
@@ -460,7 +460,7 @@ Using $C(T) = F + c \cdot T$ (full industry scenario incl. labor):
 - **Frontier code-driven 3D sensitivity**: `GPT-6.2 Astra` (AA-3D `1,318`, **\$7.43**), `GPT-6.2 Sol` (`1,259`, **\$1.01**), `Claude Fable 5.2` (`1,271`), and `Gemini 4 Neon` (`1,246±31`, **\$6.64**) drop raw white-box generation to **\$1–\$8/task** (Public Benchmark), cutting $F_4'$ to ¥30K–¥50K and pulling crossovers to **`36–64` min**. **Yet white-box ≠ production rig**: retopology, UV, rigging, 52 Blendshapes, NPR shading, and lighting still take **36–80 hrs/character** (US/EU **\$1,950–\$5,100**; China est. **¥7,800–¥22,500**).
 - **Traditional Blender NPR vs. hybrid**: $F_3=¥600\text{K}, c_3=¥300/\text{min}$ vs. $F_4=¥150\text{K}, c_4=¥800/\text{min}$ → **$T^* = 900$ min** (`496` min vs. pure closed API).
 
-![Figure 8: Total-cost crossover curves across four technical pipelines as serialized runtime grows](./images/pipeline-crossover-curves.svg)
+![Figure 8: Total-cost crossover curves across four technical pipelines as serialized runtime grows](./images/pipeline-crossover-curves-en.svg)
 
 ### 6.3 `B0–B3` Decision Matrix
 
@@ -484,7 +484,7 @@ Rather than fighting domestic rev-share odds, teams with `B1–B2` consistency a
 
 **Reported bankruptcy filing as counter-evidence to "interactive-chat LTV"**: Industry reports citing a 2026 Delaware bankruptcy affidavit for **Character.AI** (Media Report; *pending primary-filing verification*) [51, 52] state August 2026 revenue of just **\$5.3M** across 12M MAU (**\$0.44/MAU**) against Jan–Aug compute spend of **\$56.1M** (~**\$8M/mo** loss, **-31.8%** compute-layer margin). Meanwhile, **Douyin's Nov 26 AI interactive film-game call** (up to **¥200K guarantee + 50% share**) [50] offers a bounded branching experiment—just avoid betting on unlimited free LLM chat.
 
-![Figure 9: Compounding UA funnel drop-offs and four non-short-drama exits for B1–B2 AI animation capacity](./images/ua-funnel-and-exits-comparison.svg)
+![Figure 9: Compounding UA funnel drop-offs and four non-short-drama exits for B1–B2 AI animation capacity](./images/ua-funnel-and-exits-comparison-en.svg)
 
 **2027 risk-allocation rule (`60% cash cow + 40% upside`)**: Lock ¥150K–¥200K/mo in predictable cash flow via **e-commerce creatives or overseas buyouts (Net 30–60)** before allocating spare capacity to YT/TikTok long-tail, 3D fantasy comic-dramas, or Douyin interactive games [54].
 

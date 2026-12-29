@@ -93,7 +93,7 @@ This working paper is the **upstream companion** to [Cheaper Video Won't Save AI
 2. **Cloud giants absorb negative FCF through infrastructure multipliers**: Alphabet (Q2/Q3 FCF `-\$5.86B` / `-\$9.1B`) and Alibaba (six-month FCF `-¥79.142B`) take cash-flow hits, yet Google Cloud (`36.2%` op margin) and Alibaba Cloud (external rev `+64%`) convert compute Capex into high-margin infrastructure revenue. Pure model labs without cloud bases (e.g., MiniMax) face `+283%` revenue growth alongside `17.9%` blended gross margin and R&D running `2.5×` revenue [3, 18, 19].
 3. **OpenAI Sora disproved free consumer "AI video feeds"**: Sora 2 peaked near 3.33M monthly downloads, yet weak social graphs sank 30-day retention to **1%**. Generating one 10-second clip required ~**40 GPU-minutes** (~`\$1.30`). At current compute prices, only paid commercial workflows (micro-dramas, ads, post-production, enterprise APIs) can carry the inference bill [21, 22].
 
-![Figure 1: Scissors gap between positive inference gross margin and R&D/depreciation cash drain across major 2026 video-model vendors](./images/vendor-financial-scissors.svg)
+![Figure 1: Scissors gap between positive inference gross margin and R&D/depreciation cash drain across major 2026 video-model vendors](./images/vendor-financial-scissors-en.svg)
 
 ### 1.3 Q1–Q4 Commercial Trajectories, Pricing Shifts, and Revenue Mix of Five Core Vendors
 
@@ -107,11 +107,11 @@ The overview table captures a year-end snapshot. Tracing Q1–Q4 chronologically
 | **Runway** (*Gen-4.5* / *Aleph 2.0* / *GWM-1*) | Feb Series E `\$315M` (**\$5.3B** val., 26.5× Sep ARR) → Apr ARR **\$100M** → Jun Lionsgate stake, Adobe/DaVinci integration → Sep confirmed **\$200M** ARR (co-CEO forecast \$450M YE; Specter Dec est. `\$164–\$250M`) [13] | **Sep 1**: retired Unlimited plan, moving to credit-capped Max (`\$95/mo`) to plug heavy-user margin leakage | 60M+ creators & **95%** of Fortune 100; cross-hosts Kling 4.0 & Seedance 2.0 Pro to defend enterprise seats; Dec court ruling allows YouTube scraping suit to proceed |
 | **OpenAI** (*Sora / Sora 2*, shut down) | Nov 2025 peak **3.33M** downloads, Dec IAP peak `\$540K` → Jan 2026 IAP `\$367K`, Feb downloads **-66%** to 1.13M, 30-day retention **1%** → Mar 24 sunset announced, Apr 26 App/Web closed, Sep 24 API retired [22] | Free consumer social video feed failed to convert; commercial monetization approached zero | Lifetime IAP only **\$2.1M**; Disney `\$1B` investment & 200+ IP deal collapsed; pre-IPO loss cutting pushed team to robotics world simulation (*Spud*) [21, 22] |
 
-These five trajectories point to the same structural split: **ByteDance and Kuaishou monetize commercial APIs and domestic micro-drama volume; Runway defends margins via enterprise workflows and retiring Unlimited plans; MiniMax trades open-weights H3 for B2B platform scale; and Sora—trying to burn its way into a free consumer social feed—hit the physical compute wall first.**
+These five trajectories point to the same structural split: **ByteDance and Kuaishou monetize commercial APIs and domestic micro-drama volume; Runway defends margins via enterprise workflows and retiring Unlimited plans; MiniMax trades open-weights H3 for B2B platform scale; and Sora—attempting to build a free consumer social video feed—was the first to exit under unsustainable inference compute costs.**
 
 ---
 
-## 2. Training R&D and Inference Unit Economics (The Compute Ledger)
+## 2. Training R&D and Inference Unit Economics
 
 Video models burn far more compute than LLMs because they jointly model four-dimensional spacetime (3D pixels + frames) plus synchronized audio. Under standard attention, one 45-second 1080p clip (1,080–1,125 frames) requires roughly **20×** the inference compute of a 5-second 720p clip.
 
@@ -135,7 +135,7 @@ The table below bridges a hypothetical standalone commercial video-model vendor 
 | Less: Core R&D payroll/SBC & channel/payment fees | `-25% ~ -40%` | -¥0.44B ~ -¥0.70B | Equity retention, app-store/payment takes, and enterprise sales |
 | **= Full-basis operating margin (Scenario)** | **`-25% ~ -70%`** | **-¥0.44B ~ -¥1.23B** | Even before redeemable-liability interest, standalone labs remain loss-making |
 
-### 2.2 Four Cost-Reduction Stacks and the Profitability of the "One-Second War"
+### 2.2 Four Cost-Reduction Stacks and Profitability Across Per-Second Pricing Tiers
 
 Vendors pushed 1080p pricing into **\$0.05–\$0.15/sec** despite flat-to-rising H100 rents via four engineering layers:
 
@@ -150,7 +150,7 @@ Vendors pushed 1080p pricing into **\$0.05–\$0.15/sec** despite flat-to-rising
 - **Entry floors & promo memberships (\$0.03–\$0.09/sec)**: **Razor-thin to subsidized**. Vidu Q4 (¥0.09/s), Veo 3.1 Lite (`\$0.03/s` [4]), and 720p promo bundles (¥0.075–¥0.09/s) sit near or below standard cloud cost lines. Subscription plans also suffer heavy-user adverse selection—the trigger behind Runway dropping Unlimited and Luma removing its free tier [6, 7].
 - **Full-income-statement trap**: Positive inference margin does not make a lab profitable—45-second single-shot clips inflate attention quadratically (HappyWan capped API concurrency at 5), and quarterly retraining plus depreciation absorb gross profit.
 
-![Figure 2: Four-generation inference COGS collapse and December 2026 1080p video-model pricing spectrum](./images/inference-cogs-and-pricing-spectrum.svg)
+![Figure 2: Four-generation inference COGS collapse and December 2026 1080p video-model pricing spectrum](./images/inference-cogs-and-pricing-spectrum-en.svg)
 
 ---
 
@@ -164,7 +164,7 @@ Vendors pushed 1080p pricing into **\$0.05–\$0.15/sec** despite flat-to-rising
   - **Top layer (strongest leverage)**: Closed-loop IP–tool–distribution–ad-buying stacks (ByteDance: Fanqie + Dreamina + CapCut + Hongguo + Douyin), high-ACV workflow lock-in (Runway inside Adobe/DaVinci across 95% of Fortune 100; Higgsfield tied to ad ROI), and compliance indemnification.
   - **Bottom layer (structural cost moat)**: ByteDance's \$30 retired-chip arbitrage, Google's custom TPUs (36.2% Cloud margin), and Alibaba Cloud's equity-tied compute ecosystem [3, 18, 24].
 
-![Figure 3: Dumbbell-shaped video-model moat structure and monthly output procurement breakpoints](./images/vendor-moat-economics.svg)
+![Figure 3: Dumbbell-shaped video-model moat structure and monthly output procurement breakpoints](./images/vendor-moat-economics-en.svg)
 
 ---
 
@@ -196,7 +196,7 @@ Evaluating procurement requires **full TCO per finished, usable 1080p commercial
 
 *Note: Full 5-option parameters and step-expansion math appear in Appendix B.*
 
-![Figure 4: Continuous monthly TCO crossover curves across five 1080p video procurement options](./images/tco-monthly-crossover-curves.svg)
+![Figure 4: Continuous monthly TCO crossover curves across five 1080p video procurement options](./images/tco-monthly-crossover-curves-en.svg)
 
 ### 5.2 Six Engineering Failure Modes: APIs vs. Self-Hosting and the "Real Delivery Bill"
 
@@ -241,9 +241,9 @@ Anchored on a hypothetical 2027 IPO-candidate standalone video-model lab (**`\$3
 
 *Note: Static Capex payback is approximated as `(Base Revenue × Blended Gross Margin) / Annualized Capex` (excluding R&D payroll and SG&A), so true operating-cash payback is longer. Public-market IPO diligence will look past peak monthly run-rates to audit four metrics: **blended gross-margin slope**, **enterprise net revenue retention (NRR)**, **unsubsidized repeat purchases**, and **the timeline to R&D-to-revenue break-even**.*
 
-### 6.3 Four Viable Exits for Independent Video-Model Labs
+### 6.3 Standalone Viability Assessment and Four Strategic Paths for Independent Labs
 
-Without a mass distribution ecosystem or cloud base, "train a general foundation model + sell subs/APIs" traps labs in a Red Queen cycle of retraining before amortizing the prior generation. Four viable exits remain:
+Without a mass distribution ecosystem or cloud base, "train a general foundation model + sell subs/APIs" exposes labs to a recurring capital cycle in which prior-generation training investments are not fully amortized before the next retraining wave. Four strategic paths remain viable:
 
 - **Move up to world models & embodied AI** (Sora team → `Spud`, Runway `GWM-1`, Shengshu `Motus`, PixVerse `R1`);
 - **Lock into high-ACV pro post-production** (Runway in Hollywood/enterprise; Luma 16-bit HDR/EXR);
@@ -269,7 +269,7 @@ Outside Kuaishou and MiniMax, vendors do not disclose standalone video-model mar
 | **Kuaishou Kling** | (Official Filing) + (Media Pro-Forma) | Q1 (>¥650M), Q2 (>¥850M), H1 (>¥1.5B), Q3 group margin 48.2% / loss -¥635M / depreciation ¥1.946B / R&D ¥5.178B are official filings; "2025 loss ~¥1.9B" is a reported restructuring simulation, not audited segment profit; the ¥19.802B raise sits as a ¥15.359B redeemable liability with an 8% simple-interest put before Oct 30, 2031. |
 | **MiniMax** | (Interim Filing) | 2026H1 rev \$116.6M (+283.1%: B2B \$73.929M = 63.4%, consumer \$42.64M), gross profit \$20.813M (17.9%), R&D \$296.9M, IFRS net loss \$358M, adj. loss \$293M; >\$800M Aug ARR was management earnings-call commentary. |
 | **Alibaba / Alphabet** | (Official Filing) | Alibaba AI Cloud Q rev ¥60.973B (+53%), Apr–Sep FCF -¥79.142B (Q3 -¥34.472B); Alphabet Q2 Capex \$44.92B (FCF -\$5.86B), Q3 Capex \$51.4B (FCF -\$9.1B), Cloud Q3 \$30.7B (36.2% op margin). |
-| **OpenAI Sora** | (Third-Party) + (Media / Bank Est.) | Appfigures lifetime IAP ~\$2.1M; daily burn estimates diverge between WSJ (\$1M/day) and Forbes/Cantor Fitzgerald (\$15M/day), neither confirmed by OpenAI. |
+| **OpenAI Sora** | (Third-Party) + (Media / Bank Est.) | Appfigures lifetime IAP ~\$2.1M; daily operating and inference cost estimates diverge between WSJ (\$1M/day) and Forbes/Cantor Fitzgerald (\$15M/day), neither confirmed by OpenAI. |
 
 </details>
 

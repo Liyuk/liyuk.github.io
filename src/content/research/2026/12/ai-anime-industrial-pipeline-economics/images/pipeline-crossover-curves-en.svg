@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 8: Total Cost Crossover Curves by Cumulative Series Runtime</title>
+  <desc id="desc">Plots five linear pipeline cost curves C(T) = F + c·T (closed API, GPU self-host, code-driven 3D hybrid, traditional 3D white-box hybrid, and traditional 3D cel-shaded), marking the 25.5-min S2 sample and 36–64, 75, 207, 496, and 900-min crossovers.</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13.5px;fill:#526071}
+      .ax{font-size:12px;fill:#475569}
+      .sm{font-size:11px;fill:#334155}
+      .dotlbl{font-size:11.5px;font-weight:700;fill:#0f172a}
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" class="title">Figure 8: Pipeline Cost Crossover Curves C(T) = F + c·T</text>
+  <text x="600" y="65" text-anchor="middle" class="sub">X-axis: cumulative runtime T (min) under one asset base; Y-axis: total cost (¥10K)</text>
+
+  <line x1="110" y1="460" x2="930" y2="460" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="110" y1="370" x2="930" y2="370" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="110" y1="280" x2="930" y2="280" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="110" y1="190" x2="930" y2="190" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="110" y1="100" x2="930" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="98" y="464" text-anchor="end" class="ax">0</text>
+  <text x="98" y="374" text-anchor="end" class="ax">¥400K</text>
+  <text x="98" y="284" text-anchor="end" class="ax">¥800K</text>
+  <text x="98" y="194" text-anchor="end" class="ax">¥1.2M</text>
+  <text x="98" y="104" text-anchor="end" class="ax">¥1.6M</text>
+
+  <line x1="110" y1="100" x2="110" y2="460" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="274" y1="100" x2="274" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="438" y1="100" x2="438" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="602" y1="100" x2="602" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="766" y1="100" x2="766" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="930" y1="100" x2="930" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="110" y="482" text-anchor="middle" class="ax">0</text>
+  <text x="274" y="482" text-anchor="middle" class="ax">200</text>
+  <text x="438" y="482" text-anchor="middle" class="ax">400</text>
+  <text x="602" y="482" text-anchor="middle" class="ax">600</text>
+  <text x="766" y="482" text-anchor="middle" class="ax">800</text>
+  <text x="930" y="482" text-anchor="middle" class="ax">1,000 min</text>
+
+  <rect x="110" y="100" width="21" height="360" fill="#dbeafe" opacity="0.55"/>
+  <line x1="131" y1="100" x2="131" y2="460" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="136" y="122" class="dotlbl" style="fill:#1d4ed8">S2 sample: 25.5 min</text>
+
+  <line x1="110" y1="459" x2="930" y2="121" stroke="#dc2626" stroke-width="2.8"/>
+  <line x1="110" y1="449" x2="930" y2="246" stroke="#d97706" stroke-width="2.6"/>
+  <line x1="110" y1="451" x2="930" y2="271" stroke="#059669" stroke-width="2.6" stroke-dasharray="8 5"/>
+  <line x1="110" y1="426" x2="930" y2="246" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="110" y1="325" x2="930" y2="258" stroke="#7c3aed" stroke-width="2.6"/>
+
+  <circle cx="172" cy="434" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+  <text x="180" y="448" class="dotlbl" style="fill:#b45309">75 min</text>
+
+  <circle cx="151" cy="442" r="5" fill="#059669" stroke="#fff" stroke-width="2"/>
+  <text x="148" y="418" text-anchor="middle" class="dotlbl" style="fill:#047857">36–64 min</text>
+
+  <circle cx="280" cy="389" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+  <text x="292" y="384" class="dotlbl" style="fill:#1d4ed8">207 min (~¥316K)</text>
+
+  <circle cx="517" cy="291" r="6" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="505" y="274" text-anchor="end" class="dotlbl" style="fill:#6d28d9">496 min</text>
+
+  <circle cx="848" cy="264" r="6" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="848" y="246" text-anchor="middle" class="dotlbl" style="fill:#6d28d9">900 min</text>
+
+  <rect x="950" y="100" width="224" height="230" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="968" y="130" class="dotlbl" style="font-size:13px">Pipeline Legend (¥10K / min)</text>
+
+  <line x1="968" y1="160" x2="998" y2="160" stroke="#dc2626" stroke-width="3"/>
+  <text x="1006" y="164" class="sm">Closed API (0.5 + 0.15T)</text>
+
+  <line x1="968" y1="192" x2="998" y2="192" stroke="#d97706" stroke-width="3"/>
+  <text x="1006" y="196" class="sm">GPU self-host (5 + 0.09T)</text>
+
+  <line x1="968" y1="224" x2="998" y2="224" stroke="#059669" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="1006" y="228" class="sm">Code-3D + AI (3–5 + 0.08T)</text>
+
+  <line x1="968" y1="256" x2="998" y2="256" stroke="#2563eb" stroke-width="3"/>
+  <text x="1006" y="260" class="sm">Trad. 3D + AI (15 + 0.08T)</text>
+
+  <line x1="968" y1="288" x2="998" y2="288" stroke="#7c3aed" stroke-width="3"/>
+  <text x="1006" y="292" class="sm">Trad. 3D cel (60 + 0.03T)</text>
+
+  <rect x="950" y="350" width="224" height="110" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="968" y="378" class="dotlbl" style="fill:#1e40af">Short-Series Takeaway</text>
+  <text x="968" y="402" class="sm">S2 is only 25.5 min across</text>
+  <text x="968" y="422" class="sm">24 styles — left of every</text>
+  <text x="968" y="442" class="sm">heavy-infra crossover.</text>
+
+  <text x="520" y="520" text-anchor="middle" class="sm">Note: graybox mesh ≠ rigged hero asset; topology/UV/rig/52 blendshapes still take 36–80 human hours.</text>
+</svg>

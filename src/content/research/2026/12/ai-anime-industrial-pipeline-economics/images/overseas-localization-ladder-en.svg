@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 7: Four-Tier Overseas Localization Ladder (Cost vs. ROI per 100-Min Drama)</title>
+  <desc id="desc">Compares four overseas localization paths: subtitle translation (¥1,600–¥2,000, &lt;15% retention), AI voice cloning + lip-sync ($30–$800 SaaS or $1K–$3K polished, best for anime), theatrical face-swap (¥1.5M–¥3.0M, uneconomical), and native original production (45%–60% completion, 2.5x ROI).</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13px;fill:#526071}
+      .h{font-size:14px;font-weight:700}
+      .b{font-size:12px;fill:#334155}
+      .sm{font-size:11px;fill:#64748b}
+      .badge{font-size:11px;font-weight:700}
+    </style>
+  </defs>
+
+  <rect width="1200" height="470" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" class="title">Figure 7: Four-Tier Overseas Localization Ladder (per 100-Min Drama)</text>
+  <text x="600" y="65" text-anchor="middle" class="sub">2026 overseas market &gt;$6B; native titles rose to 44%–53%, surpassing dubbed imports as ROI diverges sharply</text>
+
+  <!-- Card 1 -->
+  <rect x="40" y="96" width="265" height="316" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+  <rect x="58" y="116" width="118" height="24" rx="5" fill="#64748b"/>
+  <text x="117" y="132" text-anchor="middle" class="badge" style="fill:#fff">Tier 1 · Lowest</text>
+  <text x="58" y="166" class="h">Subtitle Translation</text>
+  <text x="58" y="196" class="h" style="fill:#475569;font-size:19px">¥1,600–¥2,000</text>
+  <text x="58" y="216" class="sm">¥16–20/min (TikTok auto ≈ 0)</text>
+  <line x1="58" y1="234" x2="287" y2="234" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="58" y="260" class="b">• US/EU retention: &lt; 15%</text>
+  <text x="58" y="284" class="b">• Paid conversion: 3%–5%</text>
+  <text x="58" y="308" class="b">• Fails NA 1.8 break-even ROI</text>
+  <rect x="58" y="336" width="229" height="58" rx="8" fill="#f1f5f9"/>
+  <text x="172" y="361" text-anchor="middle" class="sm" style="fill:#334155;font-weight:700">Best Fit</text>
+  <text x="172" y="381" text-anchor="middle" class="sm">Low-CPI SEA / LATAM testing only</text>
+
+  <!-- Card 2 -->
+  <rect x="325" y="96" width="265" height="316" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+  <rect x="343" y="116" width="132" height="24" rx="5" fill="#059669"/>
+  <text x="409" y="132" text-anchor="middle" class="badge" style="fill:#fff">Tier 2 · Best Value</text>
+  <text x="343" y="166" class="h" style="fill:#065f46">AI Dubbing + Lip-Sync</text>
+  <text x="343" y="196" class="h" style="fill:#047857;font-size:19px">$30–$800 SaaS</text>
+  <text x="343" y="216" class="sm">Polished human pass: $1K–$3K</text>
+  <line x1="343" y1="234" x2="572" y2="234" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="343" y="260" class="b">• HeyGen $0.29–$0.48/min</text>
+  <text x="343" y="284" class="b">• Rask $3.96 / Sync.so $2.4–8</text>
+  <text x="343" y="308" class="b">• 60%–95% cheaper vs. human</text>
+  <rect x="343" y="336" width="229" height="58" rx="8" fill="#d1fae5"/>
+  <text x="457" y="361" text-anchor="middle" class="sm" style="fill:#065f46;font-weight:700">Ideal for AI Comic Dramas</text>
+  <text x="457" y="381" text-anchor="middle" class="sm" style="fill:#047857">No live-actor cultural mismatch</text>
+
+  <!-- Card 3 -->
+  <rect x="610" y="96" width="265" height="316" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="628" y="116" width="132" height="24" rx="5" fill="#dc2626"/>
+  <text x="694" y="132" text-anchor="middle" class="badge" style="fill:#fff">Tier 3 · Obsolete</text>
+  <text x="628" y="166" class="h" style="fill:#991b1b">Face-Swap / Re-Shoot</text>
+  <text x="628" y="196" class="h" style="fill:#dc2626;font-size:19px">¥1.5M–¥3.0M</text>
+  <text x="628" y="216" class="sm">¥15K–30K/min (uneconomical)</text>
+  <line x1="628" y1="234" x2="857" y2="234" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="628" y="260" class="b">• Exceeds NA live-action shoots</text>
+  <text x="628" y="284" class="b">• Replaced by native AI remake</text>
+  <text x="628" y="308" class="b">• Compute ~¥60/min + licensed face</text>
+  <rect x="628" y="336" width="229" height="58" rx="8" fill="#fee2e2"/>
+  <text x="742" y="361" text-anchor="middle" class="sm" style="fill:#991b1b;font-weight:700">Market Benchmark</text>
+  <text x="742" y="381" text-anchor="middle" class="sm" style="fill:#b91c1c">TikTok overseas MG ~¥500/min</text>
+
+  <!-- Card 4 -->
+  <rect x="895" y="96" width="265" height="316" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="913" y="116" width="128" height="24" rx="5" fill="#2563eb"/>
+  <text x="977" y="132" text-anchor="middle" class="badge" style="fill:#fff">Tier 4 · High ROI</text>
+  <text x="913" y="166" class="h" style="fill:#1e40af">Native Original Prod.</text>
+  <text x="913" y="196" class="h" style="fill:#1d4ed8;font-size:19px">ROI = 2.5× Dubs</text>
+  <text x="913" y="216" class="sm">Standard for high-ARPU NA</text>
+  <line x1="913" y1="234" x2="1142" y2="234" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="913" y="260" class="b">• Completion: 45%–60%</text>
+  <text x="913" y="284" class="b">• Week-1 retention: 42%</text>
+  <text x="913" y="308" class="b">• Paid conversion: 8%–12%</text>
+  <rect x="913" y="336" width="229" height="58" rx="8" fill="#dbeafe"/>
+  <text x="1027" y="361" text-anchor="middle" class="sm" style="fill:#1e40af;font-weight:700">Regional Mix</text>
+  <text x="1027" y="381" text-anchor="middle" class="sm" style="fill:#1d4ed8">NA quality / APAC &amp; LATAM scale</text>
+
+  <text x="600" y="442" text-anchor="middle" class="sm">CPI anchors: North America $5.28 (top &gt;$15, ROI 1.8 break-even)  |  APAC $0.93 (SEA ROI 1.2–1.5)  |  LATAM $0.34</text>
+</svg>

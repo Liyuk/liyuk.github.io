@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 3: Gate 0–3 Production Gantt for a 10–15 Person Studio (14–18 Days)</title>
+  <desc id="desc">Four gated stages for a 60–100 minute commercial series: Gate 0 script/compliance pre-check (9%), Gate 1 batch keyframes (26%), Gate 2 video concurrency &amp; 3-frame QA (35%, critical path), and Gate 3 final mix &amp; review (30%), plus a parallel localization track.</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13px;fill:#526071}
+      .h{font-size:13px;font-weight:700}
+      .b{font-size:11.5px;fill:#334155}
+      .sm{font-size:11px;fill:#64748b}
+      .axis{font-size:12px;fill:#475569;font-weight:600}
+    </style>
+  </defs>
+
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" class="title">Figure 3: Gate 0–3 Gantt Schedule (10–15 Staff, 60–100 Min Series)</text>
+  <text x="600" y="65" text-anchor="middle" class="sub">14–18 calendar days total; per-episode (2 min / 40 shots) time shares are scenario assumptions, pipelined by episode</text>
+
+  <rect x="40" y="88" width="1120" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <line x1="290" y1="126" x2="290" y2="380" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="428" y1="126" x2="428" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="567" y1="126" x2="567" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="705" y1="126" x2="705" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="843" y1="126" x2="843" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="982" y1="126" x2="982" y2="380" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1120" y1="126" x2="1120" y2="380" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <text x="290" y="116" text-anchor="middle" class="axis">D1</text>
+  <text x="428" y="116" text-anchor="middle" class="axis">D4</text>
+  <text x="567" y="116" text-anchor="middle" class="axis">D7</text>
+  <text x="705" y="116" text-anchor="middle" class="axis">D10</text>
+  <text x="843" y="116" text-anchor="middle" class="axis">D13</text>
+  <text x="982" y="116" text-anchor="middle" class="axis">D16</text>
+  <text x="1120" y="116" text-anchor="middle" class="axis">D18</text>
+
+  <text x="274" y="156" text-anchor="end" class="h">Gate 0 · Script &amp; Filing</text>
+  <text x="274" y="173" text-anchor="end" class="sm">9% of ep time (off critical path)</text>
+  <rect x="290" y="140" width="138" height="36" rx="7" fill="#64748b"/>
+  <text x="359" y="163" text-anchor="middle" class="h" style="fill:#fff">Script / IP / Tier</text>
+  <text x="440" y="163" class="sm">¥300K / ¥800K filing tier + locked character bible</text>
+
+  <text x="274" y="210" text-anchor="end" class="h">Gate 1 · Batch Keyframes</text>
+  <text x="274" y="227" text-anchor="end" class="sm">26% of ep time (base layer)</text>
+  <rect x="405" y="194" width="300" height="36" rx="7" fill="#2563eb"/>
+  <text x="555" y="217" text-anchor="middle" class="h" style="fill:#fff">1,200–2,000 Start/End Frames</text>
+  <text x="717" y="217" class="sm">Flows into Gate 2 from D6 (prevents drift)</text>
+
+  <text x="274" y="264" text-anchor="end" class="h">Gate 2 · Video &amp; 3-Frame QA</text>
+  <text x="274" y="281" text-anchor="end" class="sm">35% of ep time (critical path)</text>
+  <rect x="543" y="248" width="393" height="36" rx="7" fill="#d97706"/>
+  <text x="740" y="271" text-anchor="middle" class="h" style="fill:#fff">Tiered Routing + QA + shot_id Rework</text>
+  <text x="948" y="271" class="sm">No full-episode reruns</text>
+
+  <text x="274" y="318" text-anchor="end" class="h">Gate 3 · Mix &amp; Compliance</text>
+  <text x="274" y="335" text-anchor="end" class="sm">30% of ep time (delivery)</text>
+  <rect x="728" y="302" width="392" height="36" rx="7" fill="#059669"/>
+  <text x="924" y="325" text-anchor="middle" class="h" style="fill:#fff">D10: Ep 1–10 test cut → final review</text>
+
+  <text x="274" y="366" text-anchor="end" class="h" style="fill:#0f766e">Parallel · Localization</text>
+  <rect x="728" y="348" width="300" height="26" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="878" y="365" text-anchor="middle" class="b" style="fill:#115e59">Export textless video + stems for dub/lip-sync</text>
+
+  <text x="64" y="406" class="sm">Daily capacity (8h shift): 1 FTE 1.5–2.5 min/d (S2 hit 5.4 w/o lip-sync/review) | 3–6 FTE 6–10 min/d | 10–15 FTE 15–25 min/d | 30+ (2 shifts) 60–120 min/d.</text>
+</svg>
