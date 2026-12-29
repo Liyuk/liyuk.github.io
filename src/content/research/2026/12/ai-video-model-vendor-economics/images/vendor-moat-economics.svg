@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">图 3：2026 视频大模型“哑铃型”护城河与商业制作三种采购路径月产能拐点</title>
+  <desc id="desc">左图展示顶层全闭环生态与底层算力基建构成强垄断、中层纯模型权重与单点工具高度商品化的哑铃型结构；右图展示按月产合格 1080P 视频时长划分的三档采购路径成本拐点。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:22px;font-weight:700}
+      .sub{font-size:14px;fill:#526071}
+      .panel{font-size:17px;font-weight:700}
+      .h{font-size:15px;font-weight:700}
+      .b{font-size:13px;fill:#334155}
+      .sm{font-size:12px;fill:#64748b}
+      .badge{font-size:12px;font-weight:700}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">图 3：2026 视频大模型“哑铃型”护城河 &amp; 三种采购路径月产能拐点</text>
+  <text x="600" y="68" text-anchor="middle" class="sub">推理毛利打正 ≠ 行业盈利：真正抗跌的利润集中在顶层生态与底层算力两端</text>
+
+  <!-- Left Panel: Dumbbell Moat -->
+  <rect x="40" y="96" width="545" height="408" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="70" y="132" class="panel">A. 视频大模型产业链“哑铃型”壁垒</text>
+  <text x="70" y="154" class="sm">中层领先窗口已缩至 3–6 个月，利润向两端极化</text>
+
+  <!-- Top bar (Green - Strong Monopoly) -->
+  <rect x="68" y="176" width="490" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="84" y="190" width="96" height="22" rx="5" fill="#059669"/>
+  <text x="132" y="205" text-anchor="middle" class="badge" style="fill:#fff">顶层 · 强垄断</text>
+  <text x="192" y="206" class="h" style="fill:#065f46">全闭环生态与合规兜底</text>
+  <text x="84" y="234" class="b">• 字节：番茄 IP + 即梦（互接竞品）+ 剪映 + 红果 + 抖音</text>
+  <text x="84" y="256" class="b">• 海外：Runway 嵌入 Adobe/DaVinci（95% 财富百强）；版权门槛</text>
+
+  <!-- Middle bar (Red/Amber - Commoditized) -->
+  <rect x="128" y="286" width="370" height="86" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="144" y="300" width="106" height="22" rx="5" fill="#dc2626"/>
+  <text x="197" y="315" text-anchor="middle" class="badge" style="fill:#fff">中层 · 商品化</text>
+  <text x="262" y="316" class="h" style="fill:#991b1b">纯模型权重与单点工具</text>
+  <text x="144" y="342" class="b">• 9 天 6 家旗舰齐发；窗口期仅 3–6 个月</text>
+  <text x="144" y="362" class="b">• 聚合画布（Higgsfield / LibTV）零切换成本</text>
+
+  <!-- Bottom bar (Blue - Strong Structural Moat) -->
+  <rect x="68" y="386" width="490" height="96" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="84" y="400" width="96" height="22" rx="5" fill="#2563eb"/>
+  <text x="132" y="415" text-anchor="middle" class="badge" style="fill:#fff">底层 · 强护城河</text>
+  <text x="192" y="416" class="h" style="fill:#1e40af">算力架构套利与云基建折旧</text>
+  <text x="84" y="444" class="b">• 字节 $30 淘汰旧搜推芯片（非 HBM 推理成本碾压）</text>
+  <text x="84" y="466" class="b">• Google TPU 36.2% 云利润率；阿里云平头哥 + 投资绑定</text>
+
+  <!-- Right Panel: Monthly Output Procurement Ladder -->
+  <rect x="615" y="96" width="545" height="408" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="645" y="132" class="panel">B. 商业制作三种采购路径月产能拐点</text>
+  <text x="645" y="154" class="sm">按月产合格 1080P 商用视频全成本（含废片/折旧/运维）</text>
+
+  <!-- Tier 1: <110 min/month -->
+  <rect x="643" y="176" width="490" height="92" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="659" y="190" width="124" height="24" rx="5" fill="#d97706"/>
+  <text x="721" y="206" text-anchor="middle" class="badge" style="fill:#fff">&lt; 110 分钟 / 月</text>
+  <text x="796" y="207" class="h" style="fill:#92400e">轻量工作室 / 个人 OPC / 广告</text>
+  <text x="659" y="235" class="b">最优：会员池（¥156–276/分）或 Fast 聚合 API（¥186–207/分）</text>
+  <text x="659" y="256" class="sm">70–100 分时本地 4×5090 仍达 ¥202–288/分，不具备自建经济性</text>
+
+  <!-- Tier 2: 110-500 min/month -->
+  <rect x="643" y="282" width="490" height="100" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="659" y="296" width="136" height="24" rx="5" fill="#2563eb"/>
+  <text x="727" y="312" text-anchor="middle" class="badge" style="fill:#fff">110–500 分钟 / 月</text>
+  <text x="808" y="313" class="h" style="fill:#1e40af">腰部 AI 短剧团队 / MCN</text>
+  <text x="659" y="341" class="b">4×RTX 5090：~109 分击穿 Fast API、~140 分反超会员池（¥40–144）</text>
+  <text x="659" y="362" class="b">云包月 H100：需 170–252 分/月打平 API；主流采用混合路由</text>
+  <text x="659" y="378" class="sm">（70%–80% 过场/固定画风走开源，20%–30% 高难特写调闭源旗舰）</text>
+
+  <!-- Tier 3: >500 min/month -->
+  <rect x="643" y="396" width="490" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <rect x="659" y="410" width="124" height="24" rx="5" fill="#059669"/>
+  <text x="721" y="426" text-anchor="middle" class="badge" style="fill:#fff">&gt; 500 分钟 / 月</text>
+  <text x="796" y="427" class="h" style="fill:#065f46">头部漫剧工厂 / 内容平台</text>
+  <text x="659" y="454" class="b">最优：按 592 分/台阶梯扩容本地池（~¥40–68/分）+ API 年框</text>
+  <text x="659" y="473" class="sm">Web 会员池因并发排队与账号风控失效；云 H100 约 ¥86–140/分</text>
+</svg>

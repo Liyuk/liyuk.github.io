@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">图 1：AI 短剧与漫剧四层成本嵌套与全生命周期资金流向</title>
+  <desc id="desc">展示从直接生产成本、制作完全成本、全生命周期支出到结算净利润的四层嵌套关系，并量化视频单价砍半对制作成本和全生命周期成本的微弱影响。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:22px;font-weight:700}
+      .sub{font-size:14px;fill:#526071}
+      .h{font-size:18px;font-weight:700}
+      .b{font-size:14px;fill:#334e68}
+      .num{font-size:15px;font-weight:700;fill:#0f172a}
+      .pill{font-size:13px;font-weight:600}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+    </style>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">图 1：四层成本嵌套与全生命周期资金流向</text>
+  <text x="600" y="68" text-anchor="middle" class="sub">制作端省钱 ≠ 项目赚钱：必须把“视频算力”放回全生命周期分母里看</text>
+
+  <!-- Layer 1 -->
+  <rect x="40" y="105" width="250" height="250" rx="14" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="40" y="105" width="250" height="44" rx="14" fill="#2563eb"/>
+  <rect x="40" y="135" width="250" height="14" fill="#2563eb"/>
+  <text x="165" y="133" text-anchor="middle" class="h" style="fill:#fff">Layer 1 · 直接生产</text>
+  <text x="62" y="182" class="b">• 视频生成 + 废片重试</text>
+  <text x="62" y="210" class="b">• 关键帧 / 三视图参考图</text>
+  <text x="62" y="238" class="b">• Agent / LLM Token</text>
+  <text x="62" y="266" class="b">• 配音 / BGM / 混音</text>
+  <text x="62" y="294" class="b">• 编剧 / 抽卡 / 剪辑 / QA</text>
+  <rect x="60" y="312" width="210" height="28" rx="6" fill="#dbeafe"/>
+  <text x="165" y="331" text-anchor="middle" class="pill" style="fill:#1e40af">视频+废片仅占中位 5%–10%</text>
+
+  <path d="M292 230 H322" class="arrow"/>
+
+  <!-- Layer 2 -->
+  <rect x="330" y="105" width="250" height="250" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="330" y="105" width="250" height="44" rx="14" fill="#059669"/>
+  <rect x="330" y="135" width="250" height="14" fill="#059669"/>
+  <text x="455" y="133" text-anchor="middle" class="h" style="fill:#fff">Layer 2 · 制作完全</text>
+  <text x="352" y="182" class="b">• Layer 1 全部直接成本</text>
+  <text x="352" y="210" class="b">• 软件订阅与 GPU 折旧</text>
+  <text x="352" y="238" class="b">• 合规备案 / 挂靠 / 法务</text>
+  <text x="352" y="266" class="b">• 原著 IP 授权 / 改编费</text>
+  <text x="352" y="294" class="num">100 分钟漫剧：¥9.3–¥24.5 万</text>
+  <rect x="350" y="312" width="210" height="28" rx="6" fill="#d1fae5"/>
+  <text x="455" y="331" text-anchor="middle" class="pill" style="fill:#065f46">人力占合规全口径 ~56%–66%</text>
+
+  <path d="M582 230 H612" class="arrow"/>
+
+  <!-- Layer 3 -->
+  <rect x="620" y="105" width="255" height="250" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <rect x="620" y="105" width="255" height="44" rx="14" fill="#d97706"/>
+  <rect x="620" y="135" width="255" height="14" fill="#d97706"/>
+  <text x="747" y="133" text-anchor="middle" class="h" style="fill:#fff">Layer 3 · 全生命周期</text>
+  <text x="642" y="182" class="b">• Layer 2 制作完全成本</text>
+  <text x="642" y="210" class="b">• 买量投流（常占 55%–80%）</text>
+  <text x="642" y="238" class="b">• 代投服务费（3%–8%）</text>
+  <text x="642" y="266" class="b">• 多语种本地化发行</text>
+  <text x="642" y="294" class="b">• 账期资金占用（T+30~90）</text>
+  <rect x="640" y="312" width="215" height="28" rx="6" fill="#fef3c7"/>
+  <text x="747" y="331" text-anchor="middle" class="pill" style="fill:#92400e">投流与渠道吞噬绝大部分流水</text>
+
+  <path d="M877 230 H907" class="arrow"/>
+
+  <!-- Layer 4 -->
+  <rect x="915" y="105" width="245" height="250" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="915" y="105" width="245" height="44" rx="14" fill="#dc2626"/>
+  <rect x="915" y="135" width="245" height="14" fill="#dc2626"/>
+  <text x="1037" y="133" text-anchor="middle" class="h" style="fill:#fff">Layer 4 · 结算净利</text>
+  <text x="937" y="182" class="b">• 收入 = 合同结算净额</text>
+  <text x="937" y="210" class="b">• 扣：商店/渠道 15%–30%</text>
+  <text x="937" y="238" class="b">• 扣：Layer 3 全部支出</text>
+  <text x="937" y="274" class="num">Π = R_settled − C_lifecycle</text>
+  <rect x="935" y="312" width="205" height="28" rx="6" fill="#fee2e2"/>
+  <text x="1037" y="331" text-anchor="middle" class="pill" style="fill:#991b1b">仅 ~1.3% 抖音新剧过 5,000 万</text>
+
+  <!-- Bottom elasticity bar -->
+  <rect x="40" y="390" width="1120" height="90" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="68" y="423" class="h" style="font-size:16px;fill:#0f172a">关键弹性推导（情景 P2）：如果视频生成 API 单价再砍掉 50% ——</text>
+  <rect x="68" y="440" width="280" height="26" rx="6" fill="#2563eb"/>
+  <text x="208" y="458" text-anchor="middle" class="pill" style="fill:#fff">视频 API 单价：−50%</text>
+  <text x="368" y="459" class="num">→</text>
+  <rect x="398" y="440" width="310" height="26" rx="6" fill="#059669"/>
+  <text x="553" y="458" text-anchor="middle" class="pill" style="fill:#fff">制作完全成本仅降：−2.5% ~ −5.0%</text>
+  <text x="728" y="459" class="num">→</text>
+  <rect x="758" y="440" width="370" height="26" rx="6" fill="#dc2626"/>
+  <text x="943" y="458" text-anchor="middle" class="pill" style="fill:#fff">投流占 80% 时全生命周期仅降：−0.5% ~ −1.0%</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">图 5：100 分钟商业 AI 漫剧盈亏平衡播放量对比</title>
+  <desc id="desc">横向条形图对比行业口头 0.5 亿回本线与本文六种万播收益、可用率、毛收折扣组合下的盈亏平衡播放量（1.11 亿至 16.70 亿），并标注抖音 H1 真实命中率。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:22px;font-weight:700}
+      .sub{font-size:14px;fill:#526071}
+      .lbl{font-size:14px;fill:#1e293b;font-weight:600}
+      .val{font-size:14px;font-weight:700;fill:#0f172a}
+      .sm{font-size:12px;fill:#64748b}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">图 5：100 分钟商业 AI 漫剧盈亏平衡播放量（V_BE）情景对比</text>
+  <text x="600" y="68" text-anchor="middle" class="sub">模型：C = ¥150,000 + ¥12,000 / Y_studio；V_BE = C ÷ [r_万播 × (1 − a_rev)]</text>
+
+  <!-- Gridlines: X from 330 to 1010 maps 0 to 4.5 亿 (151px per 1亿) -->
+  <line x1="330" y1="100" x2="330" y2="410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="481" y1="100" x2="481" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="632" y1="100" x2="632" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="783" y1="100" x2="783" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="934" y1="100" x2="934" y2="410" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="330" y="432" text-anchor="middle" class="sm">0</text>
+  <text x="481" y="432" text-anchor="middle" class="sm">1 亿</text>
+  <text x="632" y="432" text-anchor="middle" class="sm">2 亿</text>
+  <text x="783" y="432" text-anchor="middle" class="sm">3 亿</text>
+  <text x="934" y="432" text-anchor="middle" class="sm">4 亿</text>
+
+  <!-- 0.5亿 reference dashed line -->
+  <line x1="405.5" y1="98" x2="405.5" y2="412" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <rect x="348" y="88" width="115" height="22" rx="4" fill="#d1fae5"/>
+  <text x="405.5" y="103" text-anchor="middle" class="sm" style="fill:#065f46;font-weight:700">口头线 0.5 亿</text>
+
+  <!-- Bar 1: ¥30 | 70% | a=50% => 1.11亿 (168px) -->
+  <text x="316" y="142" text-anchor="end" class="lbl">¥30/万播 · Y=70% · a=50%</text>
+  <rect x="330" y="122" width="168" height="28" rx="5" fill="#0ea5e9"/>
+  <text x="508" y="142" class="val">1.11 亿</text>
+
+  <!-- Bar 2: ¥10 | 90% | a=0% => 1.63亿 (246px) -->
+  <text x="316" y="188" text-anchor="end" class="lbl">¥10/万播 · Y=90% · a=0%</text>
+  <rect x="330" y="168" width="246" height="28" rx="5" fill="#2563eb"/>
+  <text x="586" y="188" class="val">1.63 亿</text>
+
+  <!-- Bar 3: ¥10 | 70% | a=0% => 1.67亿 (252px) -->
+  <text x="316" y="234" text-anchor="end" class="lbl">¥10/万播 · Y=70% · a=0%</text>
+  <rect x="330" y="214" width="252" height="28" rx="5" fill="#3b82f6"/>
+  <text x="592" y="234" class="val">1.67 亿</text>
+
+  <!-- Bar 4: ¥30 | 70% | a=80% => 2.79亿 (421px) -->
+  <text x="316" y="280" text-anchor="end" class="lbl">¥30/万播 · Y=70% · a=80%</text>
+  <rect x="330" y="260" width="421" height="28" rx="5" fill="#d97706"/>
+  <text x="761" y="280" class="val">2.79 亿</text>
+
+  <!-- Bar 5: ¥5 | 70% | a=0% => 3.34亿 (504px) -->
+  <text x="316" y="326" text-anchor="end" class="lbl">¥5/万播 · Y=70% · a=0%</text>
+  <rect x="330" y="306" width="504" height="28" rx="5" fill="#f59e0b"/>
+  <text x="844" y="326" class="val">3.34 亿</text>
+
+  <!-- Bar 6: ¥5 | 70% | a=80% => 16.70亿 (truncated with break!) -->
+  <text x="316" y="372" text-anchor="end" class="lbl">¥5/万播 · Y=70% · a=80%</text>
+  <rect x="330" y="352" width="660" height="28" rx="5" fill="#dc2626"/>
+  <!-- Axis break slashes -->
+  <path d="M895 346 L885 386 M907 346 L897 386" stroke="#ffffff" stroke-width="4"/>
+  <path d="M895 346 L885 386 M907 346 L897 386" stroke="#991b1b" stroke-width="1.5"/>
+  <text x="1002" y="372" class="val" style="fill:#dc2626">16.71 亿（断轴）</text>
+
+  <!-- Bottom reality callout -->
+  <rect x="40" y="454" width="1120" height="62" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="600" y="481" text-anchor="middle" class="lbl" style="fill:#991b1b">现实对照（2026H1 抖音端原生 22.19 万部新增 AI 剧/漫剧 · 媒体追踪口径）</text>
+  <text x="600" y="503" text-anchor="middle" class="sm" style="fill:#7f1d1d">破 5,000 万仅 1.3%（2,886 部）　|　破 1 亿仅 0.5%（1,055 部）　|　纯 AI 漫剧爆款率 &lt;0.1%　|　93% 月播放 &lt;100 万　|　新剧均值仅 232.4 万次</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">图 9：同竞价池投流微观漏斗折损与四大非短剧替代出口对照</title>
+  <desc id="desc">左图展示 AI 短剧与真人剧/本土剧在竞价池各漏斗环节的折损对比（含 30min 完播、海外留存与付费转化、最终 ROI）；右图展示同一套 B1–B2 AI 动画产能投入四大非短剧替代出口的毛利率与账期对照，并标注 Character.AI 破产法庭披露的 -31.8% 算力层毛利率。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:22px;font-weight:700}
+      .sub{font-size:14px;fill:#526071}
+      .panel{font-size:16px;font-weight:700}
+      .h{font-size:13.5px;font-weight:700}
+      .b{font-size:12px;fill:#334155}
+      .sm{font-size:11.5px;fill:#64748b}
+      .badge{font-size:11.5px;font-weight:700}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">图 9：投流微观漏斗复利折损 &amp; B1–B2 产能四大非短剧出口</text>
+  <text x="600" y="68" text-anchor="middle" class="sub">买量池里每环节掉一点，相乘就是 ROI 崩塌；把同一套工业产能挪出短剧红海，毛利与账期显著改善</text>
+
+  <!-- Left Panel: UA Funnel -->
+  <rect x="40" y="96" width="540" height="404" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="66" y="130" class="panel">A. 投流微观漏斗：为什么 AI 剧更难跑正 ROI？</text>
+  <text x="66" y="152" class="sm">公开行业锚点对照（非平台审计同池值；素材寿命仅 3–7 天）</text>
+
+  <!-- Stage 1 -->
+  <rect x="66" y="176" width="488" height="62" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="84" y="199" class="h" style="fill:#1e40af">1. 前端点击与钩子（CTR 2%–5% · 硬广 3s 完播 25%–45%）</text>
+  <text x="84" y="221" class="b">每部需备 30–80 条钩子素材测试，隐性增加 ~¥15K/部制作费</text>
+
+  <!-- Stage 2 -->
+  <rect x="86" y="250" width="448" height="62" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="104" y="273" class="h" style="fill:#92400e">2. 30 分钟完播率折损</text>
+  <text x="104" y="295" class="b">真人短剧：25%–35%　｜　同质化 AI 剧：跌破 15%</text>
+
+  <!-- Stage 3 -->
+  <rect x="106" y="324" width="408" height="62" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="124" y="347" class="h" style="fill:#92400e">3. 出海首周留存 &amp; 付费转化（卡点第 6–12 集）</text>
+  <text x="124" y="369" class="b">本土原创：留存 42% / 转化 8%–12%　｜　直译剧：&lt;15% / 3%–5%</text>
+
+  <!-- Stage 4 -->
+  <rect x="126" y="398" width="368" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="310" y="423" text-anchor="middle" class="h" style="fill:#991b1b">4. 最终买量 ROI（复利相乘结果）</text>
+  <text x="310" y="445" text-anchor="middle" class="b">国内成熟团队：1.03–1.07　｜　普通 AI 剧：&lt; 0.8</text>
+  <text x="310" y="462" text-anchor="middle" class="sm" style="fill:#b91c1c">北美 ROI 需 1.8 才打平；80%–90% 出海项目不回本</text>
+
+  <!-- Right Panel: 4 Non-Short-Drama Exits -->
+  <rect x="610" y="96" width="550" height="404" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="636" y="130" class="panel">B. 同一套 B1–B2 产能的四大“非短剧”出口</text>
+  <text x="636" y="152" class="sm">按估算毛利率、回款账期与规模化风险对照</text>
+
+  <!-- Exit 1: B2B Custom -->
+  <rect x="636" y="176" width="498" height="68" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="652" y="190" width="96" height="22" rx="5" fill="#2563eb"/>
+  <text x="700" y="205" text-anchor="middle" class="badge" style="fill:#fff">出口 ① · B 端</text>
+  <text x="760" y="206" class="h" style="fill:#1e40af">品牌定制 / 政企宣传短片</text>
+  <text x="652" y="229" class="b">报价 ¥6,000–30,000/分 ｜ 毛利 35%–55% ｜ 账期 30–180 天（垫资偏重）</text>
+
+  <!-- Exit 2: E-commerce Ad Creative (Cash Cow) -->
+  <rect x="636" y="256" width="498" height="68" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <rect x="652" y="270" width="96" height="22" rx="5" fill="#059669"/>
+  <text x="700" y="285" text-anchor="middle" class="badge" style="fill:#fff">出口 ② · 现金牛</text>
+  <text x="760" y="286" class="h" style="fill:#065f46">电商高消耗信息流素材</text>
+  <text x="652" y="309" class="b">¥200–3,000/条 ｜ 毛利 30%–50% ｜ 预付/月结 0–30 天（首选保底现金流）</text>
+
+  <!-- Exit 3: YouTube/TikTok Long-tail -->
+  <rect x="636" y="336" width="498" height="68" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="652" y="350" width="96" height="22" rx="5" fill="#047857"/>
+  <text x="700" y="365" text-anchor="middle" class="badge" style="fill:#fff">出口 ③ · 复利</text>
+  <text x="760" y="366" class="h" style="fill:#065f46">YouTube / TikTok 原创动画 IP 分账</text>
+  <text x="652" y="389" class="b">TikTok ~$700/百万播 · YT 长视频 $9.15–$12.82 RPM ｜ 毛利 60%–80%+（30–45 天）</text>
+
+  <!-- Exit 4: Character.AI Interactive (Warning) -->
+  <rect x="636" y="416" width="498" height="68" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <rect x="652" y="430" width="96" height="22" rx="5" fill="#dc2626"/>
+  <text x="700" y="445" text-anchor="middle" class="badge" style="fill:#fff">出口 ④ · 证伪</text>
+  <text x="760" y="446" class="h" style="fill:#991b1b">观影 + 实时 AI 角色互动剧</text>
+  <text x="652" y="469" class="b">破产法庭：c.ai 仅 $0.44/MAU，算力毛利 -31.8%；仅严格付费墙可达 &gt;40%</text>
+</svg>

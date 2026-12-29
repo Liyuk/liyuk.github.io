@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">图 8：四条技术路线总成本随连载时长的盈亏交叉曲线</title>
+  <desc id="desc">笛卡尔坐标系绘制纯闭源API、云端GPU自托管、代码白模混合、传统3D白模混合与传统三渲二五条线性成本曲线，标出 S2 样本 25.5 分钟及 36–64、75、207、496、900 分钟交叉点。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:22px;font-weight:700}
+      .sub{font-size:14px;fill:#526071}
+      .ax{font-size:13px;fill:#475569}
+      .sm{font-size:12px;fill:#334155}
+      .dotlbl{font-size:12px;font-weight:700;fill:#0f172a}
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" class="title">图 8：技术路线总成本 C(T) = F + c·T 交叉曲线（行业情景）</text>
+  <text x="600" y="65" text-anchor="middle" class="sub">横轴为同一资产体系下的累计成片时长 T（分钟）；纵轴为累计总成本（万元）</text>
+
+  <!-- Plot area: X=110..930 (width 820 for 0..1000 min => 0.82 px/min), Y=460..100 (height 360 for 0..160 万 => 2.25 px/万) -->
+  <!-- Gridlines Y -->
+  <line x1="110" y1="460" x2="930" y2="460" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="110" y1="370" x2="930" y2="370" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="110" y1="280" x2="930" y2="280" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="110" y1="190" x2="930" y2="190" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="110" y1="100" x2="930" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="98" y="464" text-anchor="end" class="ax">0</text>
+  <text x="98" y="374" text-anchor="end" class="ax">40万</text>
+  <text x="98" y="284" text-anchor="end" class="ax">80万</text>
+  <text x="98" y="194" text-anchor="end" class="ax">120万</text>
+  <text x="98" y="104" text-anchor="end" class="ax">160万</text>
+
+  <!-- Gridlines X -->
+  <line x1="110" y1="100" x2="110" y2="460" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="274" y1="100" x2="274" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="438" y1="100" x2="438" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="602" y1="100" x2="602" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="766" y1="100" x2="766" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="930" y1="100" x2="930" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="110" y="482" text-anchor="middle" class="ax">0</text>
+  <text x="274" y="482" text-anchor="middle" class="ax">200</text>
+  <text x="438" y="482" text-anchor="middle" class="ax">400</text>
+  <text x="602" y="482" text-anchor="middle" class="ax">600</text>
+  <text x="766" y="482" text-anchor="middle" class="ax">800</text>
+  <text x="930" y="482" text-anchor="middle" class="ax">1,000 分钟</text>
+
+  <!-- S2 Sample highlight band -->
+  <rect x="110" y="100" width="21" height="360" fill="#dbeafe" opacity="0.55"/>
+  <line x1="131" y1="100" x2="131" y2="460" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="136" y="122" class="dotlbl" style="fill:#1d4ed8">S2 样本 25.5 分</text>
+
+  <!-- Lines: y = 460 - (F + c*T/10000)*2.25 -->
+  <!-- 1. Pure API: F=0.5, c=1500 => T=0: 458.9, T=1000: 460 - 150.5*2.25 = 121.4 -->
+  <line x1="110" y1="459" x2="930" y2="121" stroke="#dc2626" stroke-width="2.8"/>
+
+  <!-- 2. Self-host GPU: F=5, c=900 => T=0: 448.8, T=1000: 460 - 95*2.25 = 246.3 -->
+  <line x1="110" y1="449" x2="930" y2="246" stroke="#d97706" stroke-width="2.6"/>
+
+  <!-- 3. Code 3D + AI hybrid (F=4 midpoint of 3-5): c=800 => T=0: 451, T=1000: 460 - 84*2.25 = 271 -->
+  <line x1="110" y1="451" x2="930" y2="271" stroke="#059669" stroke-width="2.6" stroke-dasharray="8 5"/>
+
+  <!-- 4. Traditional 3D white-box + AI: F=15, c=800 => T=0: 426.3, T=1000: 460 - 95*2.25 = 246.3 -->
+  <line x1="110" y1="426" x2="930" y2="246" stroke="#2563eb" stroke-width="2.6"/>
+
+  <!-- 5. Traditional 3D cel-shaded: F=60, c=300 => T=0: 325, T=1000: 460 - 90*2.25 = 257.5 -->
+  <line x1="110" y1="325" x2="930" y2="258" stroke="#7c3aed" stroke-width="2.6"/>
+
+  <!-- Crossover dots -->
+  <!-- GPU vs API: T=75, C=11.75 => x=171.5, y=433.6 -->
+  <circle cx="172" cy="434" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+  <text x="180" y="448" class="dotlbl" style="fill:#b45309">75 分</text>
+
+  <!-- Code white-box (F=4) vs API: T=50, C=8 => x=151, y=442 -->
+  <circle cx="151" cy="442" r="5" fill="#059669" stroke="#fff" stroke-width="2"/>
+  <text x="148" y="418" text-anchor="middle" class="dotlbl" style="fill:#047857">36–64 分</text>
+
+  <!-- Traditional white-box vs API: T=207, C=31.55 => x=279.7, y=389 -->
+  <circle cx="280" cy="389" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+  <text x="292" y="384" class="dotlbl" style="fill:#1d4ed8">207 分（~31.6万）</text>
+
+  <!-- Traditional 3D vs API: T=496, C=74.9 => x=516.7, y=291.5 -->
+  <circle cx="517" cy="291" r="6" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="505" y="274" text-anchor="end" class="dotlbl" style="fill:#6d28d9">496 分</text>
+
+  <!-- Traditional 3D vs Hybrid: T=900, C=87 => x=848, y=264.3 -->
+  <circle cx="848" cy="264" r="6" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="848" y="246" text-anchor="middle" class="dotlbl" style="fill:#6d28d9">900 分</text>
+
+  <!-- Legend box on right -->
+  <rect x="954" y="100" width="218" height="230" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="974" y="130" class="dotlbl" style="font-size:14px">路线图例（万元 / 分）</text>
+
+  <line x1="974" y1="160" x2="1008" y2="160" stroke="#dc2626" stroke-width="3"/>
+  <text x="1016" y="164" class="sm">纯闭源 API (0.5 + 0.15T)</text>
+
+  <line x1="974" y1="192" x2="1008" y2="192" stroke="#d97706" stroke-width="3"/>
+  <text x="1016" y="196" class="sm">GPU 自托管 (5 + 0.09T)</text>
+
+  <line x1="974" y1="224" x2="1008" y2="224" stroke="#059669" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="1016" y="228" class="sm">代码白模混合 (3–5 + 0.08T)</text>
+
+  <line x1="974" y1="256" x2="1008" y2="256" stroke="#2563eb" stroke-width="3"/>
+  <text x="1016" y="260" class="sm">传统白模混合 (15 + 0.08T)</text>
+
+  <line x1="974" y1="288" x2="1008" y2="288" stroke="#7c3aed" stroke-width="3"/>
+  <text x="1016" y="292" class="sm">传统三渲二 (60 + 0.03T)</text>
+
+  <rect x="954" y="350" width="218" height="110" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="974" y="378" class="dotlbl" style="fill:#1e40af">对短连载的直白含义</text>
+  <text x="974" y="402" class="sm">S2 仅 25.5 分钟且每集换画风，</text>
+  <text x="974" y="422" class="sm">落在所有重资产交叉点左侧，</text>
+  <text x="974" y="442" class="sm">不自建重基建在财务上理性。</text>
+
+  <text x="520" y="520" text-anchor="middle" class="sm">注：白模 ≠ 商用全绑定成品主角；单角补齐拓扑/UV/绑骨/52 Blendshapes 仍需 36–80 小时人工。</text>
+</svg>

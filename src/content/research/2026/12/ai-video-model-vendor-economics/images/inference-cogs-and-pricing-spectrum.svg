@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">图 2：四代推理架构 1080P 单秒 COGS 塌缩与 2026 年 12 月主流售价谱系</title>
+  <desc id="desc">左图展示四代推理架构从早期未优化扩散 132 GPU 秒、Sora 2 约 $0.13/s、常规优化 H100 $0.015/s 到字节 $30 旧芯片 $0.006/s 的成本塌缩；右图展示 2026 年 12 月主流模型 1080P 官方/会员秒价谱系，从 $0.03/s 地板档到 $0.603/s 旗舰档。</desc>
+  <defs>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#172033}
+      .title{font-size:21px;font-weight:700}
+      .sub{font-size:13.5px;fill:#526071}
+      .panel{font-size:16px;font-weight:700}
+      .h{font-size:13px;font-weight:700}
+      .b{font-size:12px;fill:#334155}
+      .sm{font-size:11.5px;fill:#64748b}
+      .axis{font-size:11.5px;fill:#475569}
+    </style>
+  </defs>
+
+  <rect width="1200" height="480" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" class="title">图 2：四代推理架构 COGS 塌缩 &amp; 2026 年 12 月 1080P 售价谱系</text>
+  <text x="600" y="65" text-anchor="middle" class="sub">“一秒钟战争”的财务底色：常规旗舰 API 推理毛利率达 75%–90%，入口地板价已贴近云卡满载成本线</text>
+
+  <!-- Left Panel: 4-gen COGS Collapse -->
+  <rect x="40" y="88" width="520" height="352" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="66" y="122" class="panel">A. 四代推理架构 1080P 单秒成本演进</text>
+  <text x="66" y="143" class="sm">统一以 USD/秒 衡量（基准估算 + 公开实测锚点）</text>
+
+  <!-- 4 Horizontal Step Cards -->
+  <rect x="66" y="166" width="468" height="54" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="84" y="189" class="h" style="fill:#991b1b">① 未优化扩散（如早期 Wan 2.1 720P）</text>
+  <text x="84" y="209" class="sm">~132 GPU-s / 视频秒（Spheron 实测），远离商业盈利线</text>
+
+  <rect x="66" y="232" width="380" height="54" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="84" y="255" class="h" style="fill:#92400e">② Sora 2（240 GPU-s / 视频秒）</text>
+  <text x="84" y="275" class="sm">投行拆解约 $0.130/s（$1.30 / 10s，含空转更高）</text>
+
+  <rect x="66" y="298" width="290" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="84" y="321" class="h" style="fill:#1e40af">③ MoE + 8 步蒸馏 + FP8（H100）</text>
+  <text x="84" y="341" class="sm">满载 COGS ≈ $0.015/s（¥0.10/s）</text>
+
+  <rect x="66" y="364" width="230" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="84" y="387" class="h" style="fill:#065f46">④ 极限蒸馏 + 字节 $30 旧芯</text>
+  <text x="84" y="407" class="sm">满载 COGS ≈ $0.006/s（¥0.04/s）</text>
+
+  <!-- Right Panel: Dec 2026 Pricing Spectrum -->
+  <rect x="588" y="88" width="572" height="352" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="614" y="122" class="panel">B. 2026 年 12 月主流视频模型售价谱系（USD/秒）</text>
+  <text x="614" y="143" class="sm">x 轴比例：100px = $0.20/s（max $0.65/s）</text>
+
+  <!-- Gridlines: x=760 is 0, 50px per $0.10, max $0.65 = 325px -> x=1085 -->
+  <line x1="760" y1="164" x2="760" y2="394" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="860" y1="164" x2="860" y2="394" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="960" y1="164" x2="960" y2="394" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1060" y1="164" x2="1060" y2="394" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="760" y="412" text-anchor="middle" class="axis">$0</text>
+  <text x="860" y="412" text-anchor="middle" class="axis">$0.20</text>
+  <text x="960" y="412" text-anchor="middle" class="axis">$0.40</text>
+  <text x="1060" y="412" text-anchor="middle" class="axis">$0.60</text>
+
+  <!-- Bars (y step 28px) -->
+  <text x="750" y="182" text-anchor="end" class="b">Seedance 2.6</text>
+  <rect x="760" y="168" width="302" height="19" rx="4" fill="#059669"/>
+  <text x="1070" y="182" class="sm" style="fill:#065f46">$0.603</text>
+
+  <text x="750" y="210" text-anchor="end" class="b">HappyWan 1080P</text>
+  <rect x="760" y="196" width="100" height="19" rx="4" fill="#2563eb"/>
+  <text x="868" y="210" class="sm">$0.200</text>
+
+  <text x="750" y="238" text-anchor="end" class="b">Kling 4.5 API</text>
+  <rect x="760" y="224" width="88" height="19" rx="4" fill="#2563eb"/>
+  <text x="856" y="238" class="sm">$0.175</text>
+
+  <text x="750" y="266" text-anchor="end" class="b">PixVerse V7</text>
+  <rect x="760" y="252" width="71" height="19" rx="4" fill="#3b82f6"/>
+  <text x="839" y="266" class="sm">$0.142</text>
+
+  <text x="750" y="294" text-anchor="end" class="b">Runway Gen-4.5</text>
+  <rect x="760" y="280" width="60" height="19" rx="4" fill="#3b82f6"/>
+  <text x="828" y="294" class="sm">$0.120</text>
+
+  <text x="750" y="322" text-anchor="end" class="b">Kling 4.5 会员折算</text>
+  <rect x="760" y="308" width="43" height="19" rx="4" fill="#d97706"/>
+  <text x="811" y="322" class="sm">$0.085</text>
+
+  <text x="750" y="350" text-anchor="end" class="b">Veo 3.1 Lite 无声</text>
+  <rect x="760" y="336" width="15" height="19" rx="3" fill="#dc2626"/>
+  <text x="783" y="350" class="sm">$0.030（贴成本）</text>
+
+  <text x="750" y="378" text-anchor="end" class="b">Vidu Q4 地板档</text>
+  <rect x="760" y="364" width="7" height="19" rx="2" fill="#dc2626"/>
+  <text x="775" y="378" class="sm">$0.013（¥0.09 补贴）</text>
+
+  <text x="614" y="428" class="sm">旗舰带（$0.12–$0.60/s）单次毛利率 75%–90%+；但重训与折旧仍令独立厂商整体亏损。</text>
+</svg>
