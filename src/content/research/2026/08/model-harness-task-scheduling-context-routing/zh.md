@@ -70,7 +70,7 @@ SubtaskSpec
 
 ## 0. 研究定位与证据边界
 
-本文是一篇工程理论与设计综述，不报告新的受控用户实验、模型排行榜或线上收益结果。论证材料来自三类来源：公开的任务规划、Agent 编排、模型路由和上下文研究；本地 `dsh-quota-router` 的工程设计与测试边界；以及围绕多模型执行的可证伪工程假设。
+本文是一篇工程理论与设计综述，不报告新的受控用户实验、模型排行榜或线上收益结果。论证材料来自三类来源：公开的任务规划、Agent 编排、模型路由和上下文研究；本地 `dsh-quota-router` 的工程设计与测试边界 [17]；以及围绕多模型执行的可证伪工程假设。
 
 本文把证据分为三层：
 
@@ -985,25 +985,25 @@ evidenceRefs
 
 ### 7.1 工作流与 Agent 编排：先定义控制流
 
-Anthropic 对 Agent 系统的公开总结把 prompt chaining、routing、parallelization、orchestrator-workers 和 evaluator-optimizer 作为不同的工作流模式。它的重要启示不是“所有任务都应使用多 Agent”，而是：**先选择控制流，再决定模型调用方式**。简单、可预测的任务可以用固定 workflow；需要动态分解的任务才交给 orchestrator；需要质量闭环的任务则增加 evaluator。
+Anthropic 对 Agent 系统的公开总结把 prompt chaining、routing、parallelization、orchestrator-workers 和 evaluator-optimizer 作为不同的工作流模式 [4]。它的重要启示不是“所有任务都应使用多 Agent”，而是：**先选择控制流，再决定模型调用方式**。简单、可预测的任务可以用固定 workflow；需要动态分解的任务才交给 orchestrator；需要质量闭环的任务则增加 evaluator。
 
 这与本文的“先拆解、后锁路由”一致：orchestrator 的职责是产生可执行的工作结构，不是让每个 worker 在每一步重新竞价模型。
 
 ### 7.2 网关型路由：优化可用性、价格和延迟
 
-LiteLLM Router、OpenRouter Provider Routing、Portkey 等网关/路由产品通常提供模型组、provider 优先级、负载均衡、重试、fallback、预算或健康策略。这些实践非常适合解决 provider 层的问题：某个 endpoint 暂时不可用，应该找哪个等价候选；哪个源便宜；哪个区域延迟更低。
+LiteLLM Router [11]、OpenRouter Provider Routing [12]、Portkey [13] 等网关/路由产品通常提供模型组、provider 优先级、负载均衡、重试、fallback、预算或健康策略。这些实践非常适合解决 provider 层的问题：某个 endpoint 暂时不可用，应该找哪个等价候选；哪个源便宜；哪个区域延迟更低。
 
 但它们的最小决策单位通常是 request 或 completion，而不是带验收条件的 task graph。因此，网关路由可以成为 `quota-router` 的底层能力，却不能替代任务拆解器。它们擅长回答“这次请求发给哪个等价 endpoint”，不一定回答“这个任务应拆成哪些子任务、哪些步骤必须使用同一个执行环境”。
 
 ### 7.3 质量—成本路由：学习一个请求的模型选择
 
-RouteLLM 一类研究把路由看成一个质量—成本分类问题：给定输入，在强模型和弱模型之间选择，以尽量保持质量并降低成本。这条路线说明，模型路由可以被数据驱动，而不是只靠关键词规则。
+RouteLLM [9] 一类研究把路由看成一个质量—成本分类问题：给定输入，在强模型和弱模型之间选择，以尽量保持质量并降低成本。这条路线说明，模型路由可以被数据驱动，而不是只靠关键词规则。
 
 不过，它的难点也正是任务调度的难点：如果训练标签只反映单轮回答质量，路由器可能在长任务中选择了单轮便宜、但整体返工更多的模型。对 quota-router 而言，未来可吸收 RouteLLM 的思想，但训练/评估单位应从 request 扩展到 subtask 或 accepted task，并将 fallback、重试和上下文压缩成本计入标签。
 
 ### 7.4 上下文工程：压缩、检索、记忆和状态图
 
-LLMLingua、LongLLMLingua 等工作表明，prompt compression 可以降低长上下文的 token 负担；“Lost in the Middle”类研究则提醒我们，长上下文即使没有超出窗口，也不等于模型能同样有效地利用所有位置。工程系统因此越来越多采用摘要、检索、记忆、checkpoint 和结构化状态，而不是把全部 transcript 原样塞回模型。
+LLMLingua [14]、LongLLMLingua 等工作表明，prompt compression 可以降低长上下文的 token 负担；“Lost in the Middle” [16] 类研究则提醒我们，长上下文即使没有超出窗口，也不等于模型能同样有效地利用所有位置。工程系统因此越来越多采用摘要、检索、记忆、checkpoint 和结构化状态，而不是把全部 transcript 原样塞回模型。
 
 这类实践与路由的关系是：上下文压缩会改变模型看到的问题，模型选择会改变压缩后的可用空间和质量边界。一个只记 token、不记压缩血缘的调度器，无法解释“为什么换了模型之后结果变差”。
 

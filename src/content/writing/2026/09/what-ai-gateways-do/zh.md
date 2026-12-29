@@ -15,13 +15,13 @@ translationStatus: original
 translationKey: 2026/09/what-ai-gateways-do
 citationUrls:
   - https://docs.litellm.ai/docs/routing
-  - https://github.com/BerriAI/litellm
   - https://portkey.ai/docs/product/ai-gateway
   - https://portkey.ai/docs/product/ai-gateway/fallbacks
   - https://github.com/Helicone/helicone
-  - https://github.com/maximhq/bifrost
   - https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide
   - https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend
+  - https://github.com/maximhq/bifrost
+  - https://github.com/BerriAI/litellm
 ---
 
 “这个模型挂了，换一个不就好了？”
@@ -132,13 +132,13 @@ flowchart LR
 
 ### 2.2 公开方案各自把什么问题放在前面
 
-LiteLLM 的路由文档把调用组织成 model group 和 deployment，并讨论权重、延迟路由、最大并发、cooldown 和 fallback。它适合用来理解：统一接口之后，网关怎样管理多个实际部署。[LiteLLM Routing](https://docs.litellm.ai/docs/routing)
+LiteLLM 的路由文档把调用组织成 model group 和 deployment，并讨论权重、延迟路由、最大并发、cooldown 和 fallback。它适合用来理解：统一接口之后，网关怎样管理多个实际部署。[LiteLLM Routing](https://docs.litellm.ai/docs/routing)[1]
 
-Portkey 的表达方式更像一个可以组合的策略树。目标可以是 provider，也可以是另一个负载均衡或 fallback 策略，于是可以表达“先在一组 Key 里负载均衡，这一组整体失败后再换 provider”。[Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway) [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks)
+Portkey 的表达方式更像一个可以组合的策略树。目标可以是 provider，也可以是另一个负载均衡或 fallback 策略，于是可以表达“先在一组 Key 里负载均衡，这一组整体失败后再换 provider”。[Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway)[2] [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks)[3]
 
-Helicone 更接近可观测性和运营平台，但它把另一个问题放到了前面：请求发出去之后，系统要知道它走了哪条路径、消耗了什么、花了多少，以及失败到底来自网关还是上游。[Helicone GitHub](https://github.com/Helicone/helicone)
+Helicone 更接近可观测性和运营平台，但它把另一个问题放到了前面：请求发出去之后，系统要知道它走了哪条路径、消耗了什么、花了多少，以及失败到底来自网关还是上游。[Helicone GitHub](https://github.com/Helicone/helicone)[4]
 
-Azure 的多后端 AI Gateway 架构则把 token 限流、后端负载均衡、健康检查和 circuit breaking 分开描述。[Azure AI Gateway architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide) 这件事对我很有帮助，因为产品页面常常把它们统称为“可靠性”，但它们处理的并不是同一种状态。
+Azure 的多后端 AI Gateway 架构则把 token 限流、后端负载均衡、健康检查和 circuit breaking 分开描述。[Azure AI Gateway architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide)[5][6] 这件事对我很有帮助，因为产品页面常常把它们统称为“可靠性”，但它们处理的并不是同一种状态。
 
 这些资料不是同一类产品的严格测评。LiteLLM 和 Portkey 更适合拿来理解路由与故障策略，Helicone 更适合观察请求记录、成本和调用链，Azure 更像一份后端治理的架构参照。把它们放在一起看，是为了理清“AI 网关”这四个字下面压着哪几类不同的工作，不打算给它们排座次。
 
@@ -188,7 +188,7 @@ Azure 的多后端 AI Gateway 架构则把 token 限流、后端负载均衡、�
 | LiteLLM | model group / deployment | 多 Provider 统一调用和部署级路由 |
 | Portkey | config / target / policy | fallback、负载均衡和条件策略如何组合 |
 | Helicone | provider / model / metrics | 延迟、成本、质量和调用链如何观测 |
-| Bifrost | virtual key / model catalog / provider key | 治理路由和 Provider、Key 两级自适应调度 |
+| Bifrost[7] | virtual key / model catalog / provider key | 治理路由和 Provider、Key 两级自适应调度 |
 | 资源池型网关 | pool / credential / deployment | 凭证状态、配额、租约和资源级故障如何收敛 |
 
 这几类能力可以组合，但不能互相替代。资源池型网关把凭证和后端资源当成运行时资源；企业平台还要在上面补充租户、预算、合规和组织治理。相反，如果企业已经由云平台管理 deployment 和配额，凭证轮换就不是最主要的问题，网关的重点会转向身份、度量、成本和后端容灾。
@@ -504,10 +504,10 @@ fallback 还可能改变模型质量。更高的成功率不一定意味着更�
 以下公开资料作为概念和架构参照。它们并非同一类型产品的严格横向测评，后面的归纳和判断仍然是基于这些资料及系统设计分析得出的理解。
 
 1. [LiteLLM Routing](https://docs.litellm.ai/docs/routing)：model group、deployment、权重、延迟路由、并发和 cooldown。
-2. [LiteLLM GitHub](https://github.com/BerriAI/litellm)：开源统一模型调用与路由实现。
-3. [Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway)：Gateway 配置、路由和策略组合。
-4. [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks)：fallback、重试和多层目标选择。
-5. [Helicone GitHub](https://github.com/Helicone/helicone)：请求可观测性、调用链和成本记录方向。
-6. [Bifrost GitHub](https://github.com/maximhq/bifrost)：virtual key、模型目录和 Provider/Key 路由治理。
-7. [Azure OpenAI Gateway Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide)：多后端访问、限流、负载均衡和健康治理。
-8. [Azure OpenAI Multi-backend Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend)：token 限流、后端负载均衡、健康检查和 circuit breaking 的架构示例。
+2. [Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway)：Gateway 配置、路由和策略组合。
+3. [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks)：fallback、重试和多层目标选择。
+4. [Helicone GitHub](https://github.com/Helicone/helicone)：请求可观测性、调用链和成本记录方向。
+5. [Azure OpenAI Gateway Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide)：多后端访问、限流、负载均衡和健康治理。
+6. [Azure OpenAI Multi-backend Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend)：token 限流、后端负载均衡、健康检查和 circuit breaking 的架构示例。
+7. [Bifrost GitHub](https://github.com/maximhq/bifrost)：virtual key、模型目录和 Provider/Key 路由治理。
+8. [LiteLLM GitHub](https://github.com/BerriAI/litellm)：开源统一模型调用与路由实现。

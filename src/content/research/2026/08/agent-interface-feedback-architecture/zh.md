@@ -21,9 +21,9 @@ relatedQueries: ["Agent 运行状态反馈", "Agent 结果确认", "Agent 失败
 
 ## 摘要
 
-我做 ChatLab 时，先用未读、正在处理和已读位置回答几个很直接的问题：它还活着吗，我看到哪里，现在要不要回来？后来发现，状态提示还不够；用户还需要知道 Agent 为什么这样做、哪些结果有证据、哪些动作要批准，以及失败后能不能接着做。
+我做 ChatLab [1] 时，先用未读、正在处理和已读位置回答几个很直接的问题：它还活着吗，我看到哪里，现在要不要回来？后来发现，状态提示还不够；用户还需要知道 Agent 为什么这样做、哪些结果有证据、哪些动作要批准，以及失败后能不能接着做。
 
-所以这篇文章把 Agent 界面看成一个控制面，而不只是聊天记录。任务契约说清目标，状态说清进展，证据说明依据，授权划定可发生的动作，检查点决定出错后从哪里继续。Coding Agent Harness 的暂存差异、权限检查和路径逃逸测试，CanonLoom 的候选/正式状态分离，是这套想法的两个具体参照。
+所以这篇文章把 Agent 界面看成一个控制面，而不只是聊天记录。任务契约说清目标，状态说清进展，证据说明依据，授权划定可发生的动作，检查点决定出错后从哪里继续。Coding Agent Harness [2] 的暂存差异、权限检查和路径逃逸测试，CanonLoom [3] 的候选/正式状态分离，是这套想法的两个具体参照。
 
 本文不是系统综述，也不是用户实验报告。它把多个项目中的工程切片抽象为可讨论、可实现、可消融的反馈架构：这些材料只能说明相关边界可以被设计和部分实现，不能说明用户因此更快、更安全或更喜欢。后续需要用错误定位时间、批准前执行率、恢复成功率和用户负担来验证。
 
@@ -554,17 +554,17 @@ Agent 界面的核心问题不是“应该显示多少消息”，而是“人�
 
 ## 参考文献与相关材料
 
-1. Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. *IEEE Transactions on Systems, Man, and Cybernetics*.
-2. Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. *Human Factors*.
-3. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
-4. Suchman, L. (2007). *Human-Machine Reconfigurations*. Cambridge University Press.
-5. 本站，《把 AI 能力放进工程组织前，先定义哪些边界》：上下文、职责、授权与度量边界。
-6. 本站，《开发者生产力不是工具目录，而是一个反馈系统》：可信反馈、失败诊断与恢复回路。
-7. 本站，《数据度量不是报表，而是一套可复算的组织协作协议》：任务、状态、事件与指标层级。
-8. 本站，`dsh-skin-chatlab`：以 IM 语义表达 Agent session、运行、预览、未读和已读状态。
-9. 本站，`dsh-plugin-toolbox`：以 working activity、侧栏和事件轨迹提高 Agent 工作的可见性。
-10. Liyuk (2026). [Coding Agent Harness Study](https://github.com/Liyuk/claude-code-harness-study). 受限执行、能力权限、审批、暂存差异与事件轨迹。
-11. Liyuk (2026). [CanonLoom](https://github.com/Liyuk/canonloom). 可恢复、可审计、作者批准的长篇叙事状态生产协议。
+1. 本站，`dsh-skin-chatlab`：以 IM 语义表达 Agent session、运行、预览、未读和已读状态。
+2. Liyuk (2026). [Coding Agent Harness Study](https://github.com/Liyuk/claude-code-harness-study). 受限执行、能力权限、审批、暂存差异与事件轨迹。
+3. Liyuk (2026). [CanonLoom](https://github.com/Liyuk/canonloom). 可恢复、可审计、作者批准的长篇叙事状态生产协议。
+4. Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. *IEEE Transactions on Systems, Man, and Cybernetics*.
+5. Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. *Human Factors*.
+6. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
+7. Suchman, L. (2007). *Human-Machine Reconfigurations*. Cambridge University Press.
+8. 本站，《把 AI 能力放进工程组织前，先定义哪些边界》：上下文、职责、授权与度量边界。
+9. 本站，《开发者生产力不是工具目录，而是一个反馈系统》：可信反馈、失败诊断与恢复回路。
+10. 本站，《数据度量不是报表，而是一套可复算的组织协作协议》：任务、状态、事件与指标层级。
+11. 本站，`dsh-plugin-toolbox`：以 working activity、侧栏和事件轨迹提高 Agent 工作的可见性。
 
 ## 作者信息与声明
 

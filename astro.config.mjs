@@ -9,6 +9,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { rehypeScrollWrap } from './src/lib/rehype-scroll-wrap.mjs';
 import { rehypeImageAttrs } from './src/lib/rehype-image-attrs.mjs';
+import { rehypeCitations } from './src/lib/rehype-citations.mjs';
 
 const routeDateIndex = new Map();
 for await (const file of glob('src/content/**/*.{md,mdx}')) {
@@ -98,6 +99,8 @@ export default defineConfig({
         rehypeScrollWrap,
         // Intrinsic width/height + lazy loading for content images under public/.
         rehypeImageAttrs,
+        // Bidirectional clickable links between inline [N] citations and References entries.
+        rehypeCitations,
       ],
     }),
     // Skip Shiki for `mermaid` blocks so rehype-mermaid can render them to SVG.

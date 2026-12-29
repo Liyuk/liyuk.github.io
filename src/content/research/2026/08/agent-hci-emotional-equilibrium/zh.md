@@ -90,19 +90,19 @@ relatedQueries: ["Agent 人机交互", "AI 代理 用户压力", "Agent 委托�
 
 ### 3.1 进展、胜任与真实效能
 
-进度原则把正向工作体验与“可见的小步进展”联系起来。自我决定理论将自主、胜任与关系视为重要的内在动机需求。自我效能理论则强调，个体对自己完成特定任务的判断，会受到过往成功经验、反馈和情境解释的影响。这些理论让我看到，用户看到任务从意图走向结果时，获得的并不只是“系统完成了”，还可能是“我能让事情发生”。
+进度原则 [1] 把正向工作体验与“可见的小步进展”联系起来。自我决定理论 [2] 将自主、胜任与关系视为重要的内在动机需求。自我效能理论 [3] 则强调，个体对自己完成特定任务的判断，会受到过往成功经验、反馈和情境解释的影响。这些理论让我看到，用户看到任务从意图走向结果时，获得的并不只是“系统完成了”，还可能是“我能让事情发生”。
 
 但 Agent 场景多了一层归因问题。用户并不亲自执行每一个中间动作，结果却可能仍被体验为自己的行动延伸。这个归因是否成立，取决于结果是否可追踪、是否符合意图、是否能被核验，以及用户是否在关键判断处保有权力。真实结果因此可能比纯符号奖励更有意义，但也可能让错误归因更难察觉。
 
 ### 3.2 社会存在与角色框架
 
-人—人协作中的社会临场感、共同认知和在场感说明，用户需要知道协作者是否在场、彼此是否理解当前状态，以及如何形成共同认知。Agent 界面借用聊天气泡、头像、正在处理提示、已读和未读等模式，可能降低理解成本、提供连续性和在场感。
+人—人协作中的社会临场感、共同认知 [4] 和在场感 [5] 说明，用户需要知道协作者是否在场、彼此是否理解当前状态，以及如何形成共同认知。Agent 界面借用聊天气泡、头像、正在处理提示、已读和未读等模式，可能降低理解成本、提供连续性和在场感。
 
-不过，熟悉的界面也会改变角色归因。一个 Agent 被呈现为工具、助手、队友、下属或“正在处理事情的同事”，用户可能因此改变对它的责任期待和信任方式。ChatLab 的飞书式 1:1 皮肤是一份有价值的设计材料，但它只能说明这种表达方式可以实现，不能说明它一定提升了能动性或信任。若要研究其心理作用，需要把界面熟悉度、角色呈现、社会临场感和 Agent 客观表现分开操纵。
+不过，熟悉的界面也会改变角色归因。一个 Agent 被呈现为工具、助手、队友、下属或“正在处理事情的同事”，用户可能因此改变对它的责任期待和信任方式。ChatLab 的飞书式 1:1 皮肤 [6] 是一份有价值的设计材料，但它只能说明这种表达方式可以实现，不能说明它一定提升了能动性或信任。若要研究其心理作用，需要把界面熟悉度、角色呈现、社会临场感和 Agent 客观表现分开操纵。
 
 ### 3.3 认知卸载、自动化偏差与技能保持
 
-认知卸载可以降低当前任务的工作记忆负担，自动化也可以把人从重复执行中解放出来。但自动化研究长期提醒我们另一面：系统稳定承担某个环节后，人可能减少监控、失去情境模型，等系统失效时才发现自己不容易接管。
+认知卸载可以降低当前任务的工作记忆负担 [7]，自动化也可以把人从重复执行中解放出来。但自动化研究长期提醒我们另一面：系统稳定承担某个环节后，人可能减少监控、失去情境模型，等系统失效时才发现自己不容易接管 [8]。
 
 这些概念不能直接推出“使用 Agent 必然导致技能退化”。至少要区分三种结果：
 
@@ -114,7 +114,7 @@ relatedQueries: ["Agent 人机交互", "AI 代理 用户压力", "Agent 委托�
 
 ### 3.4 信任校准与适当依赖
 
-信任研究的核心不是让用户“更信任”系统，而是让信任与真实能力匹配。适当依赖意味着：Agent 擅长的地方可以交给它，明显不可靠的地方要保留判断。我更想追问的是：重复成功带来的轻松体验，会不会反过来改变可靠性判断。
+信任研究的核心不是让用户“更信任”系统，而是让信任与真实能力匹配 [9]。适当依赖意味着：Agent 擅长的地方可以交给它，明显不可靠的地方要保留判断。我更想追问的是：重复成功带来的轻松体验，会不会反过来改变可靠性判断。
 
 这个反向路径仍是待验证的研究假设。高能动性体验也可能带来更多责任感和主动监控，而不是更少监控。P2 必须把两种相反机制都纳入实验：
 
@@ -473,18 +473,18 @@ Agent 交互最有价值的地方，不只是替人完成更多动作，而是�
 
 ## 参考文献与相关材料
 
-1. Bandura, A. (1997). *Self-Efficacy: The Exercise of Control*. W. H. Freeman.
+1. Amabile, T. M., & Kramer, S. J. (2011). *The Progress Principle*. Harvard Business Review Press.
 2. Deci, E. L., & Ryan, R. M. (2000). The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior. *Psychological Inquiry*.
-3. Amabile, T. M., & Kramer, S. J. (2011). *The Progress Principle*. Harvard Business Review Press.
-4. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
-5. Clark, H. H., & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on Socially Shared Cognition*.
-6. Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. *Cognitive Science*.
-7. Calvo, R. A., & Peters, D. (2014). *Positive Computing*. MIT Press.
+3. Bandura, A. (1997). *Self-Efficacy: The Exercise of Control*. W. H. Freeman.
+4. Clark, H. H., & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on Socially Shared Cognition*.
+5. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
+6. 本站，`dsh-skin-chatlab`：以聊天式界面表达 Agent 会话、运行、未读与已读状态的设计材料。
+7. Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. *Cognitive Science*.
 8. Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. *IEEE Transactions on Systems, Man, and Cybernetics*.
 9. Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. *Human Factors*.
-10. 本站，《把 AI 能力放进工程组织前，先定义哪些边界》：上下文、职责、授权与度量边界。
-11. 本站，《开发者生产力不是工具目录，而是一个反馈系统》：可信反馈、可诊断失败与可恢复回路。
-12. 本站，`dsh-skin-chatlab`：以聊天式界面表达 Agent 会话、运行、未读与已读状态的设计材料。
+10. Calvo, R. A., & Peters, D. (2014). *Positive Computing*. MIT Press.
+11. 本站，《把 AI 能力放进工程组织前，先定义哪些边界》：上下文、职责、授权与度量边界。
+12. 本站，《开发者生产力不是工具目录，而是一个反馈系统》：可信反馈、可诊断失败与可恢复回路。
 13. 本站，`dsh-plugin-toolbox`：以状态机、工具轨迹和侧栏可观测性支撑 Agent 工作的设计记录。
 
 ## 作者信息与声明

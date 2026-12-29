@@ -85,25 +85,25 @@ The boundary has four parts:
 
 ### 3.1 Progress, competence, and real efficacy
 
-The progress principle connects positive work experience with visible small steps. Self-determination theory treats autonomy, competence, and relatedness as important intrinsic needs. Self-efficacy theory emphasizes that judgments about completing a task are shaped by prior success, feedback, and situational interpretation. These theories suggest that seeing intention become a result may produce not only “the system completed it,” but also “I can make this happen.”
+The progress principle [1] connects positive work experience with visible small steps. Self-determination theory [2] treats autonomy, competence, and relatedness as important intrinsic needs. Self-efficacy theory [3] emphasizes that judgments about completing a task are shaped by prior success, feedback, and situational interpretation. These theories suggest that seeing intention become a result may produce not only “the system completed it,” but also “I can make this happen.”
 
 Agent work adds an attribution problem. The user does not perform every intermediate action, yet may experience the result as an extension of their own action. Whether that attribution is warranted depends on traceability, alignment with intent, verifiability, and retained power at critical decisions. Real outcomes may therefore matter more than symbolic rewards, while also making mistaken attribution harder to notice.
 
 ### 3.2 Social presence and role framing
 
-Social presence, common ground, and awareness in human collaboration show that people need to know whether a collaborator is present, whether the current state is mutually understood, and how common ground is formed. Chat bubbles, avatars, typing indicators, and read/unread positions may reduce the cost of understanding and provide continuity.
+Social presence, common ground [4], and awareness [5] in human collaboration show that people need to know whether a collaborator is present, whether the current state is mutually understood, and how common ground is formed. Chat bubbles, avatars, typing indicators, and read/unread positions may reduce the cost of understanding and provide continuity.
 
-Familiar interfaces also change role attribution. An Agent presented as a tool, assistant, teammate, subordinate, or “a colleague working on something” may invite different expectations of responsibility and trust. A Feishu-like 1:1 ChatLab skin is useful design material, but it only shows that the expression can be implemented. Its psychological effects require separating interface familiarity, role framing, social presence, and objective Agent performance.
+Familiar interfaces also change role attribution. An Agent presented as a tool, assistant, teammate, subordinate, or “a colleague working on something” may invite different expectations of responsibility and trust. A Feishu-like 1:1 ChatLab skin [6] is useful design material, but it only shows that the expression can be implemented. Its psychological effects require separating interface familiarity, role framing, social presence, and objective Agent performance.
 
 ### 3.3 Cognitive offloading, automation bias, and skill maintenance
 
-Cognitive offloading can reduce working-memory load, and automation can free people from repetitive execution. Automation research also highlights the other side: stable systems can invite automation bias, complacency, and out-of-the-loop problems. In Agent work, the hidden execution layer may reduce stress while also reducing opportunities to practice, explain, and recover manually.
+Cognitive offloading can reduce working-memory load [7], and automation can free people from repetitive execution. Automation research also highlights the other side: stable systems can invite automation bias, complacency, and out-of-the-loop problems [8]. In Agent work, the hidden execution layer may reduce stress while also reducing opportunities to practice, explain, and recover manually.
 
 The key distinction is not “automation good” versus “automation bad,” but whether the system preserves a usable model and a viable return path. Capability can be reallocated toward problem definition, planning, judgment, and acceptance without disappearing. A short-term feeling of being unable to start may be skill-access friction rather than skill loss.
 
 ### 3.4 Trust calibration and appropriate reliance
 
-Trust in automation is not the same as positive sentiment. Appropriate reliance means using a system when it is likely to help and withholding reliance when it is likely to fail. An Agent that feels smooth but provides no evidence can generate over-trust; one that exposes uncertainty and offers recovery may create more accurate trust even when it fails occasionally.
+Trust in automation is not the same as positive sentiment [9]. Appropriate reliance means using a system when it is likely to help and withholding reliance when it is likely to fail. An Agent that feels smooth but provides no evidence can generate over-trust; one that exposes uncertainty and offers recovery may create more accurate trust even when it fails occasionally.
 
 Two competing paths should therefore remain open:
 
@@ -399,18 +399,18 @@ The sweet trap asks not whether people like useful systems, but: **when a system
 
 ## References and related materials
 
-1. Bandura, A. (1997). *Self-Efficacy: The Exercise of Control*. W. H. Freeman.
+1. Amabile, T. M., & Kramer, S. J. (2011). *The Progress Principle*. Harvard Business Review Press.
 2. Deci, E. L., & Ryan, R. M. (2000). The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior. *Psychological Inquiry*.
-3. Amabile, T. M., & Kramer, S. J. (2011). *The Progress Principle*. Harvard Business Review Press.
-4. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
-5. Clark, H. H., & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on Socially Shared Cognition*.
-6. Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. *Cognitive Science*.
-7. Calvo, R. A., & Peters, D. (2014). *Positive Computing*. MIT Press.
+3. Bandura, A. (1997). *Self-Efficacy: The Exercise of Control*. W. H. Freeman.
+4. Clark, H. H., & Brennan, S. E. (1991). Grounding in communication. In *Perspectives on Socially Shared Cognition*.
+5. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
+6. This site, `dsh-skin-chatlab`: design material expressing Agent sessions, runtime, unread, and read state through a chat interface.
+7. Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. *Cognitive Science*.
 8. Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. *IEEE Transactions on Systems, Man, and Cybernetics*.
 9. Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. *Human Factors*.
-10. This site, “Before Putting AI Capability into an Engineering Organization, Define These Boundaries First”: context, responsibility, authorization, and measurement boundaries.
-11. This site, “Developer Productivity Is Not a Tool Catalog but a Feedback System”: trusted feedback, diagnosable failure, and recoverable loops.
-12. This site, `dsh-skin-chatlab`: design material expressing Agent sessions, runtime, unread, and read state through a chat interface.
+10. Calvo, R. A., & Peters, D. (2014). *Positive Computing*. MIT Press.
+11. This site, “Before Putting AI Capability into an Engineering Organization, Define These Boundaries First”: context, responsibility, authorization, and measurement boundaries.
+12. This site, “Developer Productivity Is Not a Tool Catalog but a Feedback System”: trusted feedback, diagnosable failure, and recoverable loops.
 13. This site, `dsh-plugin-toolbox`: design records using state machines, tool traces, and sidebar observability to support Agent work.
 
 ## Author information and declarations

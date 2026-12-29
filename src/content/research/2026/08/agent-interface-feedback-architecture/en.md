@@ -22,9 +22,9 @@ relatedQueries: ["agent status feedback design", "human-in-the-loop agent interf
 
 ## Abstract
 
-When I built ChatLab, I first used unread state, processing state, and read position to answer simple questions: is it still alive, where did I stop, and do I need to come back now? I later found that state cues were not enough. Users also need to know why an Agent acted, which results have evidence, which actions require approval, and whether work can continue after failure.
+When I built ChatLab [1], I first used unread state, processing state, and read position to answer simple questions: is it still alive, where did I stop, and do I need to come back now? I later found that state cues were not enough. Users also need to know why an Agent acted, which results have evidence, which actions require approval, and whether work can continue after failure.
 
-This study therefore treats an Agent interface as a control surface rather than merely a chat transcript. A task contract defines the goal, state expresses progress, evidence explains grounds, authorization limits possible actions, and checkpoints determine where to continue after an error. Staged diffs, permission checks, and path-escape tests in Coding Agent Harness, together with the separation between candidate and formal states in CanonLoom, are two concrete references for this idea.
+This study therefore treats an Agent interface as a control surface rather than merely a chat transcript. A task contract defines the goal, state expresses progress, evidence explains grounds, authorization limits possible actions, and checkpoints determine where to continue after an error. Staged diffs, permission checks, and path-escape tests in Coding Agent Harness [2], together with the separation between candidate and formal states in CanonLoom [3], are two concrete references for this idea.
 
 This is neither a systematic review nor a user study. It abstracts engineering slices from several projects into a feedback architecture that can be discussed, implemented, and ablated. These materials show only that the relevant boundaries can be designed and partly implemented; they do not show that users become faster, safer, or more satisfied. Follow-up work must validate error-localization time, pre-approval execution rate, recovery success, and user burden.
 
@@ -503,17 +503,17 @@ A good Agent interface neither forces people to watch forever nor removes them f
 
 ## References and related materials
 
-1. Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. *IEEE Transactions on Systems, Man, and Cybernetics*.
-2. Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. *Human Factors*.
-3. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
-4. Suchman, L. (2007). *Human-Machine Reconfigurations*. Cambridge University Press.
-5. This site, “Before Putting AI Capability into an Engineering Organization, Define These Boundaries First”: context, responsibility, authorization, and measurement boundaries.
-6. This site, “Developer Productivity Is Not a Tool Catalog but a Feedback System”: trusted feedback, failure diagnosis, and recovery loops.
-7. This site, “Data Measurement Is Not a Dashboard but a Recomputable Organizational Collaboration Protocol”: task, state, event, and metric layers.
-8. This site, `dsh-skin-chatlab`: IM semantics for Agent sessions, runtime, previews, unread, and read state.
-9. This site, `dsh-plugin-toolbox`: working activity, sidebars, and event traces for Agent visibility.
-10. Liyuk (2026). [Coding Agent Harness Study](https://github.com/Liyuk/claude-code-harness-study). Restricted execution, capability permissions, approval, staged diffs, and event traces.
-11. Liyuk (2026). [CanonLoom](https://github.com/Liyuk/canonloom). Recoverable, auditable, author-approved long-form narrative state production.
+1. This site, `dsh-skin-chatlab`: IM semantics for Agent sessions, runtime, previews, unread, and read state.
+2. Liyuk (2026). [Coding Agent Harness Study](https://github.com/Liyuk/claude-code-harness-study). Restricted execution, capability permissions, approval, staged diffs, and event traces.
+3. Liyuk (2026). [CanonLoom](https://github.com/Liyuk/canonloom). Recoverable, auditable, author-approved long-form narrative state production.
+4. Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. *IEEE Transactions on Systems, Man, and Cybernetics*.
+5. Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. *Human Factors*.
+6. Dourish, P., & Bellotti, V. (1992). Awareness and coordination in shared workspaces. *CSCW*.
+7. Suchman, L. (2007). *Human-Machine Reconfigurations*. Cambridge University Press.
+8. This site, “Before Putting AI Capability into an Engineering Organization, Define These Boundaries First”: context, responsibility, authorization, and measurement boundaries.
+9. This site, “Developer Productivity Is Not a Tool Catalog but a Feedback System”: trusted feedback, failure diagnosis, and recovery loops.
+10. This site, “Data Measurement Is Not a Dashboard but a Recomputable Organizational Collaboration Protocol”: task, state, event, and metric layers.
+11. This site, `dsh-plugin-toolbox`: working activity, sidebars, and event traces for Agent visibility.
 
 ## Author information and declarations
 
