@@ -59,15 +59,15 @@ The study combines several base models and builds intervals from realized histor
 
 ## 2. Related Work
 
-**Damped trends and forecast combinations.** Damped trends (Gardner & McKenzie, 1985) attenuate extrapolated trends; forecast combinations have been studied by Bates and Granger (1969), among others. The top-k average and the fixed use of a damped trend at long horizons follow these approaches.
+**Damped trends and forecast combinations.** Damped trends (Gardner & McKenzie, 1985) [6] attenuate extrapolated trends; forecast combinations have been studied by Bates and Granger (1969) [2], among others. The top-k average and the fixed use of a damped trend at long horizons follow these approaches.
 
-**Information across series.** Global modeling and modeling each series separately are alternative ways to forecast a group of time series (Montero-Manso & Hyndman, 2021). This study uses cross-series information in two ways: a gradient-boosting model pooled across 70 cities and shrinkage of each city's momentum toward its tier's mean (first-, second-, or third-tier cities).
+**Information across series.** Global modeling and modeling each series separately are alternative ways to forecast a group of time series (Montero-Manso & Hyndman, 2021) [9]. This study uses cross-series information in two ways: a gradient-boosting model pooled across 70 cities and shrinkage of each city's momentum toward its tier's mean (first-, second-, or third-tier cities).
 
-**Foundation models.** Zero-shot time-series foundation models can forecast without training on the target data (Ansari et al., 2025, Chronos-2). Chronos-2 is included as an optional base model.
+**Foundation models.** Zero-shot time-series foundation models can forecast without training on the target data (Ansari et al., 2025 [1], Chronos-2). Chronos-2 is included as an optional base model.
 
-**House price momentum and reversion.** For US repeat-sales indices, Case and Shiller (1989) found that annual changes in citywide indices were followed by changes in the same direction, amounting to one-quarter to one-half of the previous year's change, with weak evidence of seasonality. Glaeser and Nathanson's (2017) extrapolative-expectations model produces one-year momentum, five-year mean reversion, and excess volatility relative to fundamentals. Capozza et al. (2002) estimated serial-correlation and reversion coefficients for 62 US metropolitan areas; both varied with city size, income growth, population growth, and construction costs. These studies suggest that short-term momentum and long-term reversion can coexist. US findings do not by themselves establish the same pattern for China's 70 cities. This study uses an unchanged-price baseline to examine historical performance at different horizons.
+**House price momentum and reversion.** For US repeat-sales indices, Case and Shiller (1989) [4] found that annual changes in citywide indices were followed by changes in the same direction, amounting to one-quarter to one-half of the previous year's change, with weak evidence of seasonality. Glaeser and Nathanson's (2017) [7] extrapolative-expectations model produces one-year momentum, five-year mean reversion, and excess volatility relative to fundamentals. Capozza et al. (2002) [3] estimated serial-correlation and reversion coefficients for 62 US metropolitan areas; both varied with city size, income growth, population growth, and construction costs. These studies suggest that short-term momentum and long-term reversion can coexist. US findings do not by themselves establish the same pattern for China's 70 cities. This study uses an unchanged-price baseline to examine historical performance at different horizons.
 
-**China.** Fang, Gu, Xiong, and Zhou (2016) constructed a 120-city price index from developers' successive sales of new homes for 2003 to 2013; Wu, Deng, and Liu (2014) examined the construction of Chinese house price indices. This study uses an equal-weighted average of the National Bureau of Statistics' 70-city indices and does not examine measurement error in those indices, a limitation discussed in §6.3.
+**China.** Fang, Gu, Xiong, and Zhou (2016) [5] constructed a 120-city price index from developers' successive sales of new homes for 2003 to 2013; Wu, Deng, and Liu (2014) [13] examined the construction of Chinese house price indices. This study uses an equal-weighted average of the National Bureau of Statistics' 70-city indices and does not examine measurement error in those indices, a limitation discussed in §6.3.
 
 ## 3. Data and Methods
 
@@ -331,7 +331,7 @@ For the national and Beijing series from 2011-02, the v0.2 algorithm is rerun at
 
 ### 5.5 Citation Check
 
-The v0.2 references were checked against their original abstracts. Its descriptions of Capozza et al. (2002) and Fang et al. (2016) were accurate. Piazzesi and Schneider (2009) described a “small cluster” of households, not “many”; v0.2 **overstated** this. Glaeser and Nathanson (2017) found **one-year momentum and five-year mean reversion**, contrary to v0.2's five-year approach. Case and Shiller (1989) found weak evidence of seasonality, yet v0.2 assigned seasonality a 25% weight. For Rapach and Strauss (2009) and a few other references, only existence was confirmed; contents were not checked.
+The v0.2 references were checked against their original abstracts. Its descriptions of Capozza et al. (2002) [3] and Fang et al. (2016) [5] were accurate. Piazzesi and Schneider (2009) [10] described a “small cluster” of households, not “many”; v0.2 **overstated** this. Glaeser and Nathanson (2017) [7] found **one-year momentum and five-year mean reversion**, contrary to v0.2's five-year approach. Case and Shiller (1989) [4] found weak evidence of seasonality, yet v0.2 assigned seasonality a 25% weight. For Rapach and Strauss (2009) [11] and a few other references, only existence was confirmed; contents were not checked.
 
 ## 6. Discussion and Limitations
 
@@ -347,7 +347,7 @@ Scoring origins from 2019 onward cover one complete downturn, while nearly all e
 
 ### 6.3 Index Measurement
 
-This study uses the equal-weighted average of the National Bureau of Statistics' 70-city indices as its price measure. It does not test how well the index represents transaction prices or evaluate equal weighting. Chinese house price index construction has been studied separately (Wu, Deng & Liu, 2014); Fang et al. (2016) constructed their own 120-city new-home index. These measurement questions are outside this analysis.
+This study uses the equal-weighted average of the National Bureau of Statistics' 70-city indices as its price measure. It does not test how well the index represents transaction prices or evaluate equal weighting. Chinese house price index construction has been studied separately (Wu, Deng & Liu, 2014) [13]; Fang et al. (2016) [5] constructed their own 120-city new-home index. These measurement questions are outside this analysis.
 
 ### 6.4 Other Limitations
 

@@ -16,13 +16,13 @@ translationStatus: reviewed
 translationKey: 2026/09/what-ai-gateways-do
 citationUrls:
   - https://docs.litellm.ai/docs/routing
-  - https://github.com/BerriAI/litellm
   - https://portkey.ai/docs/product/ai-gateway
   - https://portkey.ai/docs/product/ai-gateway/fallbacks
   - https://github.com/Helicone/helicone
-  - https://github.com/maximhq/bifrost
   - https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide
   - https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend
+  - https://github.com/maximhq/bifrost
+  - https://github.com/BerriAI/litellm
 ---
 
 “The model is down. Why not just switch to another one?”
@@ -133,13 +133,13 @@ flowchart LR
 
 ### 2.2 What public designs put first
 
-LiteLLM's routing documentation organizes calls around model groups and deployments, and discusses weights, latency routing, maximum concurrency, cooldown, and fallback. It is useful for understanding how a Gateway manages multiple concrete deployments behind a unified interface. [LiteLLM Routing](https://docs.litellm.ai/docs/routing)
+LiteLLM's routing documentation organizes calls around model groups and deployments, and discusses weights, latency routing, maximum concurrency, cooldown, and fallback. It is useful for understanding how a Gateway manages multiple concrete deployments behind a unified interface. [LiteLLM Routing](https://docs.litellm.ai/docs/routing)[1]
 
-Portkey presents something closer to a composable policy tree. A target can be a provider, or another load-balancing or fallback policy, which allows a configuration such as “load-balance across a group of keys, then switch providers if that group fails as a whole.” [Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway) [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks)
+Portkey presents something closer to a composable policy tree. A target can be a provider, or another load-balancing or fallback policy, which allows a configuration such as “load-balance across a group of keys, then switch providers if that group fails as a whole.” [Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway)[2] [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks)[3]
 
-Helicone is closer to an observability and operations platform, but it puts another question in the foreground: after a request is sent, the system should know which path it took, what it consumed, what it cost, and whether the failure came from the Gateway or the upstream. [Helicone GitHub](https://github.com/Helicone/helicone)
+Helicone is closer to an observability and operations platform, but it puts another question in the foreground: after a request is sent, the system should know which path it took, what it consumed, what it cost, and whether the failure came from the Gateway or the upstream. [Helicone GitHub](https://github.com/Helicone/helicone)[4]
 
-Azure's multi-backend AI Gateway architecture describes token throttling, backend load balancing, health checks, and circuit breaking as separate concerns. [Azure AI Gateway architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide) That distinction is useful because product pages often call all of them “reliability,” even though they govern different kinds of state.
+Azure's multi-backend AI Gateway architecture describes token throttling, backend load balancing, health checks, and circuit breaking as separate concerns. [Azure AI Gateway architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide)[5][6] That distinction is useful because product pages often call all of them “reliability,” even though they govern different kinds of state.
 
 These sources are not a strict comparison of products from the same category. LiteLLM and Portkey are useful references for routing and failure policy; Helicone is useful for request records, cost, and call chains; Azure is closer to a backend-governance architecture reference. Putting them together is not a ranking exercise. It is a way to see how many different kinds of work sit underneath the four words “AI Gateway.”
 
@@ -189,7 +189,7 @@ When these public designs are placed next to this resource-scheduling model, the
 | LiteLLM | model group / deployment | How should multiple providers and deployments be called and routed? |
 | Portkey | config / target / policy | How should fallback, load balancing, and conditional policy compose? |
 | Helicone | provider / model / metrics | How should latency, cost, quality, and call chains be observed? |
-| Bifrost | virtual key / model catalog / provider key | How should governance routing adapt across providers and keys? |
+| Bifrost[7] | virtual key / model catalog / provider key | How should governance routing adapt across providers and keys? |
 | Resource-pool Gateway | pool / credential / deployment | How should credential state, quota, leases, and resource failures converge? |
 
 These capabilities can be combined, but they do not replace one another. A resource-pool Gateway treats credentials and backend resources as runtime resources; an enterprise platform adds tenants, budgets, compliance, and organizational governance on top. Conversely, if a cloud platform already manages deployments and quotas, credential rotation is no longer the central problem. The Gateway's focus shifts toward identity, measurement, cost, and backend resilience.
@@ -505,10 +505,10 @@ Being able to explain those questions along one request path is the beginning of
 The following public sources serve as conceptual and architectural references. They are not a strict like-for-like product comparison; the synthesis and judgments below are derived from these sources together with systems-design analysis.
 
 1. [LiteLLM Routing](https://docs.litellm.ai/docs/routing): model groups, deployments, weights, latency routing, concurrency, and cooldown.
-2. [LiteLLM GitHub](https://github.com/BerriAI/litellm): an open-source unified model-calling and routing implementation.
-3. [Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway): Gateway configuration, routing, and policy composition.
-4. [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks): fallback, retry, and layered target selection.
-5. [Helicone GitHub](https://github.com/Helicone/helicone): request observability, call chains, and cost-recording direction.
-6. [Bifrost GitHub](https://github.com/maximhq/bifrost): virtual keys, model catalogs, and provider/key routing governance.
-7. [Azure OpenAI Gateway Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide): multi-backend access, throttling, load balancing, and health governance.
-8. [Azure OpenAI Multi-backend Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend): an architecture example covering token throttling, backend load balancing, health checks, and circuit breaking.
+2. [Portkey AI Gateway](https://portkey.ai/docs/product/ai-gateway): Gateway configuration, routing, and policy composition.
+3. [Portkey Fallbacks](https://portkey.ai/docs/product/ai-gateway/fallbacks): fallback, retry, and layered target selection.
+4. [Helicone GitHub](https://github.com/Helicone/helicone): request observability, call chains, and cost-recording direction.
+5. [Azure OpenAI Gateway Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide): multi-backend access, throttling, load balancing, and health governance.
+6. [Azure OpenAI Multi-backend Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend): an architecture example covering token throttling, backend load balancing, health checks, and circuit breaking.
+7. [Bifrost GitHub](https://github.com/maximhq/bifrost): virtual keys, model catalogs, and provider/key routing governance.
+8. [LiteLLM GitHub](https://github.com/BerriAI/litellm): an open-source unified model-calling and routing implementation.

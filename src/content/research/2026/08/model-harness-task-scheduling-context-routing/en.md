@@ -71,7 +71,7 @@ The central claim is therefore not that a router should plan everything. It is t
 
 ## 0. Research position and evidence boundary
 
-This is an engineering theory and design review. It does not report a new controlled user experiment, model leaderboard, or production gain. Its material comes from public work on task planning, Agent orchestration, model routing, and context; the local engineering and test boundary of `dsh-quota-router`; and falsifiable engineering hypotheses about multi-model execution.
+This is an engineering theory and design review. It does not report a new controlled user experiment, model leaderboard, or production gain. Its material comes from public work on task planning, Agent orchestration, model routing, and context; the local engineering and test boundary of `dsh-quota-router` [17]; and falsifiable engineering hypotheses about multi-model execution.
 
 The study separates three kinds of evidence:
 
@@ -466,7 +466,7 @@ Routing-before compression, routing-after compression, and switch-time compressi
 
 ## 7. Industry and comparison points
 
-Agent workflow research emphasizes choosing a control flow—prompt chaining, routing, parallelization, orchestrator-workers, or evaluator-optimizer—before choosing individual model calls. Gateway routers such as LiteLLM Router, OpenRouter Provider Routing, and Portkey focus on provider availability, price, latency, retries, and fallback. Quality-cost routers such as RouteLLM treat routing as a data-driven model-selection problem. Context-engineering work such as LLMLingua and Lost in the Middle shows that token reduction and effective context use are separate concerns.
+Agent workflow research emphasizes choosing a control flow—prompt chaining, routing, parallelization, orchestrator-workers, or evaluator-optimizer—before choosing individual model calls [4]. Gateway routers such as LiteLLM Router [11], OpenRouter Provider Routing [12], and Portkey [13] focus on provider availability, price, latency, retries, and fallback. Quality-cost routers such as RouteLLM [9] treat routing as a data-driven model-selection problem. Context-engineering work such as LLMLingua [14] and Lost in the Middle [16] shows that token reduction and effective context use are separate concerns.
 
 These systems solve different segments:
 
@@ -480,7 +480,7 @@ These systems solve different segments:
 | Current dsh-quota-router | turn/profile/source  | Quota, fallback, attribution          | Not complete            | Same-profile fallback    |
 | Target dsh-quota-router  | subtask/policy/lease | Capability match and bounded recovery | Upper layer provides it | Same-capability fallback |
 
-Recent routing benchmarks and Agent orchestration work also show that trajectory-level and step-level dynamic routing are legitimate research directions. The conclusion is not that switching is bad. It is that switching needs a contract, capability evidence, failure signal, and acceptance boundary. A lease is a default execution and attribution boundary, not a prohibition on explicit escalation.
+Recent routing benchmarks and Agent orchestration work [18][19][20][21][22] also show that trajectory-level and step-level dynamic routing are legitimate research directions. The conclusion is not that switching is bad. It is that switching needs a contract, capability evidence, failure signal, and acceptance boundary. A lease is a default execution and attribution boundary, not a prohibition on explicit escalation.
 
 ## 8. The minimal engineering slice of `dsh-quota-router`
 

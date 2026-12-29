@@ -620,6 +620,28 @@ a.cadence-year:hover { color: var(--accent); text-decoration: underline; }
 .prose ul ul, .prose ol ol, .prose ul ol, .prose ol ul { margin: .35em 0; }
 .prose hr { margin: 2.4em 0; border: none; border-top: 1px solid var(--line-strong); }
 
+/* Citations & GFM footnotes: clickable superscript markers, scroll margin for sticky nav, and target highlight. */
+.prose .cite-ref,
+.prose sup:has(> a[data-footnote-ref]) { font-size: .72em; line-height: 0; vertical-align: super; margin-inline: .08em; }
+.prose .cite-ref a,
+.prose a[data-footnote-ref] { color: var(--accent); text-decoration: none; font-family: var(--mono); padding: 0 .12em; border-radius: 3px; scroll-margin-top: 5rem; }
+.prose .cite-ref a:hover,
+.prose .cite-ref a:focus-visible,
+.prose a[data-footnote-ref]:hover,
+.prose a[data-footnote-ref]:focus-visible { background: var(--accent-soft); color: var(--accent-strong); text-decoration: underline; }
+.prose .cite-item,
+.prose section[data-footnotes] li { scroll-margin-top: 5rem; border-radius: 4px; transition: background-color .25s ease; }
+.prose .cite-item:target,
+.prose section[data-footnotes] li:target,
+.prose .cite-ref a:target,
+.prose a[data-footnote-ref]:target { background: var(--accent-soft); }
+.prose .cite-backref,
+.prose a[data-footnote-backref] { margin-left: .35em; font-size: .85em; text-decoration: none; color: var(--muted); }
+.prose .cite-backref:hover,
+.prose a[data-footnote-backref]:hover { color: var(--accent); }
+.prose section[data-footnotes] { margin-top: 2.2em; padding-top: 1.2em; border-top: 1px solid var(--line); font-size: .92em; color: var(--muted); }
+.prose section[data-footnotes] ol { margin: .6em 0 0; }
+
 /* Tables: hairline rows, 600-weight header, no zebra. */
 .prose table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: .9rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { padding: .55em .7em; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }

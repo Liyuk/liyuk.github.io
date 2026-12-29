@@ -82,13 +82,13 @@ The sole purpose of structuring is **to make thinking jointly inspectable** — 
 
 ### 3.1 The Pyramid Principle: conclusion first, governed from above
 
-The Pyramid Principle offers four steps: **conclusion first, governed from above, grouped into categories, logical progression**. In a managerial setting its most direct value is reporting upward and assigning downward: state the conclusion first, then the support, and finally what you need the other person to do.
+The Pyramid Principle [1] offers four steps: **conclusion first, governed from above, grouped into categories, logical progression**. In a managerial setting its most direct value is reporting upward and assigning downward: state the conclusion first, then the support, and finally what you need the other person to do.
 
-Why the "conclusion + three supporting points" shape works has a frequently cited cognitive explanation: human working memory can only hold about 7±2 chunks at a time (Miller, 1956). Packing information into 3–4 chunks is what lets the other person hold it. Grouping is not aesthetics; it is a cognitive constraint. (This "7±2" claim remains debated in cognitive science; here it serves only as a lay explanation, not as a load-bearing argument.)
+Why the "conclusion + three supporting points" shape works has a frequently cited cognitive explanation: human working memory can only hold about 7±2 chunks at a time (Miller, 1956) [2]. Packing information into 3–4 chunks is what lets the other person hold it. Grouping is not aesthetics; it is a cognitive constraint. (This "7±2" claim remains debated in cognitive science; here it serves only as a lay explanation, not as a load-bearing argument.)
 
 ### 3.2 MECE: mutually exclusive, collectively exhaustive
 
-The quality standard for decomposing a problem is MECE — **mutually exclusive, collectively exhaustive**: the parts do not overlap with each other (exclusive), and together they cover everything (exhaustive). Two counterexamples are most common: **overlap** ("poor user experience" decomposed into "slow loading," "hard to use," and "ugly page," where "hard to use" and "ugly" blur into each other), and **omission** (decomposing the "Q3 growth target" only into new-user acquisition and retention, leaving out win-back of old customers and average order value).
+The quality standard for decomposing a problem is MECE [8] — **mutually exclusive, collectively exhaustive**: the parts do not overlap with each other (exclusive), and together they cover everything (exhaustive). Two counterexamples are most common: **overlap** ("poor user experience" decomposed into "slow loading," "hard to use," and "ugly page," where "hard to use" and "ugly" blur into each other), and **omission** (decomposing the "Q3 growth target" only into new-user acquisition and retention, leaving out win-back of old customers and average order value).
 
 MECE solves "decompose completely," but it does not solve "after decomposing, which piece to check first." The dozens of pieces it produces need **hypothesis-driven** ordering: list the 1–2 most likely hypotheses and verify those first, rather than spreading effort evenly. This moves MECE from "decomposition" to "investigation."
 
@@ -101,7 +101,7 @@ The Pyramid Principle speaks of "logical progression," but progression actually 
 At the structuring stage, two tools handle "don't miss anything" and "don't put the cart before the horse":
 
 - **5W2H** (What/Why/Who/When/Where/How/How much) is a completeness checklist, useful before starting to confirm the problem statement has no missing dimension. It is plain but useful — plain in that it produces no insight, useful in that it catches omissions.
-- **The Golden Circle** (Why—How—What) forces "ask why before discussing how." When a manager assigns a task, explaining the meaning behind the goal (Why) first, then the path (How) and the deliverables (What), significantly reduces "finishing only to discover the direction was wrong."
+- **The Golden Circle** (Why—How—What) [5] forces "ask why before discussing how." When a manager assigns a task, explaining the meaning behind the goal (Why) first, then the path (How) and the deliverables (What), significantly reduces "finishing only to discover the direction was wrong."
 
 The output of Stage 1 is a set of **checkable propositions**: what the conclusion is, which facts it depends on, which assumptions are still unverified, and what the reader should do next. If one of these cannot be written down, the right move is to gather more evidence or narrow the problem, not to write longer text.
 
@@ -111,7 +111,7 @@ After structuring, the material is explicit, but the connections have not yet be
 
 ### 4.1 The Causal lens: multi-level questioning
 
-The core of the Causal lens is **multi-level questioning**. Its question is: "Why did this happen?" Then, for every answer, keep asking "why" again, digging down level by level until you reach a level you can dig no further. The tools paired with it are **5 Whys** (asking "why" five levels in a row) and the **fishbone / Ishikawa diagram** (listing possible causes along dimensions such as people, machine, material, method, and environment).
+The core of the Causal lens is **multi-level questioning**. Its question is: "Why did this happen?" Then, for every answer, keep asking "why" again, digging down level by level until you reach a level you can dig no further. The tools paired with it are **5 Whys** (asking "why" five levels in a row) [7] and the **fishbone / Ishikawa diagram** (listing possible causes along dimensions such as people, machine, material, method, and environment) [6].
 
 The misuse the Causal lens must guard against most is **treating correlation as causation**: two curves changing together only means it is worth investigating, not which causes which; temporal order is not causation either. In a retrospective, a manager should rewrite "it looks like A caused it" as "A is correlated with the outcome, but confounders have not been ruled out" — otherwise the attribution pollutes performance judgments and the next decision.
 
@@ -119,7 +119,7 @@ The misuse the Causal lens must guard against most is **treating correlation as 
 
 The Duality lens requires **laying out both sides**. Its question is: "What is the pro side of this matter? And what is the con side?" Seeing only one side makes the conclusion necessarily one-sided.
 
-When an opposition can be placed on two dimensions, the Duality lens's most useful device is the **2×2 matrix**: take the two most important continuous dimensions, cross them at right angles, cut them into four cells, and force a judgment. "Urgent × Important" (the Eisenhower matrix) and "Gain × Loss" are two instances of the same device. **The 2×2 is itself a transferable meta-tool**: faced with a fuzzy ranking problem, first ask "what are the two most important dimensions affecting this judgment," then cross them — which of the four resulting cells is your default option is often the crux of the decision.
+When an opposition can be placed on two dimensions, the Duality lens's most useful device is the **2×2 matrix**: take the two most important continuous dimensions, cross them at right angles, cut them into four cells, and force a judgment. "Urgent × Important" (the Eisenhower matrix) [9] and "Gain × Loss" are two instances of the same device. **The 2×2 is itself a transferable meta-tool**: faced with a fuzzy ranking problem, first ask "what are the two most important dimensions affecting this judgment," then cross them — which of the four resulting cells is your default option is often the crux of the decision.
 
 The misuse the Duality lens must guard against is **forced dichotomy** (false dichotomy): cutting a continuous spectrum into two essentially opposed categories and ignoring the middle ground. "Either fast or good" is often a false binary; the real answer often lies in between or depends on conditions.
 
@@ -178,7 +178,7 @@ To judge whether a problem is surface or root, there are two operable tests:
 - **The swap-the-solution test**: if you swap out the surface-level solution and the problem still exists, you have not reached the root yet.
 - **The counter-question test**: for every "problem," keep asking "why is this a problem" (chasing causality), "what are their goals and needs" (chasing position), "the real cause and whose interest" (chasing interest). The level where you can ask no further is usually the root.
 
-At this step one should also run a **Toulmin check**: decompose a conclusion into the five parts "claim — data — warrant — qualifier — rebuttal" and see which part collapses. If it collapses at "data," the evidence is insufficient; if at "warrant," the reasoning is flawed; if at "rebuttal," the counter-side was not seriously considered. It can pinpoint why an argument fails to stand, rather than vaguely saying "it's wrong."
+At this step one should also run a **Toulmin check** [3]: decompose a conclusion into the five parts "claim — data — warrant — qualifier — rebuttal" and see which part collapses. If it collapses at "data," the evidence is insufficient; if at "warrant," the reasoning is flawed; if at "rebuttal," the counter-side was not seriously considered. It can pinpoint why an argument fails to stand, rather than vaguely saying "it's wrong."
 
 The output of Stage 3 is **one refutable statement of the root problem**, not an assertion that "the root cause has been found." Refutable means it spells out "under what conditions I would admit this judgment is wrong."
 
@@ -196,7 +196,7 @@ When there are multiple candidate solutions, use a **decision matrix** to score 
 
 ### 6.3 SMART: bring the solution down to verifiable, assignable granularity
 
-A solution must ultimately become actions, and actions must be verifiable. **SMART** (Specific, Measurable, Achievable, Relevant, Time-bound) rewrites an unverifiable statement like "improve user experience" into "raise the first-load completion rate from 82% to 95% before June, without increasing wait for the upper segments." This is the natural endpoint of structured thinking in Stage 4 — the output of thinking must be specific enough to verify.
+A solution must ultimately become actions, and actions must be verifiable. **SMART** [4] (Specific, Measurable, Achievable, Relevant, Time-bound) rewrites an unverifiable statement like "improve user experience" into "raise the first-load completion rate from 82% to 95% before June, without increasing wait for the upper segments." This is the natural endpoint of structured thinking in Stage 4 — the output of thinking must be specific enough to verify.
 
 ### 6.4 No investigation, no right to speak
 
@@ -258,14 +258,14 @@ Taken individually, each of the five lenses has a mature correspondence in psych
 
 | Five lenses | Corresponding existing research | Relation to this study |
 | --- | --- | --- |
-| Causal lens | Attribution theory (Heider 1958; Kelley 1967), causal inference (Pearl) | Operationalizes "finding the cause" into an executable chain of questioning |
-| Duality lens | Structuralist binary oppositions, CBT's "all-or-nothing" cognitive distortion (Beck) | Makes both sides explicit; CBT also warns that "forced dichotomy" is a cognitive distortion |
-| Dialectical lens | Naive dialecticism (Peng & Nisbett 1999), holistic cognition (Nisbett 2003), dialectical thinking (Basseches 1984) | "Step outside both sides to see what is objective" corresponds to East Asian cognition's tolerance of contradiction and "taking the middle" |
-| Position lens + Interest lens | Negotiation theory positions vs interests (Fisher, Ury & Patton 1981), stakeholder theory (Freeman 1984) | The Position lens asks the stated goals and needs; the Interest lens pursues the real cause and whose interest — corresponding to the "don't stop at positions, ask about interests" distinction |
+| Causal lens | Attribution theory (Heider 1958 [10]; Kelley 1967 [11]), causal inference (Pearl) | Operationalizes "finding the cause" into an executable chain of questioning |
+| Duality lens | Structuralist binary oppositions, CBT's "all-or-nothing" cognitive distortion (Beck) [18] | Makes both sides explicit; CBT also warns that "forced dichotomy" is a cognitive distortion |
+| Dialectical lens | Naive dialecticism (Peng & Nisbett 1999) [12], holistic cognition (Nisbett 2003) [13], dialectical thinking (Basseches 1984) [14] | "Step outside both sides to see what is objective" corresponds to East Asian cognition's tolerance of contradiction and "taking the middle" |
+| Position lens + Interest lens | Negotiation theory positions vs interests (Fisher, Ury & Patton 1981) [15], stakeholder theory (Freeman 1984) [16] | The Position lens asks the stated goals and needs; the Interest lens pursues the real cause and whose interest — corresponding to the "don't stop at positions, ask about interests" distinction |
 
-Among these, Beck ("all-or-nothing") and Basseches (dialectical thinking) serve as cross-disciplinary auxiliary references — used to show that these perspectives have already been touched in existing research, not as load-bearing arguments for this study's validity; the Miller reference in 3.1 (working memory 7±2) is likewise only a lay explanation. In the Chinese management context, the Dialectical lens has a corresponding expression — Ren Zhengfei's idea of "grayness" (*Openness, Compromise, and Grayness*), the notion that "clear direction emerges from grayness"; it points the same way as "step outside both sides to see what is objective" ("gray cognition, black-and-white decision" is a later folk summary, not the original text).
+Among these, Beck ("all-or-nothing") and Basseches (dialectical thinking) serve as cross-disciplinary auxiliary references — used to show that these perspectives have already been touched in existing research, not as load-bearing arguments for this study's validity; the Miller reference in 3.1 (working memory 7±2) is likewise only a lay explanation. In the Chinese management context, the Dialectical lens has a corresponding expression — Ren Zhengfei's idea of "grayness" (*Openness, Compromise, and Grayness*) [24], the notion that "clear direction emerges from grayness"; it points the same way as "step outside both sides to see what is objective" ("gray cognition, black-and-white decision" is a later folk summary, not the original text).
 
-Furthermore, the most famous precedent in management for "viewing the same object through multiple lenses" is Bolman & Deal's four frames (structural / human resources / political / symbolic), and de Bono's Six Thinking Hats is of the same kind; but they look at organizations or meetings, while the five lenses look at problems — a different granularity.
+Furthermore, the most famous precedent in management for "viewing the same object through multiple lenses" is Bolman & Deal's four frames [17] (structural / human resources / political / symbolic), and de Bono's Six Thinking Hats is of the same kind; but they look at organizations or meetings, while the five lenses look at problems — a different granularity.
 
 ### 8.2 Methodological stance: decoupling method from worldview
 
@@ -277,11 +277,11 @@ A sharper question still needs answering: the market already has several full-pr
 
 | Framework | Its process | What the Five Lenses method adds | What the Five Lenses method lacks |
 | --- | --- | --- | --- |
-| Kepner-Tregoe (KT) | Situation appraisal → problem analysis → decision analysis → potential problem analysis | The five lenses give "problem analysis" an explicit layer of lenses (especially position/interest, which KT does not emphasize) | Lacks KT's "potential problem analysis (PPA)" |
+| Kepner-Tregoe (KT) [23] | Situation appraisal → problem analysis → decision analysis → potential problem analysis | The five lenses give "problem analysis" an explicit layer of lenses (especially position/interest, which KT does not emphasize) | Lacks KT's "potential problem analysis (PPA)" |
 | Toyota A3 | Current state → root cause → countermeasure → follow-up (one page) | Breaks "root cause" into five kinds of connection, rather than a single 5 Whys | Less convergent than A3 and less convenient for on-site execution |
 | Six Sigma DMAIC | Define → measure → analyze → improve → control | Suits problems with insufficient data and that lean on people and judgment; DMAIC depends on data | Lacks DMAIC's statistical tools and quality control |
-| TRIZ contradiction matrix | Technical/physical contradiction → inventive principles | Covers both "thing" and "person" connections; TRIZ handles only technical contradictions | Lacks TRIZ's library of inventive principles |
-| Systems thinking (Senge, *The Fifth Discipline*, 1990) | Find feedback loops; find "structure," not "people" | Lighter; requires no modeling | Lacks the quantitative modeling power of system dynamics |
+| TRIZ contradiction matrix [22] | Technical/physical contradiction → inventive principles | Covers both "thing" and "person" connections; TRIZ handles only technical contradictions | Lacks TRIZ's library of inventive principles |
+| Systems thinking (Senge, *The Fifth Discipline*, 1990) [21] | Find feedback loops; find "structure," not "people" | Lighter; requires no modeling | Lacks the quantitative modeling power of system dynamics |
 | Design thinking | Empathize → define → ideate → prototype → test | Locates the problem; design thinking mainly produces and iterates solutions | Lacks prototyping and user testing |
 | First principles | Decompose to basic facts that can be broken down no further | Adds a layer of "connection," not just decomposition | Less direct than first principles for physics/engineering problems |
 
