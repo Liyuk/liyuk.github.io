@@ -10,7 +10,7 @@ repositoryUrl: https://www.tiktok.com/@where_isfunding
 workUrl: https://www.tiktok.com/@where_isfunding/video/7723903087458405662
 work:
   penName: Liyuk
-  platform: TikTok / Instagram (@where_isfunding)
+  platform: YouTube / TikTok / Instagram (@where_isfunding)
   status: 第一季完结（共 16 集）
   cover: /images/projects/fundings-bizarre-adventures-s1/cover.webp
 draft: false
@@ -23,7 +23,7 @@ relatedQueries: ["Funding's Bizarre Adventures Season 1", "AI 宠物动画短剧
 
 **先看 78 秒完整版 OP**：[TikTok ↗](https://www.tiktok.com/@where_isfunding/video/7723903087458405662) · [Instagram ↗](https://www.instagram.com/p/DhciRt4tzfE/)
 
-**账号主页（连载 16 集）**：[TikTok @where_isfunding ↗](https://www.tiktok.com/@where_isfunding) · [Instagram ↗](https://www.instagram.com/where_isfunding/)
+**账号主页（连载 16 集）**：[YouTube @where_isfunding ↗](https://www.youtube.com/@where_isfunding) · [TikTok @where_isfunding ↗](https://www.tiktok.com/@where_isfunding) · [Instagram ↗](https://www.instagram.com/where_isfunding/)
 
 第一季已全部制作完成，包含一支 78 秒完整版 OP 和 16 集竖屏正片（`1080×1920`），正片总时长 12.2 分钟。后续按周更新到 `@where_isfunding`。
 

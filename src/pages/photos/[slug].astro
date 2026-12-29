@@ -15,6 +15,7 @@ import { groupByLocaleVariant, pickLocaleVariant } from '../../lib/content-query
 import { i18n } from '../../i18n/index.mjs';
 import { publishedDate, getChronologicalNeighbors } from '../../lib/timeline.ts';
 import { contentKeywords, pageTitle } from '../../lib/seo.ts';
+import { site } from '../../data/site.mjs';
 
 export async function getStaticPaths() {
   const galleries = await getCollection('gallery', previewable);
@@ -67,6 +68,17 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
         {gallery.data.images.map((image, index) => <li><button type="button" aria-label={ui.gallery.viewPhotoAria(index + 1, image.alt)} aria-current={image.id === cover.id ? 'true' : undefined} data-gallery-select={index}><img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" /></button></li>)}
       </ol>
     </section>
+    {gallery.data.slug === 'maomao' && (
+      <section class="gallery-follow" aria-labelledby="gallery-follow-heading">
+        <h2 id="gallery-follow-heading">{ui.gallery.maomaoFollowTitle}</h2>
+        <p>{ui.gallery.maomaoFollowDesc}</p>
+        <ul class="about-contact-list">
+          <li><a class="text-link" href={site.maomaoSocial.youtube} target="_blank" rel="noopener">{pageCopy.about.maomaoYouTube} <span aria-hidden="true">↗</span></a></li>
+          <li><a class="text-link" href={site.maomaoSocial.tiktok} target="_blank" rel="noopener">{pageCopy.about.maomaoTikTok} <span aria-hidden="true">↗</span></a></li>
+          <li><a class="text-link" href={site.maomaoSocial.instagram} target="_blank" rel="noopener">{pageCopy.about.maomaoInstagram} <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+    )}
     {gallery.data.column && <nav class="column-pagination" aria-label={ui.entry.columnChaptersAria}><a href={columnUrl(gallery.data.column.slug, locale)}>{pageCopy.columnsDetail.viewDirectory(getColumn(gallery.data.column.slug, locale)?.label ?? gallery.data.column.slug)}</a>{previousColumnEntry && <a href={columnEntryUrl(previousColumnEntry, locale)}>{pageCopy.columnsDetail.prev(previousColumnEntry.data.title)}</a>}{nextColumnEntry && <a href={columnEntryUrl(nextColumnEntry, locale)}>{pageCopy.columnsDetail.next(nextColumnEntry.data.title)}</a>}</nav>}
     {(previousGallery || nextGallery) && <nav class="post-pagination" aria-label={ui.postNav.prev || ui.postNav.next}><div class="pagination-col">{previousGallery && <a class="prev" href={galleryUrl(previousGallery.data.slug, locale)}><span class="nav-label">{ui.postNav.prev}</span><span class="nav-title">{previousGallery.data.title}</span></a>}</div><div class="pagination-col">{nextGallery && <a class="next" href={galleryUrl(nextGallery.data.slug, locale)}><span class="nav-label">{ui.postNav.next}</span><span class="nav-title">{nextGallery.data.title}</span></a>}</div></nav>}
     <ShareRow locale={locale} title={gallery.data.title} url={shareUrl} type="gallery" />

@@ -79,13 +79,28 @@ const [zhWord, enWord] = locale.startsWith('en') ? [enFmt(zhChars), enFmt(enWord
   </section>
 
   <section class="shell section about-maomao" aria-labelledby="about-maomao-heading">
-    
     <h2 id="about-maomao-heading">{copy.maomaoTitle}</h2>
-    <p class="about-cooperate-desc">{copy.maomaoDesc}</p>
-    <ul class="about-contact-list">
-      <li><a class="text-link" href={site.maomaoSocial.instagram} target="_blank" rel="noopener">{copy.maomaoInstagram} <span aria-hidden="true">↗</span></a></li>
-      <li><a class="text-link" href={site.maomaoSocial.tiktok} target="_blank" rel="noopener">{copy.maomaoTikTok} <span aria-hidden="true">↗</span></a></li>
-    </ul>
+    <div class="about-maomao-card">
+      <img
+        class="about-maomao-avatar"
+        src="/images/galleries/maomao/maomao-1.webp"
+        alt={copy.maomaoPhotoAlt}
+        width="1279"
+        height="1706"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="about-maomao-body">
+        <p class="about-maomao-handle">{copy.maomaoHandle}</p>
+        <p class="about-maomao-desc">{copy.maomaoDesc}</p>
+        <ul class="about-contact-list">
+          <li><a class="text-link" href={site.maomaoSocial.youtube} target="_blank" rel="noopener">{copy.maomaoYouTube} <span aria-hidden="true">↗</span></a></li>
+          <li><a class="text-link" href={site.maomaoSocial.tiktok} target="_blank" rel="noopener">{copy.maomaoTikTok} <span aria-hidden="true">↗</span></a></li>
+          <li><a class="text-link" href={site.maomaoSocial.instagram} target="_blank" rel="noopener">{copy.maomaoInstagram} <span aria-hidden="true">↗</span></a></li>
+          <li><a class="text-link" href={url('/photos/maomao/')}>{copy.maomaoPhotos} <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="shell section about-boundary">
