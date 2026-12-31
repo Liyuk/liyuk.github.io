@@ -10,7 +10,7 @@ publishedAt: 2026-12-17
 updatedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/house-diagram
 websiteUrl: https://liyuk.github.io/house-diagram/
 highlight: "开源 · YAML 编译与 SVG 视觉校验"

@@ -6,7 +6,7 @@ locale: en
 translationStatus: reviewed
 createdAt: 2026-09-28
 publishedAt: 2026-09-28
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/engineering-decision-skills
 draft: false
 tags: [agent, technical-management, decision-making, metrics, workflow, open-source]

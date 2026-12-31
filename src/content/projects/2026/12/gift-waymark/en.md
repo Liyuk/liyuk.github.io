@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/gift-waymark
 websiteUrl: https://liyuk.github.io/gift-waymark/
 highlight: "Open source · 114-gift matrix & risk desk"

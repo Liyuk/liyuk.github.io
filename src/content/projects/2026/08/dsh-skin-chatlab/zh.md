@@ -4,7 +4,7 @@ description: 用「基座 + 皮肤包」的架构，为 DSH Web GUI 做一个可
 locale: zh-CN
 createdAt: 2026-08-16
 publishedAt: 2026-08-16
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/dsh-skin-chatlab
 hero:
   src: /images/projects/dsh-skin-chatlab/overview-light.webp

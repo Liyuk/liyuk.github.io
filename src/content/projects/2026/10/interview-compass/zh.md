@@ -4,7 +4,7 @@ description: 工程师的面试与晋升指南，来自十年工作积累。先�
 createdAt: 2026-10-20
 locale: zh-CN
 translationStatus: original
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/interview-compass
 draft: false
 tags: [interview, promotion, hiring, open-source, engineering-management]

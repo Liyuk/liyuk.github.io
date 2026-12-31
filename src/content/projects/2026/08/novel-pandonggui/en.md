@@ -7,7 +7,7 @@ translationKey: 2026/08/novel-pandonggui
 createdAt: 2026-08-14
 publishedAt: 2026-08-14
 updatedAt: 2026-09-28
-status: archived
+status: completed
 repositoryUrl: https://www.xxsypro.com/book/36408026604477109
 workUrl: https://www.xxsypro.com/book/36408026604477109
 work:

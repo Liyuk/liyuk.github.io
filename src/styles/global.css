@@ -183,9 +183,9 @@ h1, h2, h3, h4 { color: var(--ink); }
 .path-thread::before { content: ''; position: absolute; left: calc(var(--node-size) / 2); right: calc(var(--node-size) / 2); top: calc(.75rem + var(--node-size) / 2 - var(--thread-w) / 2); height: var(--thread-w); background: var(--accent); }
 .path-thread .thread-node { position: relative; }
 .start-path .path-thread + em { margin-top: 0; padding-top: .4rem; }
-/* Project status: a solid segment while the work is alive, dashed once archived. */
+/* Project status: accent solid while active/maintained, muted solid once completed. */
 .status-line { display: inline-block; width: 1.1rem; height: 0; margin-right: .45rem; border-top: var(--thread-w) solid var(--accent); vertical-align: middle; }
-.status-line.is-archived { border-top-style: dashed; border-top-color: var(--muted); }
+.status-line.is-completed { border-top-style: solid; border-top-color: var(--muted); }
 /* Research version: the line leading to the current version node; a dashed tail
    only when the work is still in progress. */
 .version-thread { display: inline-flex; align-items: center; gap: 0; color: var(--ink); }

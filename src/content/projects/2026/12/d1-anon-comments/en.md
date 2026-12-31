@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/d1-anon-comments
 websiteUrl: https://liyuk.github.io/d1-anon-comments/
 highlight: "Open source · Cloudflare D1 comment kit"

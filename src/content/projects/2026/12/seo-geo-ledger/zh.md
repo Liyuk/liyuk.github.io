@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/seo-geo-ledger
 websiteUrl: https://liyuk.github.io/seo-geo-ledger/
 highlight: "开源 · SEO/GEO 证据台账控制台"

@@ -8,7 +8,7 @@ relatedQueries: ["household budget without bank sync", "grocery receipt SKU pric
 createdAt: 2026-12-13
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/home-ledger-harness
 draft: false
 tags: [open-source, coding-agent, python, typescript, privacy, everyday-life]

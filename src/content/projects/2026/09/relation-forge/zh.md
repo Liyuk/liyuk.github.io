@@ -5,7 +5,7 @@ createdAt: 2026-09-28
 locale: zh-CN
 translationStatus: original
 publishedAt: 2026-09-28
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/relation-forge
 draft: false
 tags: [agent, interpersonal-analysis, anti-scam, privacy, workflow]

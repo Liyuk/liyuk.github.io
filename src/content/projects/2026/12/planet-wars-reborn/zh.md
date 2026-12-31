@@ -9,7 +9,7 @@ createdAt: 2026-12-18
 publishedAt: 2026-12-18
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/planet-wars-reborn
 websiteUrl: https://liyuk.github.io/planet-wars-reborn/
 highlight: "开源 · v2.1 全屏 3D 星海 + P2P 联机"

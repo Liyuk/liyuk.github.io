@@ -8,7 +8,7 @@ relatedQueries: ["不绑银行卡的家庭记账方案", "超市小票单品价�
 createdAt: 2026-12-13
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/home-ledger-harness
 draft: false
 tags: [open-source, coding-agent, python, typescript, privacy, everyday-life]

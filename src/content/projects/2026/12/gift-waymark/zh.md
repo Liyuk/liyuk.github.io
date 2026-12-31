@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/gift-waymark
 websiteUrl: https://liyuk.github.io/gift-waymark/
 highlight: "开源 · 114 类送礼矩阵与避雷工作台"

@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/seo-geo-ledger
 websiteUrl: https://liyuk.github.io/seo-geo-ledger/
 highlight: "Open source · SEO/GEO evidence console"

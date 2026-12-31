@@ -23,5 +23,5 @@ const label = project && entry.data.updatedAt ? ui.entry.updatedAt : ui.entry.pu
     <h3><a class="row-link" href={contentUrl(entry.collection, entry.id, locale)}>{entry.data.title}</a></h3>
     <p>{entry.data.description}</p>
   </div>
-  <span class="row-aside mono">{project ? <><span class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]} aria-hidden="true"></span>{ui.page.home.projects.status[entry.data.status]}</> : ui.entry.readingMinutes(readingMinutes(entry.body, locale))}</span>
+  <span class="row-aside mono">{project ? <><span class:list={['status-line', { 'is-completed': entry.data.status === 'completed' }]} aria-hidden="true"></span>{ui.page.home.projects.status[entry.data.status]}</> : ui.entry.readingMinutes(readingMinutes(entry.body, locale))}</span>
 </article>

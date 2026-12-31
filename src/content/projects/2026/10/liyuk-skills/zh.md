@@ -4,7 +4,7 @@ description: 一个中文优先的开源 AI 技能库。Ask Liyuk 帮你选方�
 createdAt: 2026-10-14
 locale: zh-CN
 translationStatus: original
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/skills
 draft: false
 tags: [ai, coding-agent, engineering-management, decision-making, open-source, workflow]

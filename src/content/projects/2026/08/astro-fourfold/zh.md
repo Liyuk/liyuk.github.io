@@ -5,7 +5,7 @@ locale: zh-CN
 translationStatus: original
 createdAt: 2026-08-20
 publishedAt: 2026-08-20
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/astro-fourfold
 hero:
   src: /images/projects/astro-fourfold/homepage.png

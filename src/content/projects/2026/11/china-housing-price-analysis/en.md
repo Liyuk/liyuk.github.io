@@ -7,7 +7,7 @@ translationStatus: reviewed
 translationKey: 2026/11/china-housing-price-analysis
 createdAt: 2026-08-08
 updatedAt: 2026-11-06
-status: active
+status: completed
 draft: false
 repositoryUrl: https://github.com/Liyuk/cn-housing-price-training
 tags: [data, machine-learning, housing, forecasting, time-series, explainability, reproducibility, china]

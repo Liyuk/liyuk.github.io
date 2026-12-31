@@ -9,7 +9,7 @@ createdAt: 2026-12-24
 publishedAt: 2026-12-24
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/tiabtc-insights
 websiteUrl: https://liyuk.github.io/tiabtc-insights/
 highlight: "开源 · 762 条视频结构化数据集"

@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/static-rag-bench
 websiteUrl: https://liyuk.github.io/static-rag-bench/
 highlight: "Open source · Zero-budget RAG benchmark"

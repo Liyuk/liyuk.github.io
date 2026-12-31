@@ -3,7 +3,7 @@ title: CanonLoom
 description: 一个命令驱动的长篇小说生产工作流：作者用短命令驱动，Agent 负责创作，Python 做确定性校验，作者在每个关键节点做选择和批准。
 createdAt: 2026-08-03
 publishedAt: 2026-08-03
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/canonloom
 paperUrl: https://github.com/Liyuk/canonloom/blob/main/docs/paper-0.2.0/paper.md
 hero:

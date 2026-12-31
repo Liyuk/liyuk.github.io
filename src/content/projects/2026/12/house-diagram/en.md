@@ -10,7 +10,7 @@ publishedAt: 2026-12-17
 updatedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/house-diagram
 websiteUrl: https://liyuk.github.io/house-diagram/
 highlight: "Open source · YAML compiler & SVG linter"

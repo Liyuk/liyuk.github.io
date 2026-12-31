@@ -4,7 +4,7 @@ description: 一部长篇小说。席班抱着三个月大的沈乐走进沙海�
 createdAt: 2026-08-14
 publishedAt: 2026-08-14
 updatedAt: 2026-09-28
-status: archived
+status: completed
 repositoryUrl: https://www.qidian.com/book/1050031941/
 workUrl: https://www.qidian.com/book/1050031941/
 work:

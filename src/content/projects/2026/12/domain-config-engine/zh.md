@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/domain-config-engine
 websiteUrl: https://liyuk.github.io/domain-config-engine/
 highlight: "开源 · 四域耦合护栏与演练台"

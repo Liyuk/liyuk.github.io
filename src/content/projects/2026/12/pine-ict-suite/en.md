@@ -8,7 +8,7 @@ relatedQueries: ["TradingView ICT order block liquidity suite", "Pine Script v6 
 createdAt: 2026-12-24
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/pine-ict-suite
 websiteUrl: https://liyuk.github.io/pine-ict-suite/
 draft: false

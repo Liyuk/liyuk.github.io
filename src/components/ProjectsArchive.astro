@@ -35,7 +35,7 @@ const { items, currentPage, totalPages, prevUrl, nextUrl } = paginateList(
 const titleSuffix = currentPage > 1 ? ui.pagination.pageTitleSuffix(currentPage) : '';
 const descriptionSuffix = currentPage > 1 ? ui.pagination.pageDescriptionSuffix(currentPage) : '';
 
-const statusOptions = (['active', 'maintained', 'archived'] as const)
+const statusOptions = (['active', 'maintained', 'completed'] as const)
   .map((status) => ({
     value: status,
     label: projectStatus[status],
@@ -181,7 +181,7 @@ const showTabs = currentPage === 1 && works.length > 0;
               <div class="project-card-meta">
                 <span class="project-status-badge mono">
                   <span
-                    class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]}
+                    class:list={['status-line', { 'is-completed': entry.data.status === 'completed' }]}
                     aria-hidden="true"
                   ></span>
                   {projectStatus[entry.data.status]}
@@ -311,7 +311,7 @@ const showTabs = currentPage === 1 && works.length > 0;
                 <div class="project-work-footer">
                   <span class="project-status-badge mono">
                     <span
-                      class:list={['status-line', { 'is-archived': work.data.status === 'archived' }]}
+                      class:list={['status-line', { 'is-completed': work.data.status === 'completed' }]}
                       aria-hidden="true"
                     ></span>
                     {projectStatus[work.data.status]}

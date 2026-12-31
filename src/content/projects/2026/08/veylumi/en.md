@@ -7,7 +7,8 @@ translationKey: 2026/08/veylumi
 createdAt: 2026-08-13
 publishedAt: 2026-08-13
 updatedAt: 2026-08-15
-status: active
+status: completed
+parentProject: 2026/12/veylumi-v2
 repositoryUrl: https://github.com/Liyuk/veylumi
 websiteUrl: https://liyuk.github.io/veylumi/
 hero:

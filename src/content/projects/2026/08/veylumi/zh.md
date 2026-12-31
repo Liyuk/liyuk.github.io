@@ -4,7 +4,8 @@ description: 一个面向中国与美国用户的 AI 美妆决策产品：从单
 createdAt: 2026-08-13
 publishedAt: 2026-08-13
 updatedAt: 2026-08-15
-status: active
+status: completed
+parentProject: 2026/12/veylumi-v2
 repositoryUrl: https://github.com/Liyuk/veylumi
 websiteUrl: https://liyuk.github.io/veylumi/
 hero:

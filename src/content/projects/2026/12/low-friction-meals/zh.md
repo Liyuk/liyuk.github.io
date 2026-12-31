@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/low-friction-meals
 websiteUrl: https://liyuk.github.io/low-friction-meals/
 highlight: "开源 · 207 道实测做菜视频库"
