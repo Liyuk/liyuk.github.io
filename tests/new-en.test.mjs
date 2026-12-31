@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -168,7 +168,7 @@ test('new-en preserves gallery ids/dimensions and quotes alt/caption', () => {
 });
 
 test('new-en CLI refuses writing formal sibling for published Chinese source without --out', async () => {
-  const tmp = await mkdtemp(path.join(os.tmpdir(), 'liyuk-new-en-cli-'));
+  const tmp = await realpath(await mkdtemp(path.join(os.tmpdir(), 'liyuk-new-en-cli-')));
   const zhFile = path.join(tmp, 'src/content/writing/2026/12/published/zh.md');
   const staged = path.join(tmp, 'staged/published.en.md');
   await mkdir(path.dirname(zhFile), { recursive: true });
