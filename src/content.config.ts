@@ -75,7 +75,7 @@ const project = defineCollection({
     createdAt: contentDate,
     publishedAt: contentDate.optional(),
     updatedAt: contentDate.optional(),
-    status: z.enum(['active', 'maintained', 'archived']),
+    status: z.enum(['active', 'maintained', 'completed']),
     repositoryUrl: z.string().url().optional(),
     websiteUrl: z.string().url().optional(),
     paperUrl: z.string().url().optional(),

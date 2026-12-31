@@ -4,7 +4,7 @@ description: 一部长篇小说。陆昭自幼在西域明教长大，身上挂�
 createdAt: 2026-08-14
 publishedAt: 2026-08-14
 updatedAt: 2026-09-28
-status: archived
+status: completed
 repositoryUrl: https://www.xxsypro.com/book/36408026604477109
 workUrl: https://www.xxsypro.com/book/36408026604477109
 work:

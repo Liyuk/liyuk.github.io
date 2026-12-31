@@ -4,7 +4,7 @@ description: 从公开资料、可观察行为与可运行的微内核出发，�
 createdAt: 2026-08-13
 publishedAt: 2026-08-13
 updatedAt: 2026-08-14
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/claude-code-harness-study
 hero:
   src: /images/projects/claude-code-harness-study/editorial-concept.webp

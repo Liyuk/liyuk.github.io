@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/incentive-ledger
 websiteUrl: https://liyuk.github.io/incentive-ledger/
 highlight: "开源 · 复式分录权益账本控制台"

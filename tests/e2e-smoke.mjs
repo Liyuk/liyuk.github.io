@@ -387,7 +387,8 @@ try {
   const initialProjectCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
   const projectsSummaryText = (await page.locator('.projects-summary').textContent()) ?? '';
   check('projects index defaults to grid view', (await page.locator('#projects-collection').getAttribute('data-view')) === 'grid');
-  check('projects index paginates at 20 cards', initialProjectCards === 20 && (await page.locator('.pagination a[href="/projects/page/2/"]').count()) === 1, `cards=${initialProjectCards}`);
+  const allPillCount = Number((await page.locator('[data-project-filter="all"] .mono').textContent())?.trim());
+  check('projects index shows all projects on one page', initialProjectCards > 20 && allPillCount === initialProjectCards && (await page.locator('.pagination a[href="/projects/page/2/"]').count()) === 0, `cards=${initialProjectCards} allPill=${allPillCount}`);
   check('projects summary renders without revenue wording', projectsSummaryText.trim().length > 0 && !/(?:MRR|收益|收入|revenue)/i.test(projectsSummaryText), projectsSummaryText);
   check('projects showcase exposes direct GitHub and website links',
     (await page.locator('.project-card-actions a[href*="github.com"]').count()) > 0 &&
@@ -399,11 +400,9 @@ try {
   await page.locator('[data-projects-view="grid"]').click();
   const workCards = await page.locator('.work-card').count();
   check('work (novel) cards render', workCards >= 2, `count=${workCards}`);
-  await page.goto(`${BASE}/projects/page/2/`, { waitUntil: 'networkidle' });
-  const page2InitialCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
-  await page.locator('[data-project-filter="archived"]').click();
-  const archivedCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
-  check('projects status filter narrows visible cards', archivedCards > 0 && archivedCards < page2InitialCards, `archived=${archivedCards} all=${page2InitialCards}`);
+  await page.locator('[data-project-filter="completed"]').click();
+  const completedCards = await page.locator('#projects-collection > .project-card:not([hidden])').count();
+  check('projects status filter narrows visible cards', completedCards > 0 && completedCards < initialProjectCards, `completed=${completedCards} all=${initialProjectCards}`);
   await page.locator('[data-project-filter="all"]').click();
 
   await page.goto(`${BASE}/research/`, { waitUntil: 'networkidle' });

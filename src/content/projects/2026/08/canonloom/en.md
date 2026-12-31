@@ -5,7 +5,7 @@ locale: en
 translationStatus: reviewed
 createdAt: 2026-08-03
 publishedAt: 2026-08-03
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/canonloom
 paperUrl: https://github.com/Liyuk/canonloom/blob/main/docs/paper-0.2.0/paper.md
 hero:

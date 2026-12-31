@@ -9,7 +9,7 @@ createdAt: 2026-12-24
 publishedAt: 2026-12-24
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/tiabtc-insights
 websiteUrl: https://liyuk.github.io/tiabtc-insights/
 highlight: "Open source · 762-video structured dataset"

@@ -4,7 +4,7 @@ description: 一个用 Astro 搭建的双语纪念站模板，把回忆整理成
 createdAt: 2026-10-07
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/astro-memory-atlas
 hero:
   src: /images/projects/astro-memory-atlas/home.webp

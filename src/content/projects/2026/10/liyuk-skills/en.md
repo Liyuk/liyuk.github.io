@@ -5,7 +5,7 @@ description: "A Chinese-first, open-source AI skills library. Ask Liyuk helps yo
 createdAt: 2026-10-14
 locale: en
 translationStatus: reviewed
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/skills
 draft: false
 tags: [ai, coding-agent, engineering-management, decision-making, open-source, workflow]

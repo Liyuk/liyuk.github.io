@@ -4,7 +4,7 @@ description: "A bilingual keepsake site template built with Astro, with a photo 
 createdAt: 2026-10-07
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/astro-memory-atlas
 hero:
   src: /images/projects/astro-memory-atlas/home.webp

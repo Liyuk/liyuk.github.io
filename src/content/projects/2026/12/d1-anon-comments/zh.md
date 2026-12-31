@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/d1-anon-comments
 websiteUrl: https://liyuk.github.io/d1-anon-comments/
 highlight: "开源 · Cloudflare Workers + D1 模板"

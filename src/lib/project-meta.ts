@@ -2,7 +2,7 @@ import { contentSlug } from './content-paths.ts';
 import { publicImageSize } from './image-size.mjs';
 import { publishedDate, sortByCreatedAt } from './timeline.ts';
 
-export type ProjectStatus = 'active' | 'maintained' | 'archived';
+export type ProjectStatus = 'active' | 'maintained' | 'completed';
 
 export interface ProjectMetaEntry {
   id: string;
@@ -44,7 +44,7 @@ export interface ProjectsSummary {
   totalProjects: number;
   active: number;
   maintained: number;
-  archived: number;
+  completed: number;
   totalWorks: number;
   totalEntries: number;
 }
@@ -151,7 +151,7 @@ export function groupProjects<T extends ProjectMetaEntry>(
     totalProjects: primaryProjects.length,
     active: primaryProjects.filter((item) => item.entry.data.status === 'active').length,
     maintained: primaryProjects.filter((item) => item.entry.data.status === 'maintained').length,
-    archived: primaryProjects.filter((item) => item.entry.data.status === 'archived').length,
+    completed: primaryProjects.filter((item) => item.entry.data.status === 'completed').length,
     totalWorks: works.length,
     totalEntries: entries.length,
   };

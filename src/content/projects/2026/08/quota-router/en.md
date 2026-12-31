@@ -8,7 +8,8 @@ translationKey: 2026/08/quota-router
 createdAt: 2026-08-19
 publishedAt: 2026-08-19
 updatedAt: 2026-08-19
-status: active
+status: completed
+parentProject: 2026/12/quota-router-v2
 draft: false
 repositoryUrl: https://github.com/Liyuk/dsh-quota-router
 websiteUrl: https://www.npmjs.com/package/@liyuk/dsh-quota-router

@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/incentive-ledger
 websiteUrl: https://liyuk.github.io/incentive-ledger/
 highlight: "Open source · Double-entry promo ledger"

@@ -5,7 +5,7 @@ description: "A guide to engineering interviews and promotions, shaped by a deca
 createdAt: 2026-10-20
 locale: en
 translationStatus: reviewed
-status: active
+status: maintained
 repositoryUrl: https://github.com/Liyuk/interview-compass
 draft: false
 tags: [interview, promotion, hiring, open-source, engineering-management]

@@ -19,7 +19,7 @@ const href = collection === 'gallery' ? galleryUrl(entry.data.slug, locale) : co
   <div class="row-body">
     <h2><a class="row-link" href={href}>{entry.data.title}</a></h2>
     <p>{entry.data.description}</p>
-    <p class="entry-type">{label} · {collection === 'project' && <span class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]} aria-hidden="true"></span>}{meta}</p>
+    <p class="entry-type">{label} · {collection === 'project' && <span class:list={['status-line', { 'is-completed': entry.data.status === 'completed' }]} aria-hidden="true"></span>}{meta}</p>
   </div>
   <span class="row-aside mono entry-reading">{collection !== 'gallery' ? ui.entry.readingMinutes(readingMinutes(entry.body, locale)) : ''}</span>
 </article>

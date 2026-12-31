@@ -224,7 +224,7 @@ const heroGeometries = (['wide', 'narrow'] as const).map((key) => ({ key, layout
               )}
               <div class="project-card-body">
                 <div class="project-card-meta">
-                  <span class="project-status-badge mono"><span class:list={['status-line', { 'is-archived': entry.data.status === 'archived' }]} aria-hidden="true"></span>{copy.projects.status[entry.data.status]}</span>
+                  <span class="project-status-badge mono"><span class:list={['status-line', { 'is-completed': entry.data.status === 'completed' }]} aria-hidden="true"></span>{copy.projects.status[entry.data.status]}</span>
                   <time class="mono" datetime={isoDate(date)} title={`${label} ${formatFullDate(date, locale)}`}>{isoDate(date)}</time>
                 </div>
                 <h3><a class="project-card-link" href={contentUrl('projects', entry.id, locale)}>{entry.data.title}</a></h3>

@@ -8,7 +8,7 @@ relatedQueries: ["TradingView ICT 订单块 流动性 指标", "Pine Script v6 5
 createdAt: 2026-12-24
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/pine-ict-suite
 websiteUrl: https://liyuk.github.io/pine-ict-suite/
 draft: false

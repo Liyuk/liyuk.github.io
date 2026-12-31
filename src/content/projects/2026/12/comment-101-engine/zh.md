@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/comment-101-engine
 websiteUrl: https://liyuk.github.io/comment-101-engine/
 highlight: "开源 · 4 类事故沙盒实验台"

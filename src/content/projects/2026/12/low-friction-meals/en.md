@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/low-friction-meals
 websiteUrl: https://liyuk.github.io/low-friction-meals/
 highlight: "Open source · 207 verified cooking videos"

@@ -47,7 +47,7 @@ test('getProjectPreview prioritizes hero -> work.cover -> body image and resolve
     id: '2026/08/novel-pandonggui/zh',
     data: {
       title: '盼东归',
-      status: 'archived',
+      status: 'completed',
       createdAt: new Date('2026-08-14'),
       workUrl: 'https://www.xxsypro.com/book/36408026604477109',
       work: {
@@ -94,7 +94,7 @@ test('isWorkProject, getProjectWebsiteLabel, and getRepoDisplayPath behave consi
       id: 'x',
       data: {
         title: 'Novel',
-        status: 'archived',
+        status: 'completed',
         createdAt: new Date('2026-08-14'),
         workUrl: 'https://example.com',
         work: { platform: 'Qidian' },
@@ -140,7 +140,7 @@ test('groupProjects separates works, attaches companions, bubbles latestActivity
       id: '2026/08/orphan-child/zh',
       data: {
         title: 'Orphan',
-        status: 'archived',
+        status: 'completed',
         createdAt: new Date('2026-08-20'),
         parentProject: '2026/08/does-not-exist',
       },
@@ -149,7 +149,7 @@ test('groupProjects separates works, attaches companions, bubbles latestActivity
       id: '2026/08/novel/zh',
       data: {
         title: 'Novel',
-        status: 'archived',
+        status: 'completed',
         createdAt: new Date('2026-08-14'),
         workUrl: 'https://qidian.com/1',
         work: { platform: '起点中文网' },
@@ -170,7 +170,7 @@ test('groupProjects separates works, attaches companions, bubbles latestActivity
     totalProjects: 2,
     active: 1,
     maintained: 0,
-    archived: 1,
+    completed: 1,
     totalWorks: 1,
     totalEntries: 4,
   });

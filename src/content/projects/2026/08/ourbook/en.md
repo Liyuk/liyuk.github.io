@@ -7,7 +7,7 @@ translationKey: 2026/08/ourbook
 createdAt: 2018-05-19
 publishedAt: 2018-05-19
 updatedAt: 2026-08-15
-status: archived
+status: completed
 repositoryUrl: https://github.com/weNKers/OurBook
 hero:
   src: /images/projects/ourbook/homepage.webp

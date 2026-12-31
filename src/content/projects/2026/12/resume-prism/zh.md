@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/resume-prism
 websiteUrl: https://liyuk.github.io/resume-prism/
 highlight: "开源 · 本地零上传五维简历诊断"

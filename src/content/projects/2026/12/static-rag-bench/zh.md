@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: zh-CN
 translationStatus: original
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/static-rag-bench
 websiteUrl: https://liyuk.github.io/static-rag-bench/
 highlight: "开源 · 静态站零预算 RAG 评测台"

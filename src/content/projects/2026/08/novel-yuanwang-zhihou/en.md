@@ -4,7 +4,7 @@ description: "A novel. Cradling three-month-old Shen Le, Xiban walks into the sa
 createdAt: 2026-08-14
 publishedAt: 2026-08-14
 updatedAt: 2026-09-28
-status: archived
+status: completed
 locale: en
 translationStatus: reviewed
 translationKey: 2026/08/novel-yuanwang-zhihou

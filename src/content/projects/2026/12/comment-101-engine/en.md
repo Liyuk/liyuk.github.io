@@ -9,7 +9,7 @@ createdAt: 2026-12-17
 publishedAt: 2026-12-17
 locale: en
 translationStatus: reviewed
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/comment-101-engine
 websiteUrl: https://liyuk.github.io/comment-101-engine/
 highlight: "Open source · 4-outage interactive lab"

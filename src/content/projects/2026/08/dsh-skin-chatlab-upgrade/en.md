@@ -7,7 +7,7 @@ translationStatus: reviewed
 createdAt: 2026-08-21
 publishedAt: 2026-08-21
 updatedAt: 2026-08-21
-status: active
+status: completed
 repositoryUrl: https://github.com/Liyuk/dsh-skin-chatlab
 hero:
   src: /images/projects/dsh-skin-chatlab/overview-light.webp

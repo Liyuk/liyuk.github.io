@@ -7,7 +7,7 @@ translationKey: 2026/08/quota-router-engineering
 createdAt: 2026-08-21
 publishedAt: 2026-08-21
 updatedAt: 2026-08-21
-status: maintained
+status: completed
 draft: false
 repositoryUrl: https://github.com/Liyuk/dsh-quota-router
 paperUrl: https://github.com/Liyuk/dsh-quota-router/blob/main/docs/blog-quota-router-engineering.md
@@ -19,7 +19,7 @@ relatedQueries:
   - "任务 Profile 和模型映射配置"
   - "候选链算法展开和过滤"
   - "路由决策和成本计算"
-parentProject: 2026/08/quota-router
+parentProject: 2026/12/quota-router-v2
 relatedResearch: [2026/08/model-harness-task-scheduling-context-routing]
 hero:
   src: /images/projects/quota-router/architecture.svg
