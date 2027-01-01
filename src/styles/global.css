@@ -947,12 +947,13 @@ a.cadence-year:hover { color: var(--accent); text-decoration: underline; }
 .paper-cite summary::after { content: '+'; font-family: var(--mono); color: var(--muted); }
 .paper-cite[open] summary::after { content: '−'; }
 .paper-cite[open] summary { border-bottom: 1px solid var(--line); }
-.paper-cite-panel { display: grid; gap: .9rem; padding: .9rem; }
+.paper-cite-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: .9rem; }
+.paper-cite-block { min-width: 0; }
 .paper-cite-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .35rem; color: var(--muted); font-size: .75rem; }
 .paper-cite-copy { padding: .15rem .55rem; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper-strong); color: var(--ink); font: 500 .75rem/1.4 var(--sans); cursor: pointer; }
 .paper-cite-copy:hover { border-color: var(--ink); }
 .paper-cite-text { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--body); overflow-wrap: anywhere; }
-.paper-cite-pre { margin: 0; padding: .65rem .8rem; border-radius: 4px; background: var(--paper-strong); font-size: .78rem; line-height: 1.5; overflow-x: auto; }
+.paper-cite-pre { margin: 0; max-width: 100%; padding: .65rem .8rem; border-radius: 4px; background: var(--paper-strong); font-size: .78rem; line-height: 1.5; overflow-x: auto; }
 
 
 /* ---------- Footer ---------- */

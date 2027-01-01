@@ -419,6 +419,10 @@ try {
   check('research detail renders abstract box', await page.locator('.paper-abstract').isVisible());
   await page.locator('.paper-cite summary').click();
   check('research detail expands citation block', (await page.locator('.paper-cite').getAttribute('open')) !== null && await page.locator('.paper-cite-pre').isVisible());
+  const citeBox = await page.locator('.paper-cite').boundingBox();
+  const citePreBox = await page.locator('.paper-cite-pre').boundingBox();
+  const citeHeadBox = await page.locator('.paper-cite-head').first().boundingBox();
+  check('citation block content stays inside container bounds', Boolean(citeBox && citePreBox && citeHeadBox) && citePreBox.x + citePreBox.width <= citeBox.x + citeBox.width + 1 && citeHeadBox.x + citeHeadBox.width <= citeBox.x + citeBox.width + 1, `citeRight=${citeBox && Math.round(citeBox.x + citeBox.width)} preRight=${citePreBox && Math.round(citePreBox.x + citePreBox.width)} headRight=${citeHeadBox && Math.round(citeHeadBox.x + citeHeadBox.width)}`);
   check('research detail links to paired project', (await page.locator('.article-links a[href="/projects/2026/08/canonloom/"]').count()) === 1);
   check('research detail adds diagram expand controls', (await page.locator('.diagram-expand-btn').count()) > 0);
   await page.locator('.diagram-expand-btn').first().click();
