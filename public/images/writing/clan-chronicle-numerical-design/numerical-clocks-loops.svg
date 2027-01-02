@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Clan Chronicle Numerical Architecture: Clocks, Compounding, and Meta-Loop</title>
+  <desc id="desc">Layered architecture diagram showing four nested deadline clocks, three compounding growth ladders paired with equilibrium guardrails, and the meta replay loop that turns legacy points and resonance into new strategies.</desc>
+
+  <rect x="0" y="0" width="1200" height="600" fill="#FAFAF9"/>
+
+  <!-- Light Editorial Header -->
+  <text x="48" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1C1917">Clan Chronicle Numerical Architecture</text>
+  <text x="48" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#57534E">Four overlapping clocks build urgency · Three compounding ladders drive growth · Resonance flips risk into reward</text>
+  <line x1="48" y1="94" x2="1152" y2="94" stroke="#E4E0D8" stroke-width="1"/>
+
+  <!-- Row 1 Eyebrow -->
+  <text x="48" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">LAYER 1 · FOUR NESTED DEADLINE CLOCKS (SHORT → LONG)</text>
+
+  <!-- Row 1: 4 Clocks (each width 258, gap 24) -->
+  <rect x="48" y="134" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="68" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#78716C">ANNUAL · AGES 3–21</text>
+  <text x="68" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">1. Sept Schooling Fork</text>
+  <text x="68" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Dropout (16, Silver cap)</text>
+  <text x="68" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">HS (+200) · College (170/mo)</text>
+
+  <rect x="330" y="134" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="350" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#78716C">EVERY 5 YEARS</text>
+  <text x="350" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">2. Rotating Town Exam</text>
+  <text x="350" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">2-yr notice · Attr A + Top-3 B</text>
+  <text x="350" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Dynamic fine vs. Rep vs. Apple</text>
+
+  <rect x="612" y="134" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="632" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#78716C">SPACE &amp; LIFESPAN</text>
+  <text x="632" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">3. Beds &amp; Leader Clock</text>
+  <text x="632" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">2-bed start · Crisis penalty</text>
+  <text x="632" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Age 72 warning · 3-yr mentor</text>
+
+  <rect x="894" y="134" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="914" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#78716C">HARD END · 25–75 YRS</text>
+  <text x="914" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">4. Stage Target Grade</text>
+  <text x="914" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Wealth · Rep · Town · Tier</text>
+  <text x="914" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">1.45× wealth → S grade (A/B/C/D)</text>
+
+  <!-- Vertical flow connectors Row 1 -> Row 2 -->
+  <line x1="177" y1="252" x2="177" y2="294" stroke="#78716C" stroke-width="1.3"/>
+  <polygon points="172,294 177,302 182,294" fill="#78716C"/>
+  <line x1="459" y1="252" x2="459" y2="294" stroke="#78716C" stroke-width="1.3"/>
+  <polygon points="454,294 459,302 464,294" fill="#78716C"/>
+  <line x1="741" y1="252" x2="741" y2="294" stroke="#78716C" stroke-width="1.3"/>
+  <polygon points="736,294 741,302 746,294" fill="#78716C"/>
+  <line x1="1023" y1="252" x2="1023" y2="294" stroke="#C96442" stroke-width="1.3"/>
+  <polygon points="1018,294 1023,302 1028,294" fill="#C96442"/>
+
+  <!-- Row 2 Eyebrow -->
+  <text x="48" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">LAYER 2 · THREE COMPOUNDING LADDERS &amp; EQUILIBRIUM GUARDRAILS</text>
+
+  <!-- Row 2: 3 Growth Ladders + 1 Terracotta Guardrails Card -->
+  <rect x="48" y="302" width="258" height="122" rx="8" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="68" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#3B7A57">GROWTH · PEOPLE</text>
+  <text x="68" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Human Capital</text>
+  <text x="68" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Starts 24% · closes 8%/yr gap</text>
+  <text x="68" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#44403C">0.68 → 1.40 × 1.18 ≈ 3× pay</text>
+
+  <rect x="330" y="302" width="258" height="122" rx="8" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="350" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#3B7A57">GROWTH · CAPITAL</text>
+  <text x="350" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Town Businesses</text>
+  <text x="350" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">6 buildings · wages → rent</text>
+  <text x="350" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#44403C">Cost 1.38–1.45^L · Inc 1.22^L</text>
+
+  <rect x="612" y="302" width="258" height="122" rx="8" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="632" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#3B7A57">GROWTH · GENERATIONS</text>
+  <text x="632" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Dual-Parent DNA</text>
+  <text x="632" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Matchmaking raises floor</text>
+  <text x="632" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#44403C">0.42·sum + 0.16·max + [-3,+7]</text>
+
+  <rect x="894" y="302" width="258" height="122" rx="8" fill="#FDF2EE" stroke="#C96442" stroke-width="1.3"/>
+  <text x="914" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#A64B2C">EQUILIBRIUM &amp; REDLINES</text>
+  <text x="914" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Soft Band &amp; 3 Losses</text>
+  <text x="914" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Rep &gt;78: -2/yr · &lt;35: +2/yr</text>
+  <text x="914" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#7C3420">Bankrupt · Evict (0) · 3× Jail</text>
+
+  <!-- Connector to Meta-Loop -->
+  <line x1="600" y1="424" x2="600" y2="462" stroke="#3B7A57" stroke-width="1.5"/>
+  <polygon points="595,462 600,470 605,462" fill="#3B7A57"/>
+
+  <!-- Bottom Meta-Loop Strip (height 74px) -->
+  <rect x="48" y="470" width="1104" height="74" rx="8" fill="#EEF5F1" stroke="#3B7A57" stroke-width="1.3"/>
+  <text x="72" y="497" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#29593E">LAYER 3 · META REPLAY LOOP (WIN OR LOSE → NEXT RUN FEELS DIFFERENT)</text>
+  <text x="72" y="523" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Legacy Points   →   8-Node Book Talents   →   Resonance (Lv9: -12% gate · Lv22: 2× reward)   →   6 Eras &amp; Challenges (Win 2× / Fail 1.25×)</text>
+
+  <!-- Return Feedback Arrow (Right Margin) -->
+  <line x1="1152" y1="507" x2="1174" y2="507" stroke="#3B7A57" stroke-width="1.5"/>
+  <line x1="1174" y1="507" x2="1174" y2="193" stroke="#3B7A57" stroke-width="1.5"/>
+  <line x1="1174" y1="193" x2="1160" y2="193" stroke="#3B7A57" stroke-width="1.5"/>
+  <polygon points="1160,188 1152,193 1160,198" fill="#3B7A57"/>
+
+  <text x="48" y="576" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#78716C">Tension note: transparent numbers drive crisp strategy, while narrative hooks keep runs from feeling like a spreadsheet.</text>
+</svg>

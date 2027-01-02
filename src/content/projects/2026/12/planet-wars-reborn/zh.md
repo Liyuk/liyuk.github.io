@@ -9,16 +9,16 @@ createdAt: 2026-12-18
 publishedAt: 2026-12-18
 locale: zh-CN
 translationStatus: original
-status: completed
+status: maintained
 repositoryUrl: https://github.com/Liyuk/planet-wars-reborn
-websiteUrl: https://liyuk.github.io/planet-wars-reborn/
-highlight: "开源 · v2.1 全屏 3D 星海 + P2P 联机"
-hero:
-  src: /images/projects/planet-wars-reborn/hero.webp
-  alt: "Planet Wars Reborn v2.1 Three.js 3D 立体星际战场，展示 Fresnel 大气光晕星球、垂直锚线、3D 陨石带、抛物弧线飞驰的舰队与全屏悬浮 HUD"
-  caption: "Planet Wars Reborn v2.1 实机 3D 对战画面：Three.js 渲染的立体 (x, y, z) 星系、3D 陨石带、飞船离子尾焰与无遮挡悬浮战术 HUD。"
+workUrl: https://liyuk.github.io/planet-wars-reborn/
+work:
+  penName: Liyuk
+  platform: Web / GitHub Pages (MIT 开源)
+  status: v2.1 已发布（在线可玩）
+  cover: /images/projects/planet-wars-reborn/hero.webp
 draft: false
-tags: [ai, algorithms, open-source, typescript]
+tags: [game-dev, ai, algorithms, open-source, typescript]
 translationKey: 2026/12/planet-wars-reborn
 ---
 

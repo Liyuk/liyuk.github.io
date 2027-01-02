@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="title desc">
+  <title id="title">AI Game Dev in 2027: Cheap Assets, Expensive Fun</title>
+  <desc id="desc">Architecture comparison diagram contrasting 2D vs. 3D polish curves, defining fun as a tight positive-feedback loop, illustrating the AI context paradox, and summarizing why demo cost drops while shipping a fun game stays hard.</desc>
+
+  <rect x="0" y="0" width="1200" height="580" fill="#FAFAF9"/>
+
+  <!-- Light Editorial Header -->
+  <text x="48" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1C1917">AI Game Dev in 2027: Cheap Assets, Expensive Fun</text>
+  <text x="48" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#57534E">Why 80–90 polish favors 3D engines over 2D · Why AI context breaks game loops · Why Demo cost ≠ Ship cost</text>
+  <line x1="48" y1="96" x2="1152" y2="96" stroke="#E4E0D8" stroke-width="1"/>
+
+  <!-- Row 1 Eyebrow -->
+  <text x="48" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">01 · ASSET CONTROLLABILITY (60 → 90 POLISH)</text>
+
+  <!-- Row 1 Left: 2D -->
+  <rect x="48" y="138" width="538" height="148" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="72" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">2D ASSETS · FAST 60, HARD 80–90</text>
+  <text x="72" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Precision &amp; Lighting Must Be Hand-Crafted</text>
+  <line x1="72" y1="204" x2="562" y2="204" stroke="#ECEAE4" stroke-width="1"/>
+  <text x="72" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#44403C">• Rough pass without shadows or particles hits 60 quickly</text>
+  <text x="72" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#44403C">• 80–90 demands exact perspective, multi-angle consistency &amp; 2D shadows</text>
+  <text x="72" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#78716C">• Fewer strong 2D engines infer structure or light automatically</text>
+
+  <!-- Row 1 Right: 3D -->
+  <rect x="614" y="138" width="538" height="148" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="638" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#3B7A57">3D ASSETS · DIRTY BLOCKOUT → ENGINE LEVERAGE</text>
+  <text x="638" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Once Clean, Engines Carry Lighting &amp; Texture</text>
+  <line x1="638" y1="204" x2="1128" y2="204" stroke="#ECEAE4" stroke-width="1"/>
+  <text x="638" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#44403C">• AI + Blender cuts lookup/assembly time for infinite demos</text>
+  <text x="638" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#44403C">• Still needs cleanup: topology, UVs, rigs, nodes &amp; asset hygiene</text>
+  <text x="638" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#78716C">• UE5 / Unity normals, baking &amp; shaders lift 80–90 quality</text>
+
+  <!-- Row 2 Eyebrow -->
+  <text x="48" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">02 · THE REAL BOTTLENECK (FUN &amp; COHERENCE)</text>
+
+  <!-- Row 2 Left: Fun Loop -->
+  <rect x="48" y="332" width="538" height="142" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="72" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#3B7A57">WHAT MAKES A GAME FUN</text>
+  <text x="72" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Tight Goal → Action → Positive Feedback</text>
+  <line x1="72" y1="398" x2="562" y2="398" stroke="#ECEAE4" stroke-width="1"/>
+  <text x="72" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#44403C">• Real life pays back in months/years; games pay in 15 min–3 hrs</text>
+  <text x="72" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#44403C">• Even failure should grant measurable growth or new strategies</text>
+  <text x="72" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#78716C">Rule: find the fun first, then build systems around it</text>
+
+  <!-- Row 2 Right: AI Context Paradox -->
+  <rect x="614" y="332" width="538" height="142" rx="10" fill="#FDF2EE" stroke="#C96442" stroke-width="1.3"/>
+  <text x="638" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#A64B2C">THE AI CONTEXT PARADOX</text>
+  <text x="638" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Why Infinite Tokens Still Miss the Loop</text>
+  <line x1="638" y1="398" x2="1128" y2="398" stroke="#F0D5CB" stroke-width="1"/>
+  <text x="638" y="422" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#292524">• Never forgets → endless feature bloat (everything built, nothing fun)</text>
+  <text x="638" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#292524">• Forgets anchors → core questline &amp; pacing drift off-rail</text>
+  <text x="638" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#7C3420">Result: many shiny single-point demos, very few coherent games</text>
+
+  <!-- Bottom Strip (height 72px) -->
+  <rect x="48" y="492" width="1104" height="68" rx="8" fill="#EEF5F1" stroke="#3B7A57" stroke-width="1.3"/>
+  <text x="72" y="518" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#29593E">2027 REALITY · DEMO COST COLLAPSES, FUN COST STAYS HIGH</text>
+  <text x="72" y="542" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#1C1917">Everyone gets an AI Gatling gun, yet human attention stays fixed. Winning games still rely on industrial pipelines, team playtesting, and an empty-cup mindset.</text>
+</svg>

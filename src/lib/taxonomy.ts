@@ -168,6 +168,10 @@ export const tags: Record<string, [string, string]> = {
   'ai-gateway': ['AI Gateway', 'AI Gateway'],
   vuepress: ['VuePress', 'VuePress'],
   workflow: ['工作流', 'Workflow'],
+  'game-dev': ['游戏开发', 'Game Development'],
+  ios: ['iOS', 'iOS'],
+  'design-system': ['设计系统', 'Design Systems'],
+  worldbuilding: ['世界观构建', 'Worldbuilding'],
 };
 
 /** Search aliases bridge common reader wording to the site's editorial vocabulary. */
