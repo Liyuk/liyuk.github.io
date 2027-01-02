@@ -8,6 +8,7 @@ import {
   getRepoDisplayPath,
   groupProjects,
   isWorkProject,
+  selectHomeProjects,
 } from '../src/lib/project-meta.ts';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
@@ -174,4 +175,48 @@ test('groupProjects separates works, attaches companions, bubbles latestActivity
     totalWorks: 1,
     totalEntries: 4,
   });
+});
+
+test('selectHomeProjects merges primary projects and works sorted by lastUpdatedDate and respects limit', () => {
+  const entries = [
+    {
+      id: '2026/08/tool/zh',
+      data: { title: 'Tool', status: 'maintained', createdAt: new Date('2026-08-01'), updatedAt: new Date('2026-12-20') },
+    },
+    {
+      id: '2026/08/older-project/zh',
+      data: { title: 'Older Project', status: 'completed', createdAt: new Date('2026-08-10') },
+    },
+    {
+      id: '2027/01/game/zh',
+      data: {
+        title: 'Game Work',
+        status: 'active',
+        createdAt: new Date('2027-01-02'),
+        workUrl: 'https://example.com/game',
+        work: { platform: 'Web' },
+      },
+    },
+    {
+      id: '2026/12/novel/zh',
+      data: {
+        title: 'Novel Work',
+        status: 'completed',
+        createdAt: new Date('2026-12-15'),
+        workUrl: 'https://example.com/novel',
+        work: { platform: 'Web' },
+      },
+    },
+  ];
+
+  const grouped = groupProjects(entries);
+  const selected = selectHomeProjects(grouped, 3);
+  assert.deepEqual(
+    selected.map((item) => ({ id: item.entry.id, isWork: item.isWork })),
+    [
+      { id: '2027/01/game/zh', isWork: true },
+      { id: '2026/08/tool/zh', isWork: false },
+      { id: '2026/12/novel/zh', isWork: true },
+    ],
+  );
 });

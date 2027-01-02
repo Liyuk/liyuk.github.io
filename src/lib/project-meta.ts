@@ -1,6 +1,6 @@
 import { contentSlug } from './content-paths.ts';
 import { publicImageSize } from './image-size.mjs';
-import { publishedDate, sortByCreatedAt } from './timeline.ts';
+import { lastUpdatedDate, publishedDate, sortByCreatedAt } from './timeline.ts';
 
 export type ProjectStatus = 'active' | 'maintained' | 'completed';
 
@@ -38,6 +38,11 @@ export interface GroupedProject<T extends ProjectMetaEntry> {
   entry: T;
   companions: T[];
   latestActivityDate: Date;
+}
+
+export interface HomeProjectItem<T extends ProjectMetaEntry> {
+  entry: T;
+  isWork: boolean;
 }
 
 export interface ProjectsSummary {
@@ -157,4 +162,17 @@ export function groupProjects<T extends ProjectMetaEntry>(
   };
 
   return { primaryProjects, works, summary };
+}
+
+export function selectHomeProjects<T extends ProjectMetaEntry>(
+  grouped: { primaryProjects: GroupedProject<T>[]; works: T[] },
+  limit: number,
+): HomeProjectItem<T>[] {
+  const combined: HomeProjectItem<T>[] = [
+    ...grouped.primaryProjects.map((item) => ({ entry: item.entry, isWork: false })),
+    ...grouped.works.map((entry) => ({ entry, isWork: true })),
+  ];
+  return combined
+    .sort((a, b) => lastUpdatedDate(b.entry).valueOf() - lastUpdatedDate(a.entry).valueOf() || a.entry.id.localeCompare(b.entry.id))
+    .slice(0, limit);
 }
