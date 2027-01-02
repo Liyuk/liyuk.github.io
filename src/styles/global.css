@@ -237,6 +237,7 @@ h1, h2, h3, h4 { color: var(--ink); }
 .work-cover-placeholder span { font-size: 1.3rem; font-weight: 600; color: var(--ink); }
 .work-cover-placeholder em { font-style: normal; font-size: .8125rem; }
 .project-hero.work-cover { max-width: 360px; margin: 1.5rem auto clamp(2rem, 4vw, 3rem); }
+.project-hero.work-cover.is-landscape { max-width: var(--article-w); margin: 0 0 clamp(2rem, 5vw, 3.5rem); }
 
 /* Directory-style lists: tags index, columns index, start page, topic hubs */
 .archive-list { margin-bottom: clamp(3rem, 8vw, 6rem); }
