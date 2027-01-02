@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Anonymized Stitch 2D Canvas Layout for a 40-Node iOS App Workflow</title>
+  <desc id="desc">Wireframe diagram showing functional rows of screen explorations, an InteractionFlowMap pointer board, pinned notes with version tags, a [Killed] tombstone corner, and side-by-side simulator screenshot verification.</desc>
+
+  <rect x="0" y="0" width="1120" height="620" fill="#faf9f6"/>
+
+  <!-- Outer Canvas Frame -->
+  <rect x="24" y="24" width="1072" height="572" rx="12" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.5"/>
+  <text x="48" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#1f1e1a">Stitch 2D Canvas Layout (Anonymized · ~40 Nodes)</text>
+  <text x="48" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#6b665c">One source of truth: DESIGN.md tokens, versioned edits (v1 → vN), and rejected concepts parked visibly</text>
+
+  <!-- Functional Rows Container (Left Main Zone) -->
+  <rect x="48" y="102" width="668" height="334" rx="8" fill="#f7f5f0" stroke="#e0dbd0" stroke-width="1"/>
+  <text x="66" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#4a463e">FUNCTIONAL ROWS · ACTIVE EXPLORATION &amp; LOCKED NODES</text>
+
+  <!-- Row 1: Viewfinder -->
+  <text x="66" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#6b665c">Row 1 · Primary View</text>
+  <rect x="66" y="168" width="124" height="52" rx="6" fill="#eef4f1" stroke="#5b8a72" stroke-width="1.5"/>
+  <text x="78" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#234737">Main Screen [v3]</text>
+  <text x="78" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#466959">Authoritative node</text>
+
+  <rect x="206" y="168" width="124" height="52" rx="6" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="218" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#4a463e">Main Screen [v2]</text>
+  <text x="218" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#827c70">Previous snapshot</text>
+
+  <rect x="346" y="168" width="150" height="52" rx="6" fill="#fff8e8" stroke="#d19a38" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="358" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#7a5310">Pinned Note [v3]</text>
+  <text x="358" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#8a6522">Gesture &amp; safe-area rule</text>
+
+  <!-- Row 2: Drawers & Sheets -->
+  <text x="66" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#6b665c">Row 2 · Drawers &amp; Sheets</text>
+  <rect x="66" y="256" width="124" height="52" rx="6" fill="#eef4f1" stroke="#5b8a72" stroke-width="1.5"/>
+  <text x="78" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#234737">Drawer Sheet [v2]</text>
+  <text x="78" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#466959">Preview-only tap</text>
+
+  <rect x="206" y="256" width="124" height="52" rx="6" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="218" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#4a463e">Compact Sheet</text>
+  <text x="218" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#827c70">4pt spacing check</text>
+
+  <rect x="346" y="256" width="150" height="52" rx="6" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="358" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#4a463e">Detail Modal [v1]</text>
+  <text x="358" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#827c70">Token bound</text>
+
+  <rect x="512" y="256" width="184" height="52" rx="6" fill="#f0f4fa" stroke="#5a7da8" stroke-width="1.3"/>
+  <text x="524" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#2c4a70">Simulator Screenshot</text>
+  <text x="524" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#48678d">Side-by-side token diff</text>
+
+  <!-- Row 3: Utility & System Views -->
+  <text x="66" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#6b665c">Row 3 · Library, Account, Settings &amp; Debug</text>
+  <rect x="66" y="346" width="140" height="52" rx="6" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="78" y="369" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#4a463e">Album / Library</text>
+  <text x="78" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#827c70">Empty &amp; populated</text>
+
+  <rect x="222" y="346" width="140" height="52" rx="6" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="234" y="369" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#4a463e">Account / Paywall</text>
+  <text x="234" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#827c70">Standard tiers</text>
+
+  <rect x="378" y="346" width="140" height="52" rx="6" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="390" y="369" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#4a463e">Debug Console</text>
+  <text x="390" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#827c70">Internal layout only</text>
+
+  <rect x="534" y="346" width="162" height="52" rx="6" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="546" y="369" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#4a463e">Icon Explorations</text>
+  <text x="546" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#827c70">Parallel candidates</text>
+
+  <!-- Right Column Top: InteractionFlowMap -->
+  <rect x="740" y="102" width="332" height="214" rx="8" fill="#f0f4fa" stroke="#5a7da8" stroke-width="1.3"/>
+  <text x="758" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2c4a70">INTERACTION FLOW MAP</text>
+  <text x="758" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#48678d">Entry → Sheet / Modal ownership pointer board</text>
+
+  <rect x="762" y="168" width="110" height="34" rx="5" fill="#ffffff" stroke="#5a7da8" stroke-width="1"/>
+  <text x="778" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#2c4a70">Main [v3]</text>
+  <line x1="872" y1="185" x2="922" y2="185" stroke="#5a7da8" stroke-width="1.4"/>
+  <polygon points="922,181 930,185 922,189" fill="#5a7da8"/>
+  <rect x="932" y="168" width="120" height="34" rx="5" fill="#ffffff" stroke="#5a7da8" stroke-width="1"/>
+  <text x="948" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#2c4a70">Drawer [v2]</text>
+
+  <line x1="817" y1="202" x2="817" y2="236" stroke="#5a7da8" stroke-width="1.4"/>
+  <polygon points="813,236 817,244 821,236" fill="#5a7da8"/>
+  <rect x="762" y="246" width="132" height="34" rx="5" fill="#ffffff" stroke="#5a7da8" stroke-width="1"/>
+  <text x="776" y="267" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#2c4a70">Library / Settings</text>
+  <rect x="932" y="246" width="120" height="34" rx="5" fill="#ffffff" stroke="#5a7da8" stroke-width="1"/>
+  <text x="948" y="267" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#2c4a70">Modal [v1]</text>
+  <line x1="992" y1="202" x2="992" y2="236" stroke="#5a7da8" stroke-width="1.4"/>
+  <polygon points="988,236 992,244 996,236" fill="#5a7da8"/>
+
+  <!-- Bottom Left: DESIGN.md Token Anchor -->
+  <rect x="48" y="458" width="668" height="114" rx="8" fill="#eef4f1" stroke="#5b8a72" stroke-width="1.3"/>
+  <text x="66" y="484" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#234737">DESIGN.md → 1:1 CameraTheme (RUNTIME CONSTRAINTS)</text>
+  <text x="66" y="508" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#234737">surface: #211F1D   surfaceHigh: #2C2927   accent: #FFBA56</text>
+  <text x="66" y="528" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#234737">spacing: xs(4) sm(8) md(12) lg(16) xl(24)   radius: sm(4) card(6) sheet(18)</text>
+  <text x="66" y="550" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#466959">Hand-off rule: MCP reads vN node → agent binds Theme tokens → HTML absolute coords ignored</text>
+
+  <!-- Right Column Bottom: Killed Tombstone Corner -->
+  <rect x="740" y="340" width="332" height="232" rx="8" fill="#fdf2f0" stroke="#c96b5b" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="758" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#8c3225">TOMBSTONE CORNER · [KILLED]</text>
+  <text x="758" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#9c4c3f">Negative memory (ADR equivalent for Agents)</text>
+
+  <rect x="758" y="404" width="296" height="64" rx="6" fill="#ffffff" stroke="#d99a8e" stroke-width="1"/>
+  <text x="772" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#8c3225">[Killed] One-Hand Dial Mode</text>
+  <text x="772" y="447" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6b524d">Why: conflicts with core gesture &amp; narrow-screen</text>
+  <text x="772" y="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6b524d">mis-tap risk — do not re-propose</text>
+
+  <rect x="758" y="482" width="296" height="64" rx="6" fill="#ffffff" stroke="#d99a8e" stroke-width="1"/>
+  <text x="772" y="505" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#8c3225">[Killed] Floating Multi-Tab Bar</text>
+  <text x="772" y="525" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6b524d">Why: crowds preview frame &amp; violates darkroom</text>
+  <text x="772" y="538" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6b524d">restraint — keep bottom controls minimal</text>
+</svg>

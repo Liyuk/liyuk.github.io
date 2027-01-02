@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">4-Stage Solo Worldbuilding and Asset Pipeline</title>
+  <desc id="desc">Architecture diagram showing the four-stage pipeline from a 4.838M-character novel through canon indexing, topology locking, multi-model batch generation, and on-demand WebP tile shipping with four-layer QA.</desc>
+
+  <rect x="0" y="0" width="1200" height="560" fill="#FAFAF9"/>
+
+  <!-- Light Editorial Header -->
+  <text x="48" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1C1917">4-Stage Solo Worldbuilding &amp; Asset Pipeline</text>
+  <text x="48" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#57534E">4.838M-char novel (1,314 chapters) → 4,030 media assets → 3.9 MB WebP tile static site</text>
+  <line x1="48" y1="96" x2="1152" y2="96" stroke="#E4E0D8" stroke-width="1"/>
+
+  <!-- Column 1: Stage 1 -->
+  <rect x="48" y="122" width="248" height="304" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="68" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">STAGE 01 · GROUND TRUTH</text>
+  <text x="68" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Canon Index &amp; Cleaning</text>
+  <line x1="68" y1="192" x2="276" y2="192" stroke="#ECEAE4" stroke-width="1"/>
+
+  <text x="68" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Local 1,314-ch index</text>
+  <text x="68" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Frequency, first ch, co-occurrence</text>
+
+  <text x="68" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">0 mentions = deleted</text>
+  <text x="68" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Kills cross-book hallucinations</text>
+
+  <text x="68" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Alias / blacklist / split</text>
+  <text x="68" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">3-char dedup + human spot-check</text>
+
+  <text x="68" y="364" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Copyright firewall</text>
+  <text x="68" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">.gitignore · zero novel prose</text>
+
+  <rect x="68" y="396" width="208" height="22" rx="4" fill="#F5F3EE"/>
+  <text x="76" y="411" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#44403C">38 regions · 228 POIs · 515 chars</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="296" y1="274" x2="314" y2="274" stroke="#78716C" stroke-width="1.5"/>
+  <polygon points="314,269 322,274 314,279" fill="#78716C"/>
+
+  <!-- Column 2: Stage 2 -->
+  <rect x="322" y="122" width="248" height="304" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="342" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#C96442">STAGE 02 · HARD GATE</text>
+  <text x="342" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Topology Lock</text>
+  <line x1="342" y1="192" x2="550" y2="192" stroke="#ECEAE4" stroke-width="1"/>
+
+  <text x="342" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">validate_game_graph.py</text>
+  <text x="342" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Blocks painting until graph passes</text>
+
+  <text x="342" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Single-component check</text>
+  <text x="342" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Catches isolated hubs (Shaolin)</text>
+
+  <text x="342" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Coastal port endpoints</text>
+  <text x="342" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">No inland sea-route endpoints</text>
+
+  <text x="342" y="364" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Portal-only cross-plane</text>
+  <text x="342" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">297 roads · trails · rivers · gates</text>
+
+  <rect x="342" y="396" width="208" height="22" rx="4" fill="#FDF2EE"/>
+  <text x="350" y="411" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#A64B2C">Gate: 0 errors, 0 warnings</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="570" y1="274" x2="588" y2="274" stroke="#78716C" stroke-width="1.5"/>
+  <polygon points="588,269 596,274 588,279" fill="#78716C"/>
+
+  <!-- Column 3: Stage 3 -->
+  <rect x="596" y="122" width="248" height="304" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="616" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">STAGE 03 · 1+ DAY BATCH</text>
+  <text x="616" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Multi-Model Batch</text>
+  <line x1="616" y1="192" x2="824" y2="192" stroke="#ECEAE4" stroke-width="1"/>
+
+  <text x="616" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Locked asset manifest</text>
+  <text x="616" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">ID · aspect · size · no-text rule</text>
+
+  <text x="616" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">4-provider quota relay</text>
+  <text x="616" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Built-in · Gemini · Grok · GPT</text>
+
+  <text x="616" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Flood-fill + 1px feather</text>
+  <text x="616" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Adaptive white-BG sprite cutout</text>
+
+  <text x="616" y="364" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">0.1-grid contact sheets</text>
+  <text x="616" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">2x2 ruler · ~10x faster (u,v) pin</text>
+
+  <rect x="616" y="396" width="208" height="22" rx="4" fill="#F5F3EE"/>
+  <text x="624" y="411" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#44403C">4,030 files · 20–30% culled</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="844" y1="274" x2="862" y2="274" stroke="#78716C" stroke-width="1.5"/>
+  <polygon points="862,269 870,274 862,279" fill="#78716C"/>
+
+  <!-- Column 4: Stage 4 -->
+  <rect x="870" y="122" width="282" height="304" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="890" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#3B7A57">STAGE 04 · DELIVERY</text>
+  <text x="890" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1C1917">Ship &amp; 4-Layer QA</text>
+  <line x1="890" y1="192" x2="1132" y2="192" stroke="#ECEAE4" stroke-width="1"/>
+
+  <text x="890" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">256px WebP tile pyramid</text>
+  <text x="890" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">6144×3456 → 453 tiles (3.9 MB)</text>
+
+  <text x="890" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">Progressive 2× HD assets</text>
+  <text x="890" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">761 game WebPs load silently</text>
+
+  <text x="890" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">build_dist.py ref pruning</text>
+  <text x="890" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Drops raw drafts &amp; novel source</text>
+
+  <text x="890" y="364" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#292524">4-layer QA funnel</text>
+  <text x="890" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#78716C">Static → spec → browser → AI</text>
+
+  <rect x="890" y="396" width="242" height="22" rx="4" fill="#EEF5F1"/>
+  <text x="898" y="411" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#29593E">Zero-build GitHub Pages live</text>
+
+  <!-- Bottom Focal Strip (height 70px) -->
+  <rect x="48" y="454" width="1104" height="70" rx="8" fill="#FDF2EE" stroke="#C96442" stroke-width="1.3"/>
+  <text x="72" y="481" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#A64B2C">CORE PRINCIPLE · DETERMINISTIC SCAFFOLDING AROUND PROBABILISTIC MODELS</text>
+  <text x="72" y="505" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#292524">Anything 20 lines of deterministic code or a visual ruler can lock down is never left to prompt prayer — and humans stay the final taste &amp; canon gate.</text>
+</svg>

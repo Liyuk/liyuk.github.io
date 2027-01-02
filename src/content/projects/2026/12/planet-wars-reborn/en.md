@@ -9,16 +9,16 @@ createdAt: 2026-12-18
 publishedAt: 2026-12-18
 locale: en
 translationStatus: reviewed
-status: completed
+status: maintained
 repositoryUrl: https://github.com/Liyuk/planet-wars-reborn
-websiteUrl: https://liyuk.github.io/planet-wars-reborn/
-highlight: "Open Source · v2.1 Fullscreen 3D & P2P"
-hero:
-  src: /images/projects/planet-wars-reborn/hero.webp
-  alt: "Planet Wars Reborn v2.1 Three.js 3D starfield showing Fresnel-lit planets with vertical elevation tethers, a tumbling 3D asteroid belt, fleets flying along parabolic arcs, and floating game HUD"
-  caption: "Live 3D battle in Planet Wars Reborn v2.1: Three.js volumetric (x, y, z) galaxy, tumbling asteroid belt, ion thruster trails, and fullscreen floating HUD."
+workUrl: https://liyuk.github.io/planet-wars-reborn/
+work:
+  penName: "Liyuk"
+  platform: "Web / GitHub Pages (MIT)"
+  status: "v2.1 Released (Playable Online)"
+  cover: /images/projects/planet-wars-reborn/hero.webp
 draft: false
-tags: [ai, algorithms, open-source, typescript]
+tags: [game-dev, ai, algorithms, open-source, typescript]
 translationKey: 2026/12/planet-wars-reborn
 ---
 

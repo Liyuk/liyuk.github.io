@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Three-Sources-of-Truth UI Workflow: Stitch and Coding Agents</title>
+  <desc id="desc">Workflow diagram showing the five-step closed loop between DESIGN.md tokens, the Stitch 2D canvas, MCP versioned hand-offs, native SwiftUI and Metal implementation, and side-by-side simulator screenshot verification.</desc>
+
+  <rect x="0" y="0" width="1200" height="540" fill="#FAFAF9"/>
+
+  <!-- Light Editorial Header -->
+  <text x="48" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#1C1917">Three-Sources-of-Truth UI Workflow</text>
+  <text x="48" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#57534E">Settle exploration and negative memory on canvas first · Compile constraints into native SwiftUI · Close loop with real screenshots</text>
+  <line x1="48" y1="94" x2="1152" y2="94" stroke="#E4E0D8" stroke-width="1"/>
+
+  <!-- Step 1 -->
+  <rect x="48" y="138" width="194" height="172" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="66" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">STEP 01 · CONTRACT</text>
+  <text x="66" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">DESIGN.md Tokens</text>
+  <line x1="66" y1="204" x2="224" y2="204" stroke="#ECEAE4" stroke-width="1"/>
+  <text x="66" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Dark surfaces · accent</text>
+  <text x="66" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">4pt spacing · radii</text>
+  <text x="66" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Motion curves locked</text>
+  <rect x="66" y="282" width="158" height="18" rx="3" fill="#F5F3EE"/>
+  <text x="74" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#44403C">1:1 CameraTheme enum</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="242" y1="224" x2="262" y2="224" stroke="#78716C" stroke-width="1.5"/>
+  <polygon points="262,219 270,224 262,229" fill="#78716C"/>
+
+  <!-- Step 2 -->
+  <rect x="270" y="138" width="206" height="172" rx="10" fill="#FFFFFF" stroke="#C96442" stroke-width="1.4"/>
+  <text x="288" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#A64B2C">STEP 02 · TRUTH 1</text>
+  <text x="288" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Stitch 2D Canvas</text>
+  <line x1="288" y1="204" x2="458" y2="204" stroke="#F4DCD4" stroke-width="1"/>
+  <text x="288" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">~40 nodes by feature row</text>
+  <text x="288" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">InteractionFlowMap board</text>
+  <text x="288" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">[Killed] ADR tombstones</text>
+  <rect x="288" y="282" width="170" height="18" rx="3" fill="#FDF2EE"/>
+  <text x="296" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#A64B2C">Intent &amp; negative memory</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="476" y1="224" x2="496" y2="224" stroke="#78716C" stroke-width="1.5"/>
+  <polygon points="496,219 504,224 496,229" fill="#78716C"/>
+
+  <!-- Step 3 -->
+  <rect x="504" y="138" width="194" height="172" rx="10" fill="#FFFFFF" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="522" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#78716C">STEP 03 · ALIGN</text>
+  <text x="522" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">MCP vN Hand-off</text>
+  <line x1="522" y1="204" x2="680" y2="204" stroke="#ECEAE4" stroke-width="1"/>
+  <text x="522" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Edits start in Stitch</text>
+  <text x="522" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Titles carry vN tags</text>
+  <text x="522" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">No hardcoded hex / pt</text>
+  <rect x="522" y="282" width="158" height="18" rx="3" fill="#F5F3EE"/>
+  <text x="530" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#44403C">Constraint compilation</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="698" y1="224" x2="718" y2="224" stroke="#78716C" stroke-width="1.5"/>
+  <polygon points="718,219 726,224 718,229" fill="#78716C"/>
+
+  <!-- Step 4 -->
+  <rect x="726" y="138" width="206" height="172" rx="10" fill="#FFFFFF" stroke="#3B7A57" stroke-width="1.4"/>
+  <text x="744" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#29593E">STEP 04 · TRUTH 2</text>
+  <text x="744" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Native SwiftUI</text>
+  <line x1="744" y1="204" x2="914" y2="204" stroke="#D5E8DC" stroke-width="1"/>
+  <text x="744" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Theme-bound views</text>
+  <text x="744" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">HTML → safe-area layout</text>
+  <text x="744" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Metal preview untouched</text>
+  <rect x="744" y="282" width="170" height="18" rx="3" fill="#EEF5F1"/>
+  <text x="752" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#29593E">Runtime constraints</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="932" y1="224" x2="952" y2="224" stroke="#78716C" stroke-width="1.5"/>
+  <polygon points="952,219 960,224 952,229" fill="#78716C"/>
+
+  <!-- Step 5 -->
+  <rect x="960" y="138" width="192" height="172" rx="10" fill="#FFFFFF" stroke="#5A7DA8" stroke-width="1.4"/>
+  <text x="978" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#2C4A70">STEP 05 · TRUTH 3</text>
+  <text x="978" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Simulator Diff</text>
+  <line x1="978" y1="204" x2="1134" y2="204" stroke="#D5E0ED" stroke-width="1"/>
+  <text x="978" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Screenshot back to canvas</text>
+  <text x="978" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Pin spacing / weight bug</text>
+  <text x="978" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57534E">Closes in ~2 rounds</text>
+  <rect x="978" y="282" width="156" height="18" rx="3" fill="#F0F4FA"/>
+  <text x="986" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#2C4A70">Verification evidence</text>
+
+  <!-- Return Feedback Loop (Step 5 -> Step 2) -->
+  <line x1="1056" y1="310" x2="1056" y2="352" stroke="#5A7DA8" stroke-width="1.5"/>
+  <line x1="1056" y1="352" x2="373" y2="352" stroke="#5A7DA8" stroke-width="1.5"/>
+  <line x1="373" y1="352" x2="373" y2="318" stroke="#5A7DA8" stroke-width="1.5"/>
+  <polygon points="368,318 373,310 378,318" fill="#5A7DA8"/>
+  <rect x="560" y="340" width="308" height="24" rx="12" fill="#F0F4FA" stroke="#5A7DA8" stroke-width="1"/>
+  <text x="582" y="356" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#2C4A70">Update canvas version FIRST, then sync SwiftUI</text>
+
+  <!-- Bottom Split Ownership Bar (height 78px) -->
+  <rect x="48" y="408" width="538" height="78" rx="8" fill="#F5F3EE" stroke="#D6D1C4" stroke-width="1.2"/>
+  <text x="70" y="435" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#57534E">AI / STITCH OWNS · 0 → 60 FOUNDATION</text>
+  <text x="70" y="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#292524">Palette · 4pt spacing · radii · drawers · empty/settings · exploration</text>
+
+  <rect x="614" y="408" width="538" height="78" rx="8" fill="#FDF2EE" stroke="#C96442" stroke-width="1.2"/>
+  <text x="636" y="435" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#A64B2C">HUMAN OWNS · 60 → 100 TASTE &amp; NATIVE</text>
+  <text x="636" y="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#292524">AVFoundation / Metal · safe area · haptics · de-AI polish · user needs</text>
+</svg>
